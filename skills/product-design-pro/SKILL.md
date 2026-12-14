@@ -1,18 +1,6 @@
 ---
 name: product-design-pro
-description: >-
-  Apply product design, UX/UI, Design Thinking and Human-Centred Design
-  when an app, website or feature needs a product or interaction decision.
-  Use for defining user problems, synthesising research, planning an MVP,
-  designing onboarding, user flows and information architecture, reviewing
-  interfaces, testing usability and accessibility, handling edge cases and
-  error recovery, or designing AI-native interactions involving uncertainty,
-  agent autonomy and human approval. Use before UI generation when intent
-  is unclear, for developer handoff and to validate post-launch outcomes.
-  Choose from 90 methods across 6 phases to deliver decisions, specifications
-  or validation plans alongside UI and coding skills. Skip unrelated coding,
-  routine refactors, dependency updates, marketing copy and purely cosmetic
-  changes that need no product design judgement.
+description: Apply product design, UX/UI, Design Thinking and Human-Centred Design when an app, website or feature needs a product or interaction decision. Use for defining user problems, synthesising research, planning an MVP, designing onboarding, user flows and information architecture, reviewing interfaces, testing usability and accessibility, handling edge cases and error recovery, or designing AI-native interactions involving uncertainty, agent autonomy and human approval. Use before UI generation when intent is unclear, for developer handoff and to validate post-launch outcomes. Choose from 90 methods across 6 phases to deliver decisions, specifications or validation plans alongside UI and coding skills. Skip unrelated coding, routine refactors, dependency updates, marketing copy and purely cosmetic changes that need no product design judgement.
 metadata:
   author: Subin Park
   publisher: AIforPro
