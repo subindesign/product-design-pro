@@ -1,0 +1,47 @@
+# UX Methods
+
+An [Agent Skills](https://agentskills.io/specification) package by AIforPro for product designers and teams working with AI agents.
+
+Start with a product decision. Select a method, use real evidence and deliver the relevant design artefact. The library covers 90 methods across Empathise, Define, Ideate, Prototype, Test and Implement — 86 core Design Thinking methods plus 4 modern and AI-native methods. It's not a prompt collection.
+
+## Install
+
+Copy this entire `ux-methods` folder into your agent’s skills directory. Check that the path ends in `ux-methods/SKILL.md`, not `ux-methods/ux-methods/SKILL.md`. To try it without installation, ask a file-capable agent to read [SKILL.md](SKILL.md) and follow it for your task. The guides require no credentials, network access or design plug-ins.
+
+## Try it
+
+- **Review a design:** Supply a screenshot, the intended task and the platform. Expect prioritised issues with visible evidence, specific changes and checks the image cannot answer.
+- **Analyse research:** Supply anonymised study notes. Expect traceable themes, contradictions and follow-up questions, not invented personas.
+- **Prepare handoff:** Supply a flow and known service constraints. Expect an interaction contract covering success, errors, interrupted work and verification.
+
+Browse [the method index](references/index.md), [worked cases](references/cases.md), [interface craft](references/interface.md) and [the decision sheet](assets/decision.md).
+
+## Optional offline tools
+
+Run from this folder with Python 3.9 or later. Standard library only.
+
+```sh
+python3 scripts/find.py "checkout drop off"
+python3 scripts/find.py "accessibility keyboard focus" --limit 2
+python3 scripts/contrast.py "#17202B" "#FFFFFF"
+python3 scripts/contrast.py --tokens path/to/tokens.json
+python3 scripts/sample_size.py ab --baseline 0.12 --mde 0.02
+python3 scripts/sample_size.py eval --c1 120 --n1 1000 --c2 150 --n2 1000
+python3 scripts/sus.py < anonymous-responses.csv
+python3 scripts/sus.py --details < anonymous-responses.csv
+python3 -B scripts/check_cards.py          # guide schema and completion criteria
+python3 -B scripts/build_index.py --check  # router is generated from the guides
+python3 -B -m unittest discover -s tests -v
+```
+
+Search uses English task words and method names (both UK and US spelling), not a model. For other languages, let the agent translate the intent before looking up a card. `contrast.py` checks WCAG 2.2 text (`4.5:1` / `7:1`) and non-text UI border/focus (`3:1`) ratios and suggests nearest passing hex shades. `sample_size.py` computes A/B test sample sizes, two-proportion z-tests with 95% confidence intervals (flagging `n < 100` as directional), and survey sizing. The SUS calculator accepts no header or identifiers: exactly ten comma-separated integers from 1 to 5 per line, in standard item order, and prints `n`, `mean`, `sd`, `min`, `max`, and 95% confidence interval (`--details` adds per-participant scores and per-item means). It rejects malformed rows rather than reporting a partial score.
+
+With the optional upstream [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) installed, run `skills-ref validate ./ux-methods` from the parent directory.
+
+## Editorial scope
+
+Based on the [AIforPro Design Thinking archive](https://aiforpro.ai/tag/design-thinking/) by [Subin Park](https://aiforpro.ai/about/) (86 core methods) plus four modern and AI-native methods sourced from Google PAIR and Nielsen Norman Group (AI Trust & Uncertainty UI, Agent Autonomy & Human-in-the-Loop, Jobs-to-be-Done Mapping, and Tree Testing). The AIforPro articles carry the teaching version of each method (walkthrough, worked example, mistakes, video explainer); this package carries the working version an agent executes. Every guide links to its source, states its design-thinking phase, includes sibling disambiguation (`## Switch or chain`), and enforces an executable contract: trigger, artefact, procedure steps ending on `done when` criteria, output skeleton, binding rules and named failure modes. Sources supply method substance, not benchmarks: any figure the articles gave as illustration is left out.
+
+The guides are independently written adaptations, not article mirrors. The original GPT-4 prompt templates, member content, embedded video transcripts and third-party images are not redistributed. Videos are cited by link only, and where a talk added method substance the guide states in its own words what it took from it. No content is uploaded by the bundled tools.
+
+To maintain the collection, edit the guide alone — its `Phase:`, `Use this when` and `Returns:` lines are the router's only source — then run `scripts/build_index.py` to regenerate the index and `scripts/check_cards.py` to enforce the schema. Review the source, and keep every procedure step ending on a checkable completion criterion. A changed catalogue size requires a deliberate update to the coverage test and documentation.
