@@ -4,14 +4,12 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Methods](https://img.shields.io/badge/Methods-90-blue.svg)](#browse-by-design-thinking-phase)
-[![Design Phases](https://img.shields.io/badge/Design_Phases-6-blue.svg)](#browse-by-design-thinking-phase)
-[![AIforPro](https://img.shields.io/badge/Built_by-AIforPro-black.svg)](https://aiforpro.ai)
+[![Design Phases](https://img.shields.io/badge/Design_Phases-6-purple.svg)](#browse-by-design-thinking-phase)
+[![Built by AIforPro](https://img.shields.io/badge/Built_by-AIforPro-black.svg)](https://aiforpro.ai)
 
-Your AI can write code and generate beautiful interfaces. But does it know what to build, why it matters and how real people will use it?
+**The design skill before your UI skill.** Give your AI coding agent a way to decide what to build, how it should work and how to test it with people.
 
-**Product Design Pro** gives your AI agent the judgement and practical methods of a product designer. It draws on **90 design methods across 6 phases** of Design Thinking and Human-Centred Design.
-
-Built by [AIforPro](https://aiforpro.ai) for vibe coders, designers, software engineers and product teams.
+Product Design Pro draws on **90 methods across 6 phases** of Design Thinking and Human-Centred Design. Built by [AIforPro](https://aiforpro.ai) for vibe coders, designers, software engineers and product teams.
 
 ## Quick Install
 
@@ -26,89 +24,49 @@ Codex, Cursor and Antigravity.
 [Try it](#try-it) ·
 [Evaluation results](#evaluation-status) · [Upgrading from UX Methods?](#migrating-from-ux-methods)
 
-## Why Product Design Pro?
+## What changes when you use it?
 
-Building an app has never been easier.
-Building the right app is still hard.
+**“Build an invoicing app for freelancers.”** A polished dashboard can still leave someone wondering how to get paid. Here’s one way a design decision can change the brief.
 
-Product Design Pro helps your agent:
-
-- Understand the user problem before writing code.
-- Design intuitive flows, not just beautiful screens.
-- Challenge assumptions instead of inventing user needs.
-- Consider accessibility, edge cases and error recovery.
-- Reduce avoidable rework by making better design
-  decisions earlier.
-- Evaluate usability and identify what to improve next.
-
-No frameworks to memorise. Describe what you are
-building, and your agent selects and applies the
-appropriate design methods.
-
-## The design skill before your UI skill.
-
-Product Design Pro complements your existing UI
-and coding skills rather than replacing them. These roles can overlap.
-
-| Skill | Strength |
+| Design question | Example decision |
 | --- | --- |
-| Superpowers | Engineering discipline |
-| Frontend Design | Visual design and frontend craft |
-| Taste Skill | Design taste and aesthetic quality |
-| UI UX Pro Max | UI/UX patterns and design guidance |
-| **Product Design Pro** | **Product thinking, human-centred design and validation** |
+| What does a new freelancer need first? | Start with “Create your first invoice”. Show charts once there’s data. |
+| What if the invoice fails to send? | Keep the draft, show delivery status and check for duplicates before retrying. |
+| If AI suggests a fee, who decides? | Show the source and let the freelancer edit or reject it before sending. |
+| How will we know the flow works? | Observe whether someone can send a first invoice and confirm delivery without help. |
 
-Use Product Design Pro to clarify what to build and why.
-Then use your preferred UI and coding skills to implement the flow.
+This is an illustration, not a research finding. The skill separates evidence from assumptions and flags what still needs testing.
 
-Return to Product Design Pro whenever you need to
-evaluate, refine or improve the experience.
+## Where it fits in your stack
 
-## Before, During and After You Build
+Use the skills together. Their roles overlap, but each answers a different question.
 
-| Stage | What your agent can do |
+| Skill | What to ask it |
 | --- | --- |
-| Before you build | Define problems, understand users, challenge assumptions and map journeys. |
-| While you build | Design interactions, information architecture, UI states and accessible experiences. |
-| Before you ship | Evaluate usability, check accessibility and define validation criteria. |
-| After you ship | Analyse feedback, investigate friction and prioritise improvements. |
+| **Product Design Pro** | What job matters, where could people get stuck and how can we validate the flow? |
+| Frontend Design / Taste Skill | How should the interface look and feel? |
+| UI UX Pro Max | Which UI patterns and palettes fit this experience? |
+| Superpowers / coding agents | How should we implement and test it? |
 
-## See the Difference
+## Before, during and after you build
 
-**Prompt:** "Build an invoicing app for freelancers."
+- **Before coding:** Define the problem, challenge assumptions and map the shortest useful flow.
+- **While building:** Specify loading, empty, error and recovery states, keyboard access and user control.
+- **Before shipping:** Review usability and accessibility, and define acceptance criteria.
+- **After launch:** Investigate friction, analyse feedback and prioritise fixes.
 
-Illustrative example:
+Routine refactors, dependency updates and cosmetic changes don’t need a design workflow.
 
-| Without structured product design | With Product Design Pro |
-| --- | --- |
-| Starts with a generic dashboard | Asks how a freelancer sends a first invoice and gets paid |
-| Displays charts with no existing data | Offers “Create your first invoice” before showing charts |
-| Focuses on the happy path | Considers failed payments, delivery errors and recovery |
-| Assumes the flow works | Tests whether someone can send an invoice and confirm delivery |
+## What’s inside
 
-The goal is not more documentation.
-It is better decisions and a better product.
+- **[Method routing](skills/product-design-pro/references/index.md):** Load the card that fits the decision. Connect methods only when one needs another’s output.
+- **AI-native interactions:** Design for [trust and uncertainty](skills/product-design-pro/references/ai-trust-and-uncertainty.md), [agent autonomy and human approval](skills/product-design-pro/references/agent-autonomy-and-approval.md).
+- **[Offline verification tools](skills/product-design-pro/README.md#optional-offline-tools):** Calculate WCAG contrast ratios, A/B test sample sizes and System Usability Scale (SUS) scores.
+- **[Evaluation evidence](#evaluation-status):** Inspect three blind pilots, their no-skill baselines and the limits of those comparisons.
 
-## What's Inside
+The skill is plain Markdown. The optional Python tools use only the standard library and run locally without network access.
 
-- **90 actionable design methods** spanning research,
-  strategy, interaction design, validation and delivery.
-- **Method routing** that selects and
-  connects methods based on the decision at hand.
-- **AI interaction methods** covering AI trust,
-  uncertainty, agent autonomy and human approval.
-- **Built-in verification tools** for WCAG contrast,
-  A/B test sample sizes and System Usability Scale (SUS).
-- **Evidence-based design** that separates observations,
-  interpretations and assumptions.
-- **Progressive disclosure** that loads relevant methods
-  on demand rather than loading the entire library.
-
-Plain Markdown. Optional Python tools using only the
-standard library. No external API or network calls
-required by the skill itself.
-
-## 90 Methods Across 6 Design Phases
+## 6 design phases · 90 methods
 
 | Phase | Methods | Purpose |
 | --- | ---: | --- |
@@ -123,34 +81,14 @@ required by the skill itself.
 The phases are not a mandatory sequence.
 Your agent enters wherever the task requires.
 
-## Try These Prompts
+## Prompts to try
 
-### For Vibe Coders
-
-- "Before writing code, help me define the core user
-  problem and design the simplest useful MVP."
-- "Review my app and identify the biggest usability
-  problems."
-- "Design an onboarding flow that helps new users
-  reach their first meaningful outcome."
-
-### For Software Engineers
-
-- "Before implementing this feature, define the
-  interaction states, edge cases and recovery paths."
-- "Review this interface for accessibility and
-  usability issues."
-- "Create implementation-ready UX specifications
-  and acceptance criteria."
-
-### For Designers and Product Teams
-
-- "Synthesise these interview notes and separate
-  evidence from assumptions."
-- "Run a heuristic evaluation and prioritise
-  improvements by user impact."
-- "Challenge this product direction and propose
-  the most useful validation method."
+| If you’re… | Ask your agent |
+| --- | --- |
+| Vibe coding | “Before we build, define the user problem and sketch the simplest useful first experience.” |
+| Engineering a feature | “Specify what happens if saving times out, including focus, recovery and acceptance tests.” |
+| Designing a flow | “Review this onboarding flow for accessibility and prioritise fixes by user impact.” |
+| Making a product decision | “Synthesise these interview notes, separate evidence from assumptions and suggest what to test next.” |
 
 ## Try it
 
