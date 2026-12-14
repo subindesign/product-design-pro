@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from itertools import takewhile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,9 +23,11 @@ class CatalogueTests(unittest.TestCase):
     def test_skill(self):
         text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         header, body = text.split("---\n")[1:3]
-        self.assertEqual(ROOT.name, "ux-methods")
+        self.assertEqual(ROOT.name, "product-design-pro")
         self.assertIn(f"name: {ROOT.name}\n", header)
-        description = re.search(r'^description: "(.+)"$', header, re.MULTILINE).group(1)
+        # Read this package's folded scalar without adding a YAML dependency.
+        lines = header.split("description: >-\n", 1)[1].splitlines()
+        description = " ".join(line.strip() for line in takewhile(lambda line: line.startswith("  "), lines))
         self.assertTrue(0 < len(description) <= 1024)
         self.assertLess(len(body.splitlines()), 500)
 

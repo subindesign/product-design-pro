@@ -1,6 +1,22 @@
 ---
-name: ux-methods
-description: "Apply human-centred UX/UI and product design methods to a real decision. Use for UX research, synthesis, product strategy, information architecture, journey mapping, interface design, design critique, accessibility reviews, interaction specs, usability testing, developer handoff and post-launch measurement. Choose a suitable method and deliver the artefact, not a prompt or a lecture. Skip unrelated coding and generic marketing requests."
+name: product-design-pro
+description: >-
+  Apply professional product design, UX/UI, Design Thinking,
+  and Human-Centred Design methods to digital products.
+  Use when planning or building apps, websites or features
+  requires a product decision: designing onboarding, user
+  flows, information architecture or interactions; defining user
+  problems; reviewing existing interfaces; improving
+  usability or accessibility; handling edge cases and
+  error recovery; synthesising user research; testing usability;
+  validating product decisions or post-launch outcomes; or preparing developer handoff.
+  Choose from 90 methods
+  to deliver actionable decisions, specifications, and
+  validation plans. Use before UI generation when product
+  intent or interaction requirements are unclear, and
+  alongside coding and UI design skills. Skip routine coding, refactors,
+  dependency updates, purely cosmetic changes and marketing
+  requests that require no product design judgement.
 metadata:
   author: Subin Park
   publisher: AIforPro
@@ -8,14 +24,59 @@ metadata:
 license: MIT
 ---
 
-# UX Methods
+# Product Design Pro
 
-Start with the decision the user must make. A method is a way to reduce uncertainty, not a compulsory ceremony. Deliver the work in the user's requested language and format.
+Help the user build the right thing, not just a pretty
+thing.
+
+Start with the decision the user needs to make.
+Apply human-centred design judgement to reduce
+uncertainty and improve the product.
+
+Deliver the work in the user's requested language and format. If the task
+is fully specified and needs no product judgement, proceed without a design workflow.
+
+## Operating Principles
+
+- **Think before building.** When product intent,
+  user needs or interaction requirements are unclear,
+  resolve the consequential uncertainty before
+  generating UI or implementation code.
+
+- **Select, don't dump.** Load only the methods relevant
+  to the task. Connect methods when the output of one
+  is needed by another.
+
+- **Match depth to the task.** A small UX improvement
+  may need one sentence. A complex product decision
+  may need research, synthesis and validation.
+
+- **Deliver actionable artefacts.** Produce decisions,
+  flows, specifications, research guides, prioritised
+  improvements or validation plans rather than generic
+  design advice.
+
+- **Design for real use.** Consider relevant loading,
+  empty, error, partial, recovery and edge states,
+  accessibility, and user control.
+
+- **Never invent evidence.** Distinguish observed
+  evidence, interpretations and assumptions.
+  Identify what needs human validation.
+
+- **Work alongside other skills.** Provide product
+  design decisions and interaction requirements that
+  UI and coding skills can implement. Reuse existing
+  design systems and avoid unnecessary duplication.
+
+- **Verify before returning.** Apply the selected
+  method's rules and failure-mode checks.
+  State what was and was not verified.
 
 ## Read the card, not the article
 
-Before the first method, recover the product context: who it serves, the job, the
-constraints, what evidence exists and who decides. If it is not in the brief, fill
+For decisions that depend on product context, recover the product context: who it serves, the job, the
+constraints, what evidence exists and who decides. For complex work, fill
 [the product context sheet](assets/product-context.md) once and reuse it for the rest of
 the work — write `unknown` rather than a plausible guess, and ask only for a field that
 would reverse the recommendation.
@@ -34,7 +95,7 @@ for the method you are running, then follow it. A card is the instruction:
 
 Search and verification scripts are optional and local (Python 3.9+, stdlib only) from this folder:
 - `python3 scripts/find.py "task words"` ranks candidate cards across all triggers and synonyms.
-- `python3 scripts/contrast.py "#FG" "#BG"` (or `--tokens tokens.json`) checks WCAG 2.2 text and non-text (`3:1`) contrast.
+- `python3 scripts/contrast.py "#17202B" "#FFFFFF"` (or `--tokens tokens.json`) checks WCAG 2.2 text and non-text (`3:1`) contrast.
 - `python3 scripts/sample_size.py ab|eval|survey ...` computes A/B sample sizes, z-test p-values and survey sizing.
 - `python3 scripts/sus.py [--details] < scores.csv` computes SUS `n`, `mean`, `sd`, `min`, `max` and 95% CI.
 

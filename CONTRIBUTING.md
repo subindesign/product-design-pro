@@ -9,8 +9,8 @@ is an instruction an agent follows, not a summary of an article.
   an opinion, and we cannot check it later. Say where it comes from.
 - **Pick the phase from the source, not the grouping you like.** The `Phase:` line follows
   what the article declares; where an article names two phases, the first one wins.
-- **Read a neighbour first.** Any guide in `skills/ux-methods/references/` shows the shape;
-  [competitor-feature-analysis.md](skills/ux-methods/references/competitor-feature-analysis.md)
+- **Read a neighbour first.** Any guide in `skills/product-design-pro/references/` shows the shape;
+  [competitor-feature-analysis.md](skills/product-design-pro/references/competitor-feature-analysis.md)
   is the reference example.
 
 ## The shape
@@ -26,6 +26,9 @@ Returns: <the artefact, concretely>
 
 ## Procedure
 1. **Step name.** Imperative instruction. → done when <a checkable criterion>
+
+## Switch or chain
+<when to use a different method, or which guide takes this output>
 
 ## Output
 <a skeleton of the artefact>
@@ -55,10 +58,10 @@ Returns: <the artefact, concretely>
 ## Check it
 
 ```sh
-cd skills/ux-methods
+cd skills/product-design-pro
 python3 -B scripts/check_cards.py <slug>       # schema, completion criteria, forbidden material
 python3 -B scripts/build_index.py               # regenerate the router from the guides
-python3 -B -m unittest discover -s tests -v    # 9 tests, including index sync
+python3 -B -m unittest discover -s tests -v    # includes index sync
 ```
 
 If your pull request adds or removes a guide, update the expected guide count in

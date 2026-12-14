@@ -1,12 +1,14 @@
-# UX Methods
+# Product Design Pro
 
-An [Agent Skills](https://agentskills.io/specification) package by AIforPro for product designers and teams working with AI agents.
+**Build the right thing. Not just a pretty thing.**
+
+An [Agent Skills](https://agentskills.io/specification) package by [AIforPro](https://aiforpro.ai) for vibe coders, designers, software engineers and product teams.
 
 Start with a product decision. Select a method, use real evidence and deliver the relevant design artefact. The library covers 90 methods across Empathise, Define, Ideate, Prototype, Test and Implement — 86 core Design Thinking methods plus 4 modern and AI-native methods. It's not a prompt collection.
 
 ## Install
 
-Copy this entire `ux-methods` folder into your agent’s skills directory. Check that the path ends in `ux-methods/SKILL.md`, not `ux-methods/ux-methods/SKILL.md`. To try it without installation, ask a file-capable agent to read [SKILL.md](SKILL.md) and follow it for your task. The guides require no credentials, network access or design plug-ins.
+Run `npx skills add subindesign/product-design-pro` or copy this entire `product-design-pro` folder into your agent’s skills directory. Check that the path ends in `product-design-pro/SKILL.md`, not `product-design-pro/product-design-pro/SKILL.md`. To try it without installation, ask a file-capable agent to read [SKILL.md](SKILL.md) and follow it for your task. The guides require no credentials, network access or design plug-ins.
 
 ## Try it
 
@@ -36,7 +38,7 @@ python3 -B -m unittest discover -s tests -v
 
 Search uses English task words and method names (both UK and US spelling), not a model. For other languages, let the agent translate the intent before looking up a card. `contrast.py` checks WCAG 2.2 text (`4.5:1` / `7:1`) and non-text UI border/focus (`3:1`) ratios and suggests nearest passing hex shades. `sample_size.py` computes A/B test sample sizes, two-proportion z-tests with 95% confidence intervals (flagging `n < 100` as directional), and survey sizing. The SUS calculator accepts no header or identifiers: exactly ten comma-separated integers from 1 to 5 per line, in standard item order, and prints `n`, `mean`, `sd`, `min`, `max`, and 95% confidence interval (`--details` adds per-participant scores and per-item means). It rejects malformed rows rather than reporting a partial score.
 
-With the optional upstream [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) installed, run `skills-ref validate ./ux-methods` from the parent directory.
+With the optional upstream [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) installed, run `skills-ref validate ./product-design-pro` from the parent directory.
 
 ## Editorial scope
 
