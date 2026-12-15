@@ -19,24 +19,24 @@ Returns: a critique log — each comment typed as observed, preference, question
 
 ## Output
 
-```md
-**Artefact:** onboarding, screens 1–4 · **Version:** v4, 2026-03-02 · **Stage:** pre-test
-**Decision this critique serves:** which layout to test first
-**Asked:** step 2 → 3 path · CTA wording · what you would cut
+### Worked example · editorial simulation
 
-| # | Reviewer (role) | Type | Where | Comment | Theme | Decision |
-|---|---|---|---|---|---|---|
-| 1 | engineer | constraint | step 3 | no resend path if the code expires | recovery gaps | accept |
-| 2 | content designer | preference | step 2 | "Continue" hides the commitment | label clarity | test |
+**Invite dialog v6.** Decide which error treatment to build. Ask reviewers to inspect a rejected address and the recovery route.
 
-**Themes:** theme · reviewers (n) · strongest example · decision (`accept` | `defer` | `test` | `reject`)
-**Needs evidence:** claim to test · method · what would change the design
-**Returned:** what reviewers were told, and when
-```
+|ID and reviewer|Type and location|Comment|Disposition|
+|---|---|---|---|
+|C1 E1 engineering|Observed, address field|Error disappears on edit|Recovery theme, retain until valid|
+|C2 E1 engineering|Question, submit|Can an invalid address still submit?|Recovery theme, verify rejection|
+|C3 E2 engineering|Constraint, error banner|Server returns field codes|Recovery theme, map codes inline|
+|C4 D1 design|Preference, footer|Prefer a shorter label|Copy theme, defer|
+
+Recovery has two reviewers across three comments. Copy has one. Return decisions to E1, E2 and D1. Test correction with an actual invitee before describing any user benefit.
 
 Acceptable when every theme can be traced to named comments, and no peer opinion has been promoted to a user finding.
 
 ## Rules
+
+- Use stable reviewer IDs alongside roles. Report reviewer count as unknown if the records cannot distinguish individuals.
 
 - Context precedes critique: objective, stage, what is tested, what is open, what decision is pending.
 - Specific questions get specific answers; a general invitation produces general opinions.

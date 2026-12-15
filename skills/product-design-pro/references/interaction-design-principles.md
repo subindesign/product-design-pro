@@ -20,22 +20,29 @@ Returns: a transition table per control — affordance cue, trigger, immediate f
 
 ## Output
 
-```md
-**Control:** Archive row · **Platform:** web, iOS · **Inputs:** pointer, keyboard, touch, screen reader
+### Worked example · editorial simulation
 
-| Cue | Trigger | Immediate feedback | Settled state | Failure | Reverse | Alternative input | Checked |
-|---|---|---|---|---|---|---|---|
-| Row menu › Archive, verb + object | Activate item | Row dims, toast “Archived” with Undo | Row removed, focus on next row | Item locked → message names the owner | Undo restores at prior position with focus | Keyboard: same menu, no hover needed | iOS 17, Chrome, VoiceOver |
-```
+**Archive a conversation · desktop and touch.** A visible Archive button carries the conversation name in its accessible label. Activate with click, tap, Enter or Space. All transitions await device checks.
+
+|Trigger|Immediate feedback|Settled result and focus|
+|---|---|---|
+|Activate|Keep row in place, show Archiving, lock repeat actions|On confirmation remove row, announce Archived and offer Undo. Move focus to next row or list heading.|
+|Lock rejection|Stop progress|Keep row, explain lock, restore button focus|
+|Timeout|Show Checking archive status|Query status before allowing another request|
+|Undo|Show Restoring|After confirmation reinsert in original position and focus its control. Explain any rejection.|
+
+Simulate a delayed lock and verify that neither Archived nor Undo appears. Check reading order and keyboard access to Undo without relying on a gesture.
 
 Acceptable means a developer can build the control from the table without inventing a state, and a reviewer can press it and match what they see to a row.
 
 ## Rules
 
+- During a pending change, show progress. Only announce success and offer reversal after confirmation. Restore context and explain recovery on rejection.
+
 - Feedback arrives during the wait and describes what actually happened; a success state before the work is done misreports the system.
 - Never make hover, colour, animation or a hidden swipe the only way to find or operate a control.
 - Appearance must not promise a behaviour the control lacks; two controls styled alike with different consequences is a defect, not a style choice.
-- A destructive or financial action is never assumed safe to repeat — deduplicate or confirm before it ships.
+- A destructive or financial action is never assumed safe to repeat — require operation-level deduplication before shipping, even when the action also has confirmation.
 - Standard formats win unless evidence says otherwise: play, pause, back, close and search teach themselves.
 - Stop when the transition is specified and checked. Motion beyond explanation adds latency without telling the person anything.
 

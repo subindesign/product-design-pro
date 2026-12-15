@@ -19,18 +19,18 @@ Returns: a scene strip for one path — a named actor and constraint, a specific
 
 ## Output
 
-```md
-**Cast:** commuter, one hand free, patchy signal · **Path:** reschedule an appointment · **Register:** observed
-**Fidelity:** sketch · **Evidence:** interviews (4), test recordings (2)
+### Worked example · editorial simulation
 
-| Panel | Scene (place, device, trigger) | Action | What they see | Caption (intent / feeling) | Source |
-|---|---|---|---|---|---|
-| 1 | Platform, phone in hand, train delayed | Opens the reschedule form | Spinner, then "saved for later" | "I'll finish this where there's signal" | observed, session 4 |
-| 2 | … | | | | |
+**Proposed strip · Mina, a commuter booking a locker on a crowded platform.** One hand free. Panels 1–2 come from observation O4. The recovery is a design hypothesis.
 
-**Beats** — trigger → attempt → obstacle → recovery → wider result, one line each.
-**Open questions** — panels resting on assumption, and the observation that would settle each.
-```
+|Beat|Visible action and response|Caption|
+|---|---|---|
+|Trigger|Mina opens the locker map on her phone. One small locker remains.|She needs storage before the train.|
+|Obstacle|She enters a bag size as signal drops. The map freezes.|She cannot tell whether space is reserved.|
+|Recovery|On reconnection a draft appears with “Check availability”. She taps it.|She can reuse the size without assuming a hold.|
+|Consequence|The locker is gone. She accepts a nearby alternative and receives a code.|She can leave her bag at the next platform.|
+
+Test the stale-inventory branch and confirm the expiry policy before treating either recovery panel as feasible.
 
 Acceptable when one protagonist carries every panel, the obstacle and recovery are present, and each caption could not be swapped with another panel's without being wrong.
 

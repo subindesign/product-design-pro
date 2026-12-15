@@ -26,17 +26,25 @@ Returns: a fielded questionnaire with its sampling frame, a per-item distributio
 
 ## Output
 
-```md
-**Decision:** … · **Fielded:** YYYY-MM-DD to YYYY-MM-DD · **Frame:** … (excludes …) · **n:** 212 (new 94 / returning 118)
-| # | Item as fielded | Type | n | Distribution | Segment cut | Read |
-| Q4 | "I can find what I need without asking for help" | 7-pt Likert | 212 | mean 6.1 (pre-launch 4.8) | new 5.4 · returning 6.4 | the lift sits with returning users |
-**What this cannot show** — non-response, the excluded frame, any causal claim.
-**Next** — the qualitative question that would explain the result, and who to ask.
-```
+### Worked example · editorial simulation
+
+**Do returning readers find saved items easier to retrieve?** In-app invitation on 7 June 2026 to readers active that week. Pilot wording with two non-sample readers. One complete response per reader, 100 valid, two incomplete excluded.
+
+“How easy was it to find your saved item between 1 and 7 June?” Five points from very difficult to very easy. Offer “did not try” outside the scale.
+
+|Group|Counts at 1 / 2 / 3 / 4 / 5|Mean|
+|---|---|---|
+|New, 40|2 / 6 / 12 / 10 / 10|3.50|
+|Returning, 60|0 / 4 / 6 / 20 / 30|4.27|
+|All, 100|2 / 10 / 18 / 30 / 40|3.96|
+
+Returning readers rate it higher in this sample. No earlier segment data support a change claim. Invite low scorers to demonstrate retrieval before revising the label. Inactive readers are absent.
 
 Acceptable when every figure is traceable to a question number and a date. Reject any percentage without a base, and any causal sentence attached to cross-sectional data.
 
 ## Rules
+
+- Reconcile the total with the segment counts and means. State any weights, missing responses and rounding. A pooled baseline alone cannot establish which segment changed.
 
 - Quote the wording as fielded, never a paraphrase; keep each questionnaire version with its fielding dates.
 - Put n and the denominator on every figure; a proportion with no base is not a finding.

@@ -18,26 +18,24 @@ Returns: an autonomy and control specification — action-by-action autonomy tie
 
 ## Output
 
-```md
-**Workflow:** Automated invoice follow-up agent · **Scope:** Payments workspace
+### Worked example · editorial simulation
 
-| Step / action | Side effect | Reversible? | Autonomy tier | Approval / recovery contract |
-|---|---|---|---|---|
-| Read overdue ledger | Read-only | — | Autonomous | Logged in visible activity strip |
-| Draft reminder email | Local draft | Yes | Act-with-undo | Editable draft preview; Discard restores |
-| Send email to customer | External send | No | Confirm | Preview recipient, amount, exact body; explicit "Send reminder" |
-| Pause mid-run | Partial state | — | User interrupt | Marks sent vs unsent rows; never re-sends `unknown` rows before status check |
+**Publish a rota change · coordinator permissions only.** Show team name, shift, before and after, and affected recipients in the preview. Keep Cancel first.
 
-**Permissions:** Agent inherits actor permissions; mid-run revocation halts pending mutations and preserves unsent drafts.
-**Audit:** Action, timestamp, approving actor, target ID and outcome stored per step.
-```
+|Action|Consequence and tier|Control and recovery|
+|---|---|---|
+|Read Team West|Read only, autonomous within scope|Show roster access in activity|
+|Edit a private draft|Local, act with undo|Restore saved draft on Undo|
+|Change shared shift and notify|Edit reversible, email irreversible, confirm|Preview “Tue 9 → Tue 11” and recipient list. Require “Update and email 3 people”.|
+
+Persist authorisation, operation ID, actor, target, time and result. If a user stops after one send and a timeout, show sent, unknown and not started separately. Lock the first two against replay across reloads. Resolve the unknown from send records before any new attempt. Permission loss stops queued work and preserves the local draft.
 
 Acceptable when an engineer can enforce every approval gate, interrupt state and idempotency boundary from the table without guessing which actions may run automatically.
 
 ## Rules
 
 - Irreversible external actions (charges, deletions, sends, permission grants) require explicit human confirmation unless the user pre-authorised a bounded, revocable policy.
-- Reversibility governs autonomy: reversible actions earn `act-with-undo`; irreversible ones require `confirm`.
+- Classify the entire chain of side effects. Use undo only when it reverses all consequences. If a shared edit also sends notifications, apply the external-action approval rule before editing.
 - An approval dialog must show the exact object and consequence in plain language, not a generic "Continue?".
 - Never silently retry a mutating tool call whose outcome is `unknown`; reconcile authoritative state first.
 - Every autonomous loop must expose an always-reachable Stop control and a clean human takeover state.

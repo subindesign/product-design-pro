@@ -10,7 +10,7 @@ Returns: a short set of house heuristics — each with trigger, instruction, exc
 
 1. **Name the repeated decision.** Identify the choice that recurs across screens and gets settled ad hoc each time: how a save is confirmed, where an action sits in a list, what a destructive control looks like. Take it from review comments, inconsistency reports or the design system's issue list. → done when one sentence names the decision, the screens it appears on and the cost of deciding it differently each time.
 2. **Fix the governing set before evaluating anything.** Inherited rules first — Nielsen's ten usability heuristics, or the platform's own guidelines for a native app — then the house rules this product needs beyond them. One set across the review, so findings stay comparable. → done when the set is listed and each rule is one sentence, not an adjective.
-3. **Write each house rule with its trigger, instruction and exception.** The trigger is the situation the rule fires in; the instruction is what to do; the exception names the competing heuristic that wins and when — error prevention overriding consistency, for example. → done when a developer could apply the rule to an unseen screen and reach the same decision.
+3. **Write each house rule with its trigger, instruction and exception.** Keep explicit requirements intact. A narrower trigger needs approval and evidence. The trigger is the situation the rule fires in and the instruction is what to do; the exception names the competing heuristic that wins and when — error prevention overriding consistency, for example. → done when a developer could apply the rule to an unseen screen and reach the same decision.
 4. **Demonstrate the rule on two components.** One that follows it and one at the boundary where it nearly breaks, so the edge of the rule is visible rather than implied. → done when both examples sit beside the rule in the document and neither needs a narrative to be understood.
 5. **Walk the flows screen by screen against the set.** Record the element, the state and the exact copy you saw before writing any verdict. Work the key flows only; ten rules across twenty screens produces fatigue, not coverage. → done when every screen in scope has a row per rule, and unreviewed screens are listed as out of scope rather than left blank.
 6. **Tag severity against a local threshold.** `blocker` when the task cannot be completed, `major` when it is completed with risk or repeated effort, `minor` when it costs a detour, `cosmetic` when it is appearance alone. → done when every severity is justified by the observation on the same row, and any row without an observation is deleted.
@@ -20,20 +20,21 @@ Returns: a short set of house heuristics — each with trigger, instruction, exc
 
 ## Output
 
-```md
-**Decision covered:** … · **Rule set:** Nielsen 10 + 4 house rules · **Flows in scope:** … · **Out of scope:** …
+### Worked example · editorial simulation
 
-| Rule | Trigger | Instruction | Exception |
-|---|---|---|---|
-| Show status beside the object it describes | A change persists on save | Place saved/failed state next to the edited object | If navigation would discard work, a leave-warning outranks this |
+**Editor feedback rules · review build 16, 12 June.** Decide where to communicate operation status.
 
-| Screen / step | Rule or heuristic | Observation (element, state, copy) | Severity | Root cause | Fix |
-|---|---|---|---|---|---|
-| Onboarding · email | Error prevention | No inline validation; invalid characters accepted until submit | major | Validation only at submit | Validate on blur, show allowed characters |
+|Rule and trigger|Two applications|Exception|
+|---|---|---|
+|H1 Show progress by the affected object during a wait|Save beside document title, upload beside attachment|If leaving with unsaved changes use H2|
+|H2 Warn on departure with unsaved changes, including pending or failed saves|Warn before closing an unsaved draft or leaving an incomplete upload|Allow immediate exit once the latest version is confirmed saved|
 
-**Clusters:** root cause · findings · fix · rank
-**Exceptions:** violation · reason · evidence · test that would overturn it
-```
+|Observed in build|Severity and rule|Correction and check|
+|---|---|---|
+|Save spinner appears only in footer, editor E2|Medium, H1|Place Saving by title and confirm Saved follows acknowledgement|
+|Close discards pending image, editor E3|High, H2|Offer Stay and verify upload continues|
+
+These observations justify checks. Whether people miss the footer still needs observation.
 
 Acceptable means every finding can be re-observed on the stated screen, every fix names the rule it satisfies, and the document survives a handover to someone who was not in the review.
 

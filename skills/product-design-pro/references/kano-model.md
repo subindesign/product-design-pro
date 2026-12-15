@@ -19,20 +19,28 @@ Returns: a per-feature classification table — respondent counts per category, 
 
 ## Output
 
-```md
-**Features:** 7 · **Respondents:** 34 field staff (office survey runs next week) · **Collected:** 2026-02-09
-**Response set:** like · must be · neutral · tolerate · dislike
+### Worked example · editorial simulation
 
-| ID | Feature | Must-be | Performance | Attractive | Indifferent | Reverse | Unclassified | Effort basis | Call |
-|---|---|---|---|---|---|---|---|---|---|
-| F3 | Offline job sheets | 26 | 4 | 2 | 1 | 0 | 1 | eng: 3 sprints | MVP |
-| F5 | Shift swap requests | 6 | 14 | 9 | 4 | 0 | 1 | eng: 5 sprints | next |
+**Field crew survey · 6 May 2026, eight responses.** Ask “How do you feel if job sheets work offline?” and “How do you feel if job sheets require a connection?” Use the response set in step 3.
 
-**Read:** F5 splits performance 14 / attractive 9, with 4 indifferent and one office segment still unsampled — held at `next` rather than MVP.
-**Re-run when:** office responses land, or a competitor ships offline sheets.
-```
+Read presence down and absence across. A = attractive, O = performance, M = must-be, I = indifferent, R = reverse, Q = questionable. Keep Q and incomplete pairs unclassified. This coding follows [Sauerwein and colleagues, figure 6](https://faculty.kfupm.edu.sa/CEM/bushait/CEM_515-082/kano/kano-model2.pdf#page=6).
 
-Every cell is a count, not a verdict. The `Read` line carries only differences the counts support, and every `Call` sits against a dated effort basis with a source.
+|Present / absent|Like|Must be|Neutral|Tolerate|Dislike|
+|---|---|---|---|---|---|
+|Like|Q|A|A|A|O|
+|Must be|R|I|I|I|M|
+|Neutral|R|I|I|I|M|
+|Tolerate|R|I|I|I|M|
+|Dislike|R|R|R|R|Q|
+
+|Crew|M|O|A|I|R|Unclassified|
+|---|---|---|---|---|---|---|
+|Remote|3|1|0|0|0|0|
+|Urban|0|1|1|1|0|1|
+
+The urban like/like pair needs clarification. Remote responses lean toward must-be. Given Engineering’s two-sprint estimate on 7 May, scope offline sheets for a remote-crew MVP first. Reassess after the next crew rotation.
+
+Check that the category counts sum to the number of responses in each segment. Explain what the counts support and cite a dated effort estimate for each release decision.
 
 ## Rules
 

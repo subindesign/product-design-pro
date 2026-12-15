@@ -37,3 +37,19 @@ If implementation is requested, preserve the entry and associate the message wit
 **Open dependency:** Can the service recognise a repeated attempt and return authoritative status? If not, define a support reconciliation path. Do not promise a safe automatic retry.
 
 **Test:** Interrupt after server acceptance but before the response, reopen with larger text enabled, navigate by keyboard or assistive technology and retrieve one receipt. Record the actual result before claiming success.
+
+## 4. A capacity-limited service
+
+**Brief:** A repair shop can inspect six bikes a day. Customers call for updates. The owner wants to sell a same-day guarantee, but nobody has measured when parts arrive.
+
+**Decision:** Keep the existing turnaround promise for now. Test an inspection update that gives a reliable next contact time. Calls suggest uncertainty. They do not establish demand for a faster paid repair.
+
+| Option | What the rider gains | Constraint and reason to reconsider |
+|---|---|---|
+| Current service | A familiar pickup arrangement | Repeated calls take time away from inspections. Measure their frequency first. |
+| Inspection update | A time to expect news, even when parts are delayed | Sending updates costs staff time. Stop if missed updates increase uncertainty. |
+| Paid same-day promise | A shorter wait when parts are available | Excess commitments could displace existing bookings. Reconsider for stocked repairs if measured capacity and paid demand support it. |
+
+**Proposed test:** The shop lead compares similar repair types across two weeks, first with current service and then with manual updates. Track repeat status calls per open repair, staff minutes and late pickups. Keep the update only if repeat calls fall without increasing staff time or late pickups. Check for changes in repair mix before attributing an effect.
+
+**Handoff:** The rider must distinguish “Next update by 3 pm” from “Ready for pickup”. The designer can choose the layout. With a delayed part, verify that reopening the job still shows the next update and never offers pickup. This is a proposed check.

@@ -13,26 +13,23 @@ Returns: a sort plan plus a grouping table over the item set — modal group and
 3. **Write the item set in plain language, with no category clues.** Ten to thirty items, each naming something a person would recognise and want. Strip internal names, tool names and words that name their own destination ("Settings", "Tools", "Reports", "Misc"). If the inventory is unknown, ask for it rather than inventing items. → done when the count is 10–30 and no item contains a category name or internal code.
 4. **Set the segments and their sample size.** A segment is a group whose vocabulary or task differs — role, region, experience level. Five to ten participants per segment; below five, label the result directional. → done when each segment carries a participant count and the analysis is set to report per segment rather than pooled.
 5. **Capture the rationale, not just the piles.** In a moderated sort, ask why each contested card went where it did; in an unmoderated one, read the comment field and the placement record rather than only the final piles. → done when each contested item has a recorded reason, or the absence is logged.
-6. **Analyse co-occurrence in code.** Build an item × group table, report agreement as the number of participants choosing the modal group out of the segment total, and list items with no majority. Keep minority groupings that recur across participants even when they are not modal. → done when every item has an agreement figure and the no-majority items are listed separately.
+6. **Analyse co-occurrence in code.** State how many groups each person could choose per item. For single placement, reconcile totals with valid sorters before interpreting agreement. For multiple placements count each person once per group and flag overlap. Build an item × group table, report agreement as the number of participants choosing the modal group out of the segment total, and list items with no majority. Keep minority groupings that recur across participants even when they are not modal. → done when every item has an agreement figure and the no-majority items are listed separately.
 7. **Harvest labels from the participants.** Collect the names people gave their groups, merge near-duplicates with a count, and split labels that mean different things ("Reports" as exports versus analytics). Keep per-region preferences where they differ. → done when each proposed group carries candidate labels with counts and any regional split.
 8. **Convert to navigation hypotheses.** A sort shows where items belong conceptually, not whether people find them in a live hierarchy. Phrase each implication as a testable statement with the tree test that would settle it. → done when every implication is a hypothesis with a named test, and no sitemap is offered as the finding.
 
 ## Output
 
-```md
-**Decision:** … · **Type:** open | closed | hybrid · **Segments:** admin (n=6) · viewer (n=5)
-**Items:** 22 · **Sessions:** 11, 2026-03-02 to 2026-03-09
+### Worked example · editorial simulation
 
-| Item | Modal group | Agreement | Contested with | Participant rationale |
-|---|---|---|---|---|
-| Refund status | Billing | 5/6 | History (3/6) | "History is where I look after the fact" |
+**Library navigation.** Six returning borrowers (P1–P6) each placed twelve cards once in an open sort. Here are three contested items. Combine “My books” and “My loans” after checking both rationales. Keep “Account” distinct.
 
-**Groups** — proposed name · items · candidate labels (count) · minority variant.
-**Ambiguous items** — no majority: item · split · wording to fix before rerunning.
-**Unresolved labels** — label · the two meanings participants gave it.
-**Navigation hypotheses** — "if invoices sit under Billing, finding a refund succeeds", with the tree test that settles it.
-**Limits** — participants per segment, moderated or not, items rewritten from internal names.
-```
+|Item|Leading group|Other placements|Reason|
+|---|---|---|---|
+|Extend loan|My loans 5/6|Account 1/6|P2 wanted to start from the book|
+|Pay late fee|Account 4/6|My loans 2/6|P4 expected the charge beside the loan|
+|Find receipt|Account 3/6|My loans 3/6|P6 searched by book|
+
+The 18 placements shown reconcile. Receipt has no majority. Four suggested “My loans” and two “My books”. Try a receipt link from each branch in a tree test. Keep both routes provisional until first choices are observed.
 
 Acceptable when every group line cites participant counts, the contested items stay visible rather than averaged away, and nothing claims the menu now works.
 

@@ -26,23 +26,18 @@ Returns: a keep, revise or reconsider decision on the released change, with the 
 
 ## Output
 
-```md
-**Release:** … · **Live since:** 2026-… · **Window reviewed:** … · **Cohorts:** …
-**Predicted:** … · **Success metric:** … · **Guardrails:** …
+### Worked example · editorial simulation
 
-| Measure | Expected | Observed | Window / population | Source | Confounder |
-|---|---|---|---|---|---|
-| Activation | … | … | … | analytics, tickets | other release in window |
+**Revise before expanding.** Release 4, 1 June 2026. The May plan predicted more completed uploads without exceeding 2% retry failures. Compare exposed teams in matched seven-day windows.
 
-**Confirmed** — finding · two sources
-**Unconfirmed signal** — movement · what would resolve it
-**What worked** · **What didn't** · **Unknown**
-| Action | Evidence | Owner | Due | Check |
-| --- | --- | --- | --- | --- |
-| Rewrite the failure microcopy for promo codes | 14 tickets, 2 sessions | … | 2026-… | same task, 5 runs |
-```
+|Measure|Before → after|Evidence and uncertainty|
+|---|---|---|
+|Completed within a day|70/100 → 80/100|Job ledger J4. New onboarding also launched.|
+|Failed retries|1/100 → 4/100|Error log E4 and two support cases describe a lost connection. Guardrail breached.|
 
-Acceptable when a reader can see what was predicted, what was observed, and which claim rests on one source. A retro that reads as a list of opinions is not acceptable.
+Completion moved in the desired direction. The release’s contribution remains unknown. Hold expansion and have the upload lead reproduce connection loss by 12 June. Review on 19 June with comparable exposure and reopen rollout only after retry failures return within the limit. Carry unresolved cases forward.
+
+Acceptable when the record states keep, revise or reconsider, the reason and the next review trigger, and a reader can see what was predicted, what was observed, and which claim rests on one source. A retro that reads as a list of opinions is not acceptable.
 
 ## Rules
 

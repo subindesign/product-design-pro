@@ -104,6 +104,40 @@ ALIASES = {
 
 PHRASE_BOOSTS: list[tuple[re.Pattern[str], list[tuple[str, float]]]] = [
     (
+        re.compile(
+            r"\b(?:leave|leaving|left)\b.{1,55}\b(?:for|in favou?r of)\b"
+        ),
+        [("jobs-to-be-done", 12.0)],
+    ),
+    (
+        re.compile(r"\b(?:build|design|create) (?:a|an|our) (?:new )?(?:[\w-]+ ){0,4}(?:app|product|service) for\b"),
+        [("problem-statement", 12.0), ("jobs-to-be-done", 10.0)],
+    ),
+    (
+        re.compile(r"\b(?:fewer (?:completed|successful)|(?:completion|conversion|orders?|signups?) (?:fell|dropped|declined)|drop in (?:completion|conversion))\b"),
+        [("funnel-analysis", 18.0), ("funnel-conversion-metrics", 8.0)],
+    ),
+    (
+        re.compile(r"\b(?:switch(?:ing|ed)?|mov(?:e|ed|ing)) (?:away )?from\b.{1,60}\bto\b"),
+        [("jobs-to-be-done", 8.0)],
+    ),
+    (
+        re.compile(r"\b(?:expert (?:usability |ux )?review|critique (?:this |a )?screenshot)\b"),
+        [("heuristic-evaluation", 10.0)],
+    ),
+    (
+        re.compile(r"\bunsaved (?:changes|edits|work|draft)\b"),
+        [("edge-case-mapping", 12.0), ("interaction-design-principles", 6.0)],
+    ),
+    (
+        re.compile(r"\b(?:time[sd]? out|timeout|duplicate (?:write|send|submission)|sending twice)\b"),
+        [("edge-case-mapping", 12.0), ("ui-specifications", 6.0)],
+    ),
+    (
+        re.compile(r"\b(?:existing|current|proposed) (?:menu|hierarchy|navigation|tree)\b.{0,55}\b(?:test|find|validate)\b"),
+        [("tree-testing", 10.0)],
+    ),
+    (
         re.compile(r"\b(vibe cod\w*|from scratch|where to start|new mvp|plan\w* an mvp|\bmvp\b)"),
         [("problem-statement", 12.0), ("jobs-to-be-done", 10.0), ("ux-goals", 9.0), ("wireframing", 8.0)],
     ),
@@ -291,6 +325,13 @@ def rank(query: str) -> list[tuple[float, str, str, str]]:
         if pattern.search(q_norm):
             for slug, pts in boosts:
                 phrase_bonus[slug] = phrase_bonus.get(slug, 0.0) + pts
+
+    # Require both the actor and a control decision. A generic AI question may
+    # concern uncertainty or content quality rather than permission to act.
+    if (terms & {"agent", "assistant", "ai", "automation"}
+            and terms & {"approve", "approv", "approval", "irreversible", "authorise", "permission"}):
+        slug = "agent-autonomy-and-approval"
+        phrase_bonus[slug] = phrase_bonus.get(slug, 0.0) + 14.0
 
     matches = []
     for title, slug, use, returns in _load_cards():

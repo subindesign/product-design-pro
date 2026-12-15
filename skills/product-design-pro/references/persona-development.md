@@ -19,17 +19,16 @@ Returns: two to five behaviour-based persona records with their evidence base, d
 
 ## Output
 
-```md
-**Research base:** `<n>` interviews (`<first date>` → `<last date>`) · `<n>` usability sessions · survey n=`<n>`
-**Decision this informs:** …
+### Worked example · editorial simulation
 
-| Persona | Defining behaviours | Goal | Constraints | Abandonment trigger | Design implication | Evidence | Confidence |
-|---|---|---|---|---|---|---|---|
-| Occasional submitter | Submits quarterly; re-reads help each time | Get it right first time | No admin rights | Error with no recovery path | Guided review before submit | P1, P4, P7 | validated |
+**Decide how to open the inventory tool.** Six distinct warehouse staff observed in March and April 2026. Match repeat visits by participant ID.
 
-**Outliers:** …
-**Assumptions checked:** claim · supported | contradicted | unaddressed · source
-```
+|Behaviour group|Evidence and confidence|Design instruction|
+|---|---|---|
+|Daily pickers|P1–P3 scanned the next bin on both visits, six sessions, repeated pattern|Return to scan with the prior aisle visible|
+|Cycle counters|P4–P5 checked totals before scanning in April only, two sessions, provisional|Offer a count summary before scanning and retest|
+
+P6 switched behaviour by task. Prefer a reversible view switch over permanent assignment. Night staff are unsampled. If the same people switch routinely, design for tasks and retire the persona split.
 
 Each row must read as a design instruction, and its confidence must be visible without reading the method. Demographics appear only where they change a decision; the outlier line is never empty by default.
 

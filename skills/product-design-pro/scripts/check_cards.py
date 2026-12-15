@@ -6,8 +6,8 @@ that shape from drifting back into human-facing prose:
 
     python3 -B scripts/check_cards.py [slug ...]
 
-Checks per card: required sections in order, a numbered Procedure whose every
-step ends on a completion criterion, one source article, no prompt bodies and no
+Checks per card: required sections in order, a numbered Procedure with completion
+criteria, a labelled example, a source article, no prompt bodies and no
 human session logistics (duration, difficulty, team assignments).
 """
 
@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCES = ROOT / "references"
-SECTIONS = ["## Procedure", "## Output", "## Rules", "## Failure modes", "## Source"]
+SECTIONS = ["## Procedure", "## Output", "## Rules", "## Failure modes", "## Switch or chain", "## Source"]
 MIN_WORDS = 320
 MIN_STEPS = 5
 MAX_STEPS = 9
@@ -69,6 +69,17 @@ def check(path: Path) -> list[str]:
         for number, step in enumerate(steps, 1):
             if "done when" not in step:
                 problems.append(f"step {number} has no 'done when' completion criterion")
+
+    output = text.partition("## Output\n")[2].partition("## Rules\n")[0]
+    label = "### Worked example · editorial simulation"
+    if output.splitlines().count(label) != 1:
+        problems.append("expected one labelled worked example")
+    else:
+        example = output.split(label, 1)[1].strip()
+        if not example or example.startswith(("Acceptable ", "Acceptable:")):
+            problems.append("missing worked example content")
+        if re.search(r"…|YYYY-MM-DD|<placeholder>", example):
+            problems.append("unfinished placeholder in worked output")
 
     words = len(re.findall(r"[A-Za-z][A-Za-z'-]+", text))
     if words < MIN_WORDS:

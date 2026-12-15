@@ -18,17 +18,16 @@ Returns: goal statements in "wants to … so they can …" form, each tagged fun
 
 ## Output
 
-```md
-**Evidence base:** interviews (9) · support theme "reschedule" (41 calls, Feb) · test (5 participants)
+### Worked example · editorial simulation
 
-| # | Goal (wants to … so they can …) | Type | Evidence | Failure signal | Next use |
-|---|---|---|---|---|---|
-| 1 | reschedule without calling support, so the appointment fits the week | functional | 6/9 interviews; 41 calls/month | calls tagged "reschedule" | test task + KPI |
-| 2 | feel sure the new time held | emotional | 3 quotes about double-booking | re-checking the app within the hour | design review |
+**Goal review · rescheduling.** Interview set I1–I9, June. Decide what the confirmation must communicate.
 
-**Baselines** — metric · value · window · measured | absent · owner.
-**Guardrails** — the outcome this work must not worsen, with its current value.
-```
+|Goal|Evidence|Failure signal|Next use|
+|---|---|---|---|
+|Functional · wants to change time so they can attend without calling|6/9 described calling, I1–I6|Another call needed to finish|Observe independent rescheduling|
+|Emotional · wants to trust the new time so they can stop worrying about two appointments|I2, I5 and I8 described double-booking worries|Person still expects two bookings after confirmation|Test a read-back of the schedule|
+
+A return visit is a proxy. Ask whether it was for directions or reassurance before coding doubt. Check the old slot is released and only one appointment remains.
 
 Acceptable when every goal has evidence and a failure signal, the functional and emotional lines are visibly different in kind, and no goal is a renamed feature.
 

@@ -19,26 +19,26 @@ Returns: a readiness record — the protocol as it was run, every defect with th
 
 ## Output
 
-```md
-**Pilot:** 2026-02-13 · 2 participants (1 other-team, 1 recruited proxy) · build 2026-02-12.3 · remote moderated
-**Protocol:** v3 → v4 · **Notes:** same capture format and scoring sheet as the main study
+### Worked example · editorial simulation
 
-| # | Moment | Defect | Type | Evidence | Repair | Status |
-|---|---|---|---|---|---|---|
-| P1 | task 2, 00:04:10 | "set up your account" read as "log in" | script | participant asked which | reworded to outcome plus start state | fixed and re-run |
-| P2 | task 3, 00:11:40 | Continue hotspot linked to the previous screen | prototype | participant returned to step 2 | relinked; missing state added | fixed and re-run |
-| P3 | whole session | moderator filled a six-second silence | moderation | transcript | hold silence, count to ten | accepted, re-observe in main |
+**Pilot · booking web build 7, 6 June 2026.** Two rehearsal participants. Protocol v2 uses the same moderator, remote setup and capture sheet planned for the main study.
 
-**Intro coverage:** purpose · voluntary · think-aloud · note-taking · recording consent — all said
-**Go / no-go:** script clear · tasks realistic · prototype intact · recording works · timing fits · analysis consistent
-**Changed since pilot:** … · **Protocol version for main study:** v4
-```
+Opening — “We are testing the booking flow. You can stop at any time. May we record your screen and voice? Tell us what you are looking for as you go.” Rehearse think-aloud and explain note-taking before starting.
+
+|Moment|Defect and evidence|Repair and readiness|
+|---|---|---|
+|P1, 03:10|“Use Edit” gave away the path, transcript T1|Change to “You now need Friday instead.” P2 completed the rehearsal without a hint. Go for wording.|
+|P2, 05:04|Screen recording stopped during confirmation, log L2|Restore capture and rerun the full path. No-go pending review.|
+
+Move to v3. Keep pilot responses separate from main data. Retain or erase recordings under the agreed consent terms. Launch only after capture and scoring have been rehearsed successfully.
 
 Acceptable when the main study can be run from the record by someone else, and every change between pilot and study is visible with its reason.
 
 ## Rules
 
-- A pilot is the real session with a disposable participant: same setup, same script, same moderator behaviour.
+- Keep pilot data separate from main-study results when the protocol changes. Document retention and disposal under the agreed consent terms.
+
+- A pilot is the real session with a rehearsal participant whose consent covers the pilot: same setup, same script, same moderator behaviour.
 - Change the protocol between runs, never mid-run, and record which version each session used.
 - Pilot data does not join the main sample when the protocol changed. If it must, say which version produced it.
 - Internal participants are a bias, not a disqualification: state their distance from the project and treat their reactions as a check on the instrument rather than evidence about users.

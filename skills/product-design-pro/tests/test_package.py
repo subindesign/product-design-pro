@@ -37,9 +37,15 @@ class CatalogueTests(unittest.TestCase):
             for target in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
                 if target.startswith("https://"):
                     continue
-                path = (page.parent / target).resolve()
+                relative, _, anchor = target.partition("#")
+                path = (page.parent / relative).resolve() if relative else page
                 self.assertIn(ROOT, path.parents)
                 self.assertTrue(path.is_file(), f"{page.name}: {target}")
+                if anchor:
+                    headings = re.findall(r"^#{1,6} +(.+)$", path.read_text(encoding="utf-8"), re.M)
+                    anchors = {re.sub(r"[^\w -]", "", h.lower()).strip().replace(" ", "-")
+                               for h in headings}
+                    self.assertIn(anchor, anchors, f"{page.name}: {target}")
 
     def test_markdown_routes_without_finder(self):
         """Follow links from the entry point, without importing any ranking data."""
@@ -93,8 +99,37 @@ class CatalogueTests(unittest.TestCase):
             self.assertEqual(use.count('"') % 2, 0, f"{slug}: unbalanced quotes in trigger")
             self.assertEqual(returns.count('"') % 2, 0, f"{slug}: unbalanced quotes in Returns")
 
+    def test_card_checker_rejects_missing_or_unfinished_examples(self):
+        source = (ROOT / "references/card-sorting.md").read_text(encoding="utf-8")
+        opening, rest = source.split("## Output\n")
+        _, ending = rest.split("## Rules\n")
+        label = "### Worked example · editorial simulation"
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "example.md"
+            for fragment in ("A standalone paragraph", label, label + "\n<placeholder>",
+                             label + "\nAcceptable when the counts reconcile."):
+                with self.subTest(fragment=fragment):
+                    path.write_text(opening + "## Output\n" + fragment + "\n## Rules\n" + ending,
+                                    encoding="utf-8")
+                    self.assertTrue(any("worked" in msg for msg in check_cards.check(path)))
+
     def test_real_queries(self):
         cases = {
+            "Build an invoicing app for freelancers.": "problem-statement",
+            "Design an app for warehouse operators": "problem-statement",
+            "Our checkout dashboard shows fewer completed orders since we added a review step. "
+            "Should we remove it? We have no event data yet. Recommend a decision and tell us "
+            "what to check first.": "funnel-analysis",
+            "completion dropped on mobile": "funnel-analysis",
+            "Can you critique this screenshot?": "heuristic-evaluation",
+            "Customers are leaving paper diaries for a calendar service": "jobs-to-be-done",
+            "Leaving this page with unsaved edits": "edge-case-mapping",
+            "Should a human approve changes made by the assistant?": "agent-autonomy-and-approval",
+            "Can the AI explain why a source is missing?": "ai-trust-and-uncertainty",
+            "moving from paper logs to our tool": "jobs-to-be-done",
+            "Users switch from light to dark mode": "design-tokens",
+            "We have an existing menu to test.": "tree-testing",
+            "How can we prevent sending twice when a request times out?": "edge-case-mapping",
             "checkout drop off": "funnel-analysis",
             "keyboard focus accessibility audit": "accessibility-qa",
             "microcopy error message": "ux-writing",

@@ -26,13 +26,18 @@ Returns: a register of hopes and fears in the first person, separated by who hol
 
 ## Output
 
-```md
-**Decision at stake:** … · **Order:** hopes first | fears first, because …
-| Group | Hope (first person) | Fear (first person) | Basis (stated / inferred) | Theme |
-**Themes** — name, members, count across groups.
-**Contradictions** — "X hopes …, while Y fears …", both sides stated, none resolved.
-| Fear | Check or safeguard | Owner role | Observation that settles it |
-```
+### Worked example · editorial simulation
+
+**Decision · publish a shared availability calendar.** Record statements separately. An inferred line is a draft to confirm with its holder.
+
+|Holder and basis|First-person entry|Theme|Follow-up|
+|---|---|---|---|
+|Volunteer P2, stated in I2|I hope I can find cover faster.|Speed|Observe a swap|
+|Manager M1, stated at kickoff|I hope I can see every gap.|Visibility|Compare schedule with actual gaps|
+|Volunteer P3, stated in I3|I fear everyone will see my appointments.|Privacy|Research lead checks who can see event titles on two accounts|
+|Delivery team, inferred from outage log|I fear stale shifts will appear open.|Freshness|Engineering replays delayed updates and compares roster IDs|
+
+Full manager visibility may conflict with volunteer privacy. Verify whether a busy interval without appointment details meets both needs. Confirm the inferred concern before treating it as a requirement.
 
 Acceptable when every line is attributable to a group, the contradictions survive unflattened, and each material fear leaves with a check rather than with a feature.
 

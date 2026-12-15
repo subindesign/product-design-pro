@@ -11,7 +11,7 @@ Returns: a platform delta table — one row per element, the behaviour on each p
 1. **Fix the platform set and the shared outcome.** Which platforms and which minimum versions; then the one sentence every platform must deliver, stated as an outcome for the person rather than a layout. → done when the platforms, versions and shared-outcome sentence are written before any screen is compared.
 2. **Baseline each platform's convention before proposing anything.** Navigate, go back, request permission, take input, handle safe areas and scale text the way that platform expects. Take the behaviour from the platform's current guidance or the running system; never from memory. → done when each platform has a row of observed conventions, each sourced to guidance or to a device, or flagged `verify`.
 3. **Build the delta table element by element.** For each element: behaviour per platform, the reason if it differs, and what the divergence buys the person. → done when no cell says "normal" or "standard", and every cell names a state, a transition or a feedback.
-4. **Map gestures to the platform's vocabulary, with a second route.** Swipe, long-press, back gesture, ripple and hover mean different things per platform; any gesture that is not self-evident gets a discoverable alternative. → done when every gesture has either a visible alternative or a recorded risk.
+4. **Map gestures to the platform's vocabulary, with a second route.** Swipe, long-press, back gesture, ripple and hover mean different things per platform; any gesture that is not self-evident gets a discoverable alternative. → done when every hidden gesture has a visible alternative or a documented blocker awaiting a fix.
 5. **Specify the per-platform edges.** Keyboard and focus order on web, permission timing, safe areas, dynamic type and font scaling, dark mode, and what the system does to the layout when text grows. → done when each edge lists its rule per platform and the failure it prevents.
 6. **Separate what the platform gives free from what must be built.** Walk the rows with engineering: native control, configured, or custom work. → done when no row claims a behaviour engineering has not confirmed, and custom rows carry an estimate owner.
 7. **Decide divergence deliberately.** Keep the outcome shared and let the pattern differ where the platform's expectations are stronger than the consistency gain; record why the divergence is worth the cost. → done when every divergence has a one-line rationale a user could feel, not a preference.
@@ -19,18 +19,17 @@ Returns: a platform delta table — one row per element, the behaviour on each p
 
 ## Output
 
-```md
-**Platforms:** iOS 18 · Android 15 (Material 3) · web (Safari, Chromium) · **Shared outcome:** …
-**Item stage:** still being defined | entering the next sprint (sets depth: explore vs specify)
+### Worked example · editorial simulation
 
-| Element | iOS | Android | Web | Divergence rationale | Build | Status |
-|---|---|---|---|---|---|---|
-| bottom nav | tab bar, home tab stays loaded | bottom nav with ripple on tap | sticky toolbar, label changes on scroll | platform expectation | native | observed |
-| dismiss card | swipe left | long-press menu | hover-revealed close | no swipe convention on web | custom on web | verify |
+**Dismiss an optional tip · web and native phone builds.** Shared outcome is dismissal for this session. These are proposed behaviours pending device checks.
 
-**Edges:** permission timing · safe areas · dynamic type · dark mode · keyboard path
-**Verify:** item · device · OS · expected result · owner
-```
+|Element|Web|Phone|Reason and evidence needed|
+|---|---|---|---|
+|Close|Visible native button named Dismiss tip, Enter or Space|Visible platform button with the same name and optional swipe|Touch lacks hover. QA tests tap with no gesture knowledge.|
+|After dismissal|Move focus to next relevant action if it was inside the tip|Move accessibility focus to the next item|Avoid stranded focus. Test keyboard and screen reader separately.|
+|Return|Keep tip hidden in this session|Same behaviour after rotation|Check state across navigation on each build|
+
+Use the shared close action if the custom swipe conflicts with scrolling. Platform lead records OS, build and outcome before approving the gesture.
 
 Acceptable when an engineer on each platform can build from their column alone, and no behaviour in the table is asserted without a source or a verification task.
 

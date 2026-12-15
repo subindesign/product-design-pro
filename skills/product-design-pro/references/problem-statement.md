@@ -8,7 +8,7 @@ Returns: one problem statement of the form "[specific user] needs a way to [acti
 
 ## Procedure
 
-1. **Pick one name and use it throughout.** User need statement, problem statement, point of view, how might we — the label matters less than consistency across the team and the artefact. Ask which name the organisation already uses rather than introducing a second one. → done when one term appears in the output and no synonym appears alongside it.
+1. **Pick one name and use it throughout.** Use a declarative need statement during framing. Once agreed, move to How Might We for open ideation questions. Ask which name the organisation already uses rather than introducing a second one. → done when one term appears in the output and no synonym appears alongside it.
 2. **Assemble the evidence before writing the sentence.** Quotes with source IDs, themes, journey stages, test observations. If the evidence is thin, say what is missing and what it would take to get it rather than writing a confident sentence over a gap. → done when every claim the statement makes cites a source, or is flagged as an assumption.
 3. **Name the user specifically.** A researched segment or persona, with a short tagline that tells a reader who has never met them who this is: "second-time buyers comparing two saved cars on a phone, in a dealership". "Users" is not a user. → done when someone removed from the research can identify the person from the tagline alone.
 4. **Write the need as a verb.** "Compare", "verify", "recover", "find out" — not "a filter", "a dashboard", "a button". Features, interface components and named technology are the failure this method exists to prevent. → done when the middle clause contains no interface noun, no technology and no product feature.
@@ -19,14 +19,13 @@ Returns: one problem statement of the form "[specific user] needs a way to [acti
 
 ## Output
 
-```md
-**Term used:** problem statement · **Evidence base:** 12 interviews, 3 diary entries, funnel data, dates
-**Statement:** [specific user + tagline] needs a way to [verb-led activity] because [observed consequence].
-**Clause audit:** user → source · need → source · because → source or `assumption`
-**Alternatives considered:** framing B (would license …; rejected because …) · framing C (…)
-**Not this:** solutions excluded from the statement, with the reason.
-**Open risk:** the claim most likely to be contested · the test that would settle it · date.
-```
+### Worked example · editorial simulation
+
+**Problem statement.** Weekend volunteers need a way to identify who owns the next delivery because two drivers can otherwise turn up for the same route.
+
+**Clause audit.** Roster R7 identifies weekend volunteers. In debriefs D2 and D5 each asked who had accepted. Dispatch log L4 records two arrivals for route 8. Whether unclear ownership caused both arrivals remains open.
+
+Reject “build a route dashboard” because it selects a mechanism. Reject “improve logistics” because no single failure could disprove success. Check dispatch timestamps against acceptance records. If the need holds, explore both a named handover and a confirmation exchange.
 
 Acceptable means: the statement survives having every clause questioned against a source, contains no feature, and is narrow enough that a design team could argue about how to satisfy it rather than what it means.
 

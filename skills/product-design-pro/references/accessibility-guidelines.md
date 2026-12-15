@@ -12,24 +12,23 @@ Returns: a requirement-to-test matrix — each barrier, its component or flow, t
 2. **Walk each task, not each screen.** For every step in the flow, list the barriers a person could hit across vision, hearing, movement and cognition, including the ones that only appear with motion, latency, a small screen or an interrupted session. → done when every step has an entry for each of the four, with `none observed` written where that is true.
 3. **Turn each barrier into a requirement attached to something buildable.** Requirements are design decisions tied to a component or flow: "the date picker exposes the selected date as text", "dismissing the dialog returns focus to the trigger". → done when every requirement names its component or flow and, where one applies, its success criterion number.
 4. **Write the check so a stranger could run it.** Tool, action, expected result: keyboard-only tab pass, screen reader announcement, 200% zoom, reduced motion, high-contrast mode. → done when every requirement has a check that does not depend on the person who wrote it.
-5. **Separate failure detection from a pass.** An automated scan can establish some failures and can never establish a pass, so no row is marked `pass` on scan evidence alone. → done when every `pass` cites a human check, a named assistive technology and a date.
+5. **Separate failure detection from a pass.** An automated scan can establish some failures and can never establish a pass, so no row is marked `pass` on scan evidence alone. → done when each result names the human check, date and any technology actually exercised. A keyboard result covers only that path.
 6. **Log the consequence with the violation.** Not "contrast 2.9:1" but "step 3 CTA at 2.9:1 against its surface — unreadable in sunlight and for low vision, and it is the only route to payment". → done when each violation carries what is blocked and where in the journey.
 7. **Order the fixes by severity, reach and journey position.** A blocker on the payment step outranks a nuisance in the footer, and a defect on every form field outranks one on a rarely used modal. → done when every row holds its three inputs and the fix order follows from them.
 8. **Replace imagination with observation, and name the gap.** Do not reason from "if I were blind"; where the real-world effect is uncertain, name who is excluded and what evidence is needed, and mark the row `unverified`. → done when every uncertain row carries a named evidence gap and no row asserts a user's experience that was never observed.
 
 ## Output
 
-```md
-**Baseline:** WCAG 2.1 AA (procurement) · **Scope:** booking flow, steps 1–4 · **Reviewed:** 2026-02-12
+### Worked example · editorial simulation
 
-| # | Step | Barrier | Requirement | Check | Criterion | Severity | Stage |
-|---|---|---|---|---|---|---|---|
-| A7 | 3 pay | vision | CTA text ≥ 4.5:1 on its surface | measure rendered pair; 2.9:1 now | 1.4.3 | blocker | component fix |
-| A9 | 4 confirm | motor | dialog returns focus to trigger | keyboard only, dismiss with Esc | no criterion | high | build |
+**Room reservation · confirm dialog, build 18, web, 17 June 2026.** Team baseline WCAG 2.2 AA. The rows describe separate checks.
 
-**Unverified:** keyboard-only pass completed 2026-02-12; screen-reader pass on step 3 not yet run, so no observation is recorded for it.
-**Fix order:** A7 → A9 → A12 (footer link contrast, nuisance).
-```
+|Barrier and requirement|Check and evidence|Severity and owner|
+|---|---|---|
+|Focus order, 2.4.3|Tester closed with Escape in Chrome. Focus returned to document start instead of Reserve. Fail.|High, dialog team restores opener and retests keyboard path|
+|Missing accessible name, 4.1.2|Close button has a visible icon. Name and role untested.|Potential blocker, component team inspects computed name then tests with a screen reader|
+
+Fix the known focus loss and verify the name before sign-off. A completed keyboard walkthrough supplies no screen-reader result. Mobile and zoom remain untested.
 
 Acceptable when a developer can pick up any row and know what to change, a tester can run the check without asking, and every unobserved claim is marked rather than implied.
 

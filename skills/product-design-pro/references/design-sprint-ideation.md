@@ -20,22 +20,25 @@ Returns: three to four storyboarded concepts, each with the assumption it carrie
 
 6. **Critique against the sprint question, not taste.** For each: what it proves, what it assumes, what would have to be true for it to work, what it would fail on. → done when every concept has one assumption and one failure condition written against it.
 
-7. **Select for learning, not for the best product idea.** A concept that cannot be built and tested inside the sprint loses even when it is the better long-term answer; archive it with the idea intact. → done when one concept is selected, the rest archived with reasons, and nothing sits unjudged.
+7. **Select for learning, not for the best product idea.** A concept that cannot be built and tested inside the sprint loses even when it is the better long-term answer; archive it with the idea intact. → done when one feasible concept is selected or a blocker recorded. If all are blocked, narrow the slice without changing the question and recheck feasibility.
 
 8. **Write the prototype brief.** The moment to build, the parts that are faked, the learning question, the signal that counts as passing, and what the prototype deliberately will not test. → done when the brief can be handed to whoever builds it without further explanation.
 
 ## Output
 
-```md
-**Sprint question:** … · **Decides:** role · **Evidence:** insight, YYYY-MM-DD
-**Contrasts:** source | mechanism borrowed | cost of borrowing
-**Concepts** — C1: panels 1–4 · assumes … · fails if …
-**Selected:** C2, because it answers the sprint question at the lowest build cost.
-**Prototype brief:** moment · faked: … · learning question · pass signal · not learnable here: …
-**Archive:** C1, C3 — reason held, idea kept.
-```
+### Worked example · editorial simulation
 
-Acceptable when each concept states its assumption and failure condition, the selection states its reason, and the learning question could plausibly be answered wrongly.
+**Can a novice predict when storage will run out?** Support logs L1 mention unexpected blocks. Product lead decides. Account access is unavailable. Borrow a fuel gauge’s quick comparison but check whether users need precise units.
+
+|Concept|Four panels|Assumption and failure|
+|---|---|---|
+|A Meter|Start → add file → gauge fills → explain capacity|Fractions make sense. Fails if remaining space is confused with used.|
+|B Preview|Choose file → see space after save → compare → cancel|Readers compare amounts. Fails if the preview looks committed.|
+|C Coach|Start → ask assistant → read advice → act|Trust requires live history. Fails with stale data.|
+
+Select B with synthetic file sizes and a clickable cancel state. Ask whether another specified file will fit, then verify the explanation. Archive A as less precise and C as blocked. This cannot measure actual upload reliability.
+
+Acceptable when each concept states its assumption and failure condition, the selection or decision to defer states its reason, and the learning question could plausibly be answered wrongly.
 
 ## Rules
 

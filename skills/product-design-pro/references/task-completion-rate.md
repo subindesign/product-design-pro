@@ -10,9 +10,9 @@ Returns: a per-task table of eligible attempts, outcome classes and an unassiste
 
 1. **Fix the task and its success criterion before any attempt.** Write one sentence naming the observable end state: a screen reached, a record that persists, a receipt the user can see. Ask for the task wording if it is missing; never infer it from a screen name. Reaching a confirmation screen is not the same as the booking being recorded. → done when the criterion could be checked from a recording without asking the participant what they thought.
 
-2. **Decide where the number can come from.** A linear flow with a fixed sequence — checkout, a booking, an upload — can be counted from analytics, because intent is unambiguous at the entry point. A task with several valid routes, such as finding an article or a setting, cannot: analytics sees a path, not a goal, and has no denominator. That task needs a study. → done when the source of the number is named and its limitation is written beside it.
+2. **Decide where the number can come from.** A linear flow with a fixed sequence — checkout, a booking, an upload — can be counted from analytics, when entry reliably establishes intent and help is observable. Otherwise report path conversion separately. A task with several valid routes, such as finding an article or a setting, cannot: analytics sees a path, not a goal, and has no denominator. That task needs a study. → done when the source of the number is named and its limitation is written beside it.
 
-3. **Write the rule set, date it, and freeze it.** Eligible attempts, time limit, whether help counts as success, whether retries count separately, what counts as complete, and what is excluded — technical failures, misread tasks, a participant who never saw the instruction. → done when the rule set is dated and nothing in it changes after the first observation; a later change is a new version of the measure, not an edit.
+3. **Write the rule set, date it, and freeze it.** Eligible attempts, time limit, whether help counts as success, whether retries count separately, what counts as complete, and what is excluded — invalid sessions such as a lab outage before the task began. Keep product crashes and genuine comprehension failures in eligible attempts. → done when the rule set is dated and nothing in it changes after the first observation; a later change is a new version of the measure, not an edit.
 
 4. **Classify every attempt while watching, one row each.** `completed unassisted`, `completed with assistance`, `failed`, `abandoned`, or `excluded` with the reason. Record the step where it stopped. → done when every attempt has a class, a step and a one-line observation.
 
@@ -26,17 +26,15 @@ Returns: a per-task table of eligible attempts, outcome classes and an unassiste
 
 ## Output
 
-```md
-**Task:** … · **Success criterion:** … · **Source:** study | analytics · **Rules v:** 2026-…
-**Eligible:** n · **Excluded:** n (reasons)
+### Worked example · editorial simulation
 
-| Task | Eligible | Completed unassisted | Assisted | Failed | Abandoned | Rate |
-|---|---|---|---|---|---|---|
-| Check in for appointment | 10 | 8 | 1 | 0 | 1 | 80% |
+**Rule T2 · frozen 3 June 2026.** A successful attempt ends with a saved address within three minutes. Count the first attempt per person. A moderator hint counts as help. Exclude one lab outage before the task appeared.
 
-**Where it broke** — step · what participants did · n · candidate cause
-**Claim strength** — sample, design, and the exact wording the number supports
-```
+|Task|Unaided|Assisted|Failed|Abandoned|Eligible|
+|---|---|---|---|---|---|
+|Save address|9|2|1|0|12|
+
+Nine of twelve finished unaided (75% in this round). Eleven of twelve finished including help. A4 crashed on Save and remains a failure. A5 and A9 needed a postcode hint. Investigate the crash first, then test field guidance. This small round cannot establish the population completion rate.
 
 Acceptable output names the excluded cases and the step of failure. A rate with no denominator, or one with no failure location, is not acceptable.
 
@@ -55,7 +53,7 @@ Acceptable output names the excluded cases and the step of failure. A rate with 
 - **Assistance absorbed into success.** A participant who was guided is quietly counted as a completion. Fix: keep the assisted class and report both figures.
 - **Percentage without a base.** "Completion is 60%" with no denominator and no exclusions. Fix: counts first, rate second.
 - **Analytics rate applied to a multi-route task.** A funnel figure is quoted for a task people reach several ways. Fix: use a study task, or state that the figure covers only the linear path.
-- **Dropped failures.** Technical failures and misread tasks are deleted rather than classified, inflating the rate. Fix: exclude them explicitly, with the count and the reason shown.
+- **Dropped failures.** Technical failures and misread tasks are deleted rather than classified, inflating the rate. Fix: count failures caused by the product. Exclude only invalid attempts under the frozen rule, with counts and reasons.
 
 ## Switch or chain
 

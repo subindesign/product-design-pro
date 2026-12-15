@@ -19,18 +19,18 @@ Returns: a position statement plus a strategy matrix over three to five competit
 
 ## Output
 
-```md
-**Decision:** … · **Date:** YYYY-MM-DD · **Set:** 4 direct/indirect/aspirational + 1 substitute
+### Worked example · editorial simulation
 
-| Entrant | Audience | Promise (verbatim) | Business model | UX values claimed → enacted | Promise–delivery gap | Source (date) |
-|---|---|---|---|---|---|---|
+**Position a volunteer rota for small clubs.** All snapshots below are fictional, dated 6 May 2026. Compare setup effort and change visibility.
 
-**Position:** For … who …, we are the … that …, unlike … which …
-**Axes:** X = … · Y = … → coordinates per entrant, with evidence
-**Whitespace:** claim · user evidence · `validated` | `assumed` | `contradicted`
-**Bets:** bet · evidence · risk · cheapest test
-**Refused:** pattern · why it works for them · what it costs users
-```
+|Option and audience|Claim and model|Walkthrough evidence|Gap|
+|---|---|---|---|
+|Rota A, clubs|“Start in minutes”, free|A1 required six fields before viewing|Setup time unmeasured|
+|Shift B, teams|“Instant swaps”, seat fee|B1 required manager approval|Approval delays completion|
+|Suite C, employers|“Full history”, enterprise|C1 pricing page only|History unverified|
+|Shared sheet, club organisers|No vendor promise, existing tool|S1 editors overwrote a swap|Missing visible attribution|
+
+In I1–I4, three organisers missed a change. Position around traceable swaps for clubs, leaving payroll out. Test a visible change receipt against the sheet and drop it if misses persist. Test a shorter setup separately if organisers abandon before creating a rota. Verify C before claiming differentiation.
 
 Acceptable means: every claim can be re-checked from its source, the position states what you will not do as clearly as what you will, and no entrant is named best.
 

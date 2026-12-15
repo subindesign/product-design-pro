@@ -14,22 +14,23 @@ Returns: an exception matrix over one flow — each row a condition crossed with
 4. **Record what is seen against what is true.** For each row: trigger, visible state, actual system state, consequence. Where the system's truth is unknown, write `unknown` and make finding out the next action. → done when no row asserts a system state that has not been checked.
 5. **Decide the handling and write the decision down.** Guardrail (prevent the condition), calm failure (accept it, state it, offer the way back), monitor (log and alert), or accept with a stated reason. Not every edge needs a fix; the ones you accept need a reason and an owner. → done when every row carries one of the four outcomes, and a deprioritised row says why.
 6. **Check the authoritative state before any retry, and reconcile confirmed responses.** A timeout or a dropped connection does not prove failure: the request may have succeeded. Read the true status before allowing any resubmit — keeping submit disabled even if the user edits fields in the meantime. Equally, on a `200` response, compare the server's returned state against what the client predicted and surface any discrepancy instead of asserting the predicted state succeeded. → done when every unknown-outcome row has a status check before retry and confirmed responses are reconciled against predicted state.
-7. **Make destructive and financial actions safe to repeat.** Assume the person presses twice and the network replays once: deduplicate, disable after submit, or confirm with the consequence named. → done when every such action states how a repeat is prevented or made harmless.
+7. **Make destructive and financial actions safe to repeat.** Assume the person presses twice and the network replays once: require operation-level deduplication across retries and network replays. Disable repeat taps and confirm consequences as additional interface safeguards. → done when every such action states how a repeat is prevented or made harmless.
 8. **Design the recovery and the announcement.** The person must get back to their data and their position, and the degraded state must be announced in text rather than colour or icon alone. → done when each failure row has a recovery route and a message saying what happened and what to do.
 9. **Separate odd behaviour from error.** Unusual use may be an unmet need rather than a mistake. Record the intent you infer and label it inferred. → done when every misuse row either has evidence of intent or is marked as an assumption to check.
 
 ## Output
 
-```md
-**Flow:** … · **Happy path:** 1 … 2 … 3 … · **Date:** YYYY-MM-DD
+### Worked example · editorial simulation
 
-| Step | Condition | Family | Trigger | Seen | Actual state | Consequence | Handling | Owner |
-|---|---|---|---|---|---|---|---|---|
-| 4 · pay | Connection lost after submit | Contextual | Network drop | Spinner, then error | unknown — order may exist | Duplicate charge | Check status before retry; dedupe key | payments |
+**Buy one ticket · signed-in checkout.** Decide whether the submit path can ship.
 
-**Accepted without fix:** condition · reason · owner
-**Open questions:** what must be observed to close the row
-```
+|Step and trigger|Visible state vs system truth|Consequence|Handling and check|
+|---|---|---|---|
+|Pay, receipt lost|Checking payment, outcome unknown|Second purchase|Persist operation ID and lock submission even after edits. Query the ledger before retry.|
+|Network replays request|Tab closed, purchase already recorded|Duplicate charge|Service deduplicates by operation ID and returns the original receipt. Replay concurrently and assert one charge.|
+|Confirmation differs|Requested seat C4, returned seat C6|Wrong seat shown|Show the confirmed seat and resolution route. Never silently repurchase.|
+
+Payments owns the deduplication guarantee. Block launch until replay and delayed-confirmation checks pass. Accept a slower recovery while status is unknown.
 
 Acceptable means every row names a condition someone could reproduce, the system's truth is either checked or marked unknown, and the handling is a decision rather than a wish.
 

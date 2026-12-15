@@ -14,9 +14,9 @@ Returns: a barrier report in which each row names the blocked task, the input mo
 
 3. **Read the accessibility tree, not the DOM.** For each control record the computed name, role and state, and whether a state change is announced. Unnamed icon buttons and controls announced as a bare group show up here. → done when every control in the task has name, role and state recorded, and each unnamed control is a barrier row.
 
-4. **Complete the task with one screen reader.** Move by headings and landmarks, listen to alt text rather than filenames, check that dynamically added content is announced — a polite live region for status, assertive only for something urgent — and that focus moves into newly revealed content. → done when the task is completed under the screen reader, or the exact step of failure is recorded.
+4. **Complete the task with one screen reader.** Move by headings and landmarks, listen to alt text rather than filenames, check that dynamically added content is announced — a polite live region for status, assertive only for something urgent — and that focus moves when interaction requires it, staying in place for passive updates. → done when the task is completed under the screen reader, or the exact step of failure is recorded.
 
-5. **Run the visual pass with measurements.** Contrast against the level required for the text size, status not conveyed by colour alone, reflow and text resize, and the emulated vision and forced-colour modes. → done when each visual failure carries the element, the measured ratio and the threshold it misses.
+5. **Run the visual pass with measurements.** Contrast against the level required for the text size, status not conveyed by colour alone, reflow and text resize, and the emulated vision and forced-colour modes. → done when each failure identifies the element and relevant evidence. Use measured ratios for contrast, viewport and clipping for reflow, and missing cues for colour dependence.
 
 6. **Run the pointer and motor pass.** Target size and the spacing between targets, drag-only or precision-only interactions, and any time limit that cannot be extended. → done when each step can be completed with a coarse pointer and without a countdown.
 
@@ -28,15 +28,16 @@ Returns: a barrier report in which each row names the blocked task, the input mo
 
 ## Output
 
-```md
-**Build:** … · **Environment:** <OS, browser, AT versions, zoom> · **Standard:** WCAG 2.2 AA · **Scope:** task in flow
+### Worked example · editorial simulation
 
-| # | Task step | Barrier | Input / AT | Criterion | Severity | Evidence | Fix | Retest |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Choose shipping method | Radios announce as "button", arrow keys do not move | NVDA + Firefox | 4.1.2 name, role, value | blocker | clip 00:42 | label the group, keep native radios | arrow through all options |
+**Subscription settings · build 11, Chrome 143 on macOS 15.7, WCAG 2.2 AA.** Record each configuration separately. Evidence below illustrates a partial review.
 
-**Untested** — interactions not exercised, with the reason (static image, no device, no AT available).
-```
+|Task and mode|Barrier and evidence|Correction and retest|
+|---|---|---|
+|Review plan at 320 CSS px, 100% zoom|Plan suffix clipped by fixed width, capture S4. Reflow 1.4.10, high.|Allow wrapping. Recheck the full name at that width without horizontal scrolling.|
+|Dismiss details by keyboard|Tab enters obscured content after dismissal, trace K2. Focus order 2.4.3, high.|Remove hidden controls from navigation and restore focus to Details. Repeat Tab and Shift+Tab.|
+
+Contrast was not measured. Screen-reader output, forced colours and completion on a physical phone remain untested. No overall pass. Repeat in the same browser and OS versions before comparing builds.
 
 Acceptable when a reader can tell which user task is blocked and how the fix will be proven. A list of lint findings with no blocked task is not acceptable.
 

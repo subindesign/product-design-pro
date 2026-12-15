@@ -19,22 +19,16 @@ Returns: a decision sheet — two or three alternatives run on the same scenario
 
 ## Output
 
-```md
-**Decision:** … · **Decider:** … · **By:** YYYY-MM-DD · **Fixed:** platform, scope, build capacity
+### Worked example · editorial simulation
 
-| Criterion (source) | A guided wizard | B tiered quick start | C article walkthrough |
+**Choose an address correction flow.** Product owner, 8 June. Same mobile checkout, incorrect unit number, interactive prototypes on the same phone. Budget permits three engineering days.
+
+|Option|Observed correction|Cost and recovery|Trade-off|
 |---|---|---|---|
-| First-task success (test, 6 users) | 6/6 | 5/6 | 3/6 |
-| Build effort (eng estimate) | high | medium | low |
-| Recovery after a failed step | back preserves input | back resets tier | scroll position lost |
-| Accessible by keyboard (observed) | yes | yes | no — accordion skips |
+|A Review page|6/6 independent, log A4|Five days, Back restores original|Best observed completion, exceeds budget|
+|B Inline edit|5/6 independent, log B4|Two days, Cancel restores original|Fits, one missed Edit|
 
-**Path per option:** user · goal · beats · where it strains, including recovery.
-**Trade-off:** A optimises … costs … · B … · C …
-**Recommendation:** B — wins on … ; would change if …
-**Objections as user questions:** "will users understand the free tier" → evidence needed
-**Decision record:** chosen · date · decider · condition that reopens it
-```
+Choose B for the next test only. The small sample cannot establish superiority. Ask whether users can find Edit without prompting. If misses persist, stop rollout and reopen A with additional capacity. Record the cost objection and reuse B4’s missed case for diagnosis.
 
 Acceptable when a decider can choose without a follow-up question, and the losing options are presented strongly enough that the recommendation means something.
 

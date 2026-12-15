@@ -15,21 +15,21 @@ Returns: a small set of extreme directions, each traced to the constraint it sus
 5. **Cluster by the constraint suspended, and keep the outliers.** Ideas that appear under two or more constraints are the strongest signals; the single strangest idea stays visible instead of being averaged into a safer version. → done when every cluster names its suspended constraint and the outlier list is non-empty.
 6. **Restore the constraints and test survival.** Return each extreme to the real world: which constraint kills it, which could be negotiated, what would have to be true for it to work. → done when every idea carries a verdict — survives, survives in reduced form, or dies with the constraint that kills it named.
 7. **Reduce survivors to the smallest testable advantage.** State the value hypothesis, the one behaviour it predicts, and the cheapest probe: a manual rule, a concierge version, a copy change, one screen prototyped. → done when each survivor has a hypothesis, a predicted behaviour and a probe that does not require building the whole thing.
-8. **Grade boldness against evidence, not novelty.** Compare survivors on expected effect on the stated outcome, distance from the current design and reversibility, and label any idea whose appeal rests mainly on being new. → done when every survivor has an effect estimate with its evidence and the novelty-only ideas are marked as such.
+8. **Grade boldness against evidence, not novelty.** Compare survivors on expected effect on the stated outcome, distance from the current design and reversibility, and label any idea whose appeal rests mainly on being new. → done when every survivor has an evidence-backed effect estimate or marks it unknown with a measurement plan and the novelty-only ideas are marked as such.
 
 ## Output
 
-```md
-**Challenge:** How might we … · **Assumptions in play:** screen-based · self-serve · instant
-**Constraints held constant:** …
+### Worked example · editorial simulation
 
-| Idea | Suspended constraint | Mechanism (actor + action + changed incentive) | Kills it | Reduced form | Value hypothesis | Cheapest probe | Effect evidence | Boldness |
-|---|---|---|---|---|---|---|---|---|
-| Goal-set limit | Self-serve | The bank sets the card limit from the declared goal, person can raise it once | Regulatory override rights | Editable limit with a cooling-off step | Removing in-the-moment willpower lowers overspend | Manual limit set by support for a pilot group | F2, F5 | high |
+**Reduce waiting for publication approval.** All changes still need an accountable reviewer. In logs L3 the largest gap is before assignment, with no evidence yet about which change would help.
 
-**Outliers kept:** …
-**Dies:** idea — constraint that kills it — what would have to change
-```
+|Extreme mechanism|Suspended constraint|Restored version and test|Verdict|
+|---|---|---|---|
+|Publish on submission|Approval required|Cannot guarantee review|Reject|
+|A reviewer follows every author|Limited staffing|Route one queue to a rotating reviewer for one afternoon|Probe first|
+|Predict approval before writing|No labelled decisions|Replay old cases with a manual checklist|Park until reasons are recorded|
+
+Compare time to assignment with a similar queue and check review quality. Effect size unknown. Stop the rotation if it shifts the delay to another queue.
 
 Acceptable when every idea can be stated as a mechanism in one line, each has a verdict against the real constraint set, and the survivor's probe is cheap enough to run before any commitment to build.
 

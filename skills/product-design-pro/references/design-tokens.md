@@ -15,22 +15,20 @@ Returns: a primitive and semantic token set, a migration map from every audited 
 5. **Name for retrieval.** The name is the string someone types when hunting, so `input.border` beats `checkbox.border.2`; split by component only where the component genuinely diverges in role or value. → done when no two tokens differ only by component name.
 6. **Split composite values.** Gradients and shadows are rarely single tokens in a design tool, so express them as per-stop or per-layer tokens plus the composition rule, and say so. → done when every composite visual is reproduced from tokens and a stated order.
 7. **Exercise each theme and every state, in pairs.** Pair each surface token with its foreground and focus tokens, then render default, hover, pressed, focus, disabled and error in each theme. Check the rendered pair, never the swatch. → done when every theme × state row is rendered and failing pairs are listed with the measured ratio.
-8. **Write the migration map, then emit and reconcile.** One row per usage: literal → semantic → primitive → value per theme; then export in the format the codebase consumes and diff it against the code. → done when a developer can replace every literal from the map alone, and every diff line is recorded as `missing in code` or `unused in design`.
+8. **Write the migration map, then emit and reconcile.** One row per usage: literal → semantic → primitive → value per theme; then export in the format the codebase consumes and diff it against the code. → done when a developer can replace every literal from the map alone, and every diff line is recorded as `missing in code`, `unused in design` or `value mismatch` after resolving both alias chains in each theme.
 
 ## Output
 
-```md
-**Scope:** light + dark · 148 audited usages · **Exported:** 2026-02-12
+### Worked example · editorial simulation
 
-| Semantic | Alias | Light | Dark | Pair with | Failing states |
-|---|---|---|---|---|---|
-| action.primary.surface | blue.100 | #1A73E8 | #7FB2FF | content.onAction, 4.6:1 | dark: disabled at 2.4:1 |
+**Summary label · read-only text on a solid panel.** Audit design D4 against code C4. Use ink.900 = #111111 and paper.0 = #FFFFFF. Resolve aliases before comparing values.
 
-**Primitives** blue.10–100 · orange.20–80 · gray.10–100 · space.1–8
-**Migration** `<literal>` → `<semantic>` → `<primitive>`, one row per usage site.
-**Composites** `gradient.primary.top` + `.bottom` + angle; `shadow.raised` split into offset, blur and colour tokens.
-**Diff** 12 tokens exist in design and not in code; 3 in code and not in design.
-```
+|Usage and original light literal|Semantic role|Light → dark primitive|Code result|
+|---|---|---|---|
+|Label #111111|text.primary|ink.900 → paper.0|Dark resolves to #888888, mismatch|
+|Panel #FFFFFF|surface.panel|paper.0 → ink.900|Both match|
+
+Migrate both literals to the listed roles. The intended foreground and surface yield about 18.9 to 1 in either theme. The stale dark pair yields about 5.3 to 1 but still diverges from design. Restore the dark alias, render both default pairs and remeasure. No focus or hover states apply to this static label.
 
 Acceptable when the table explains every rendered value, the migration map needs no design consultation, and the diff is short enough to close rather than to live with.
 

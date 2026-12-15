@@ -19,24 +19,18 @@ Returns: a sitemap with parent/child relationships and a label for every node, t
 
 ## Output
 
-```md
-**Layer:** navigation | structure | taxonomy · **Primary model:** … · **Disadvantaged segment:** …
-**Depth limit:** n levels · **Evidence base:** open sort (n=…), search log (window), tickets (n=…)
+### Worked example · editorial simulation
 
-Home
-├── Check-in            ← user term: "log how I feel"
-├── Progress
-│   ├── History         ← merged from "Journal" + "Past entries"
-│   └── Trends
-└── Library
+**Reading app · navigation only.** Limit depth to two choices below Home. Interview language from I1–I5 and search terms Q1.
 
-| Task | First click | Pass | Depth | Branch that failed |
-|---|---|---|---|---|
-| Find last month's payment | Profile → Billing | 3 / 5 | 3 | Billing under Profile, expected under Home |
+- Home
+  - Library (I1, I3)
+    - Saved (I1, Q1)
+    - History (I3, I4)
+  - Account (I2, I5)
+    - Notifications (I5, Q1)
 
-**Labels rejected** — candidate, reason, evidence.
-**Change log** — node, before, after, retest result.
-```
+Drop “Journal” because I3 used it for writing. In the first text-tree round, “Find yesterday’s article” led 3/5 to Library and 2/5 to Account first. Two reached Library → History directly, one after backtracking and two failed. Test “Recently read” next. For “Stop weekly emails” the target is Account → Notifications, still untested. Keep both routes provisional until the second round.
 
 Acceptable means: every node has one parent and a user-sourced label, the failing branches are visible rather than smoothed over, and the task set could be rerun by someone else unchanged.
 

@@ -26,14 +26,17 @@ Returns: a phase-by-phase journey for one actor in one scenario — action, chan
 
 ## Output
 
-```md
-**Actor:** … · **Scenario:** … · **Expects:** … · **State:** current | to-be · **Basis:** research | hypothesis · **Built:** YYYY-MM-DD
-| Phase | Action | Channel / touchpoint | Mindset | Emotion (reported / inferred) | Pain / drop-off | Opportunity | Source |
-| Claim submitted | Uploads receipt, closes tab | Mobile web, email | "That's done" | Relief, then doubt after six days of silence — reported | No acknowledgement until the decision | Receipt-of-submission message with expected date | P2, P5 |
-**Moments that decide the outcome** — two or three phases where the journey turns, and why.
-**Assumptions to validate** — phase, assumption, data type, owner.
-**Links** — blueprint, roadmap item, ticket.
-```
+### Worked example · editorial simulation
+
+**Current journey · P4, first-time clinic visitor.** Decide whether to change arrival instructions. P4 expects to check in before the appointment. Sources are walk-along W4 and debrief D4.
+
+|Phase|Action and channel|Expectation and feeling|Cost and opportunity|
+|---|---|---|---|
+|Prepare|Opens booking email (W4)|Expects a room number, calm (D4)|Only building listed. Add entrance photo.|
+|Arrive|Tries locked east door (W4)|“I thought I was late” (D4), worry inferred|Loses six minutes. Surface reception hours.|
+|Recover|Calls reception and takes west lift (W4)|Relief reported (D4)|Checks in two minutes late. Link accessible route.|
+
+The door choice is the turning point. Confirm west lift hours with Facilities before testing whether newcomers arrive without calling.
 
 Acceptable when every cell is sourced or marked `assumed` and no emotion curve is drawn from imagination. Reject any map that shows the happy path only.
 

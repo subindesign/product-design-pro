@@ -9,8 +9,8 @@ Returns: a two-layer map — the user's model (trigger, sequence, vocabulary, be
 ## Procedure
 
 1. **Name the expectation under investigation.** Take it from a test moment, a support theme or a complaint, and write it as the person states it ("closing the editor saves my work", "back takes me one step"). → done when the expectation is written in their words with the observation it came from.
-2. **Elicit before showing the interface.** Ask "walk me through how you do X" with no prototype in front of them and none of your product nouns in the question. Where only test recordings exist, read the expectation from where they hesitated or backtracked, not from what they clicked. → done when the elicitation record uses no label copied from the interface.
-3. **Record four fields per participant: trigger, sequence, vocabulary, feeling.** Trigger is what starts the job; sequence is the order they describe, even when it differs from the system's; vocabulary is the noun they use for each of your objects; feeling is where confidence rises or falls. → done when every participant has all four fields and the nouns are quoted verbatim.
+2. **Elicit before showing the interface.** Ask "walk me through how you do X" with no prototype in front of them and none of your product nouns in the question. A silent hesitation is a lead. Log the action, leave belief unknown and ask what the person expected before coding a mismatch. → done when the elicitation record uses no label copied from the interface.
+3. **Record four fields per participant: trigger, sequence, vocabulary, feeling.** Trigger is what starts the job; sequence is the order they describe, even when it differs from the system's; vocabulary is the noun they use for each of your objects; feeling is where confidence rises or falls. → done when every participant has all four fields, with missing evidence marked unknown and any supplied nouns quoted verbatim.
 4. **Build the user layer from eight to ten varied sessions.** Cluster statements into stages and keep the counts behind each cluster. Below that, mark the model provisional and treat it as a lead. Look for intent and triggers, not only order — people narrate looping work as a straight line. → done when the user layer states its evidence base and each cluster cites sessions.
 5. **Write the system layer from the product itself.** Objects, states, screens, rules, and the assumption each step makes about what the person already knows. Read it off the build or the flow file, not from memory. → done when every system node names a screen or state that exists.
 6. **Overlay and type every mismatch.** Four types: `missing` (the person expects a step the system has none for), `extra` (the system requires a step their model lacks), `renamed` (same object, different noun), `reordered` (same steps, different order). → done when each mismatch carries a type, the participant quote and the system element.
@@ -19,20 +19,16 @@ Returns: a two-layer map — the user's model (trigger, sequence, vocabulary, be
 
 ## Output
 
-```md
-**Expectation:** "back takes me one step" · **Evidence:** 3 sessions + 1 support theme · **Base:** 9 sessions, Feb–Mar 2026
-**Segments:** first-time (n=5) · daily (n=4)
+### Worked example · editorial simulation
 
-| Stage (user) | What they believe / say | System element | Type | Segment | Proposal | Check |
-|---|---|---|---|---|---|---|
-| Leave the editor | "closing keeps my draft" | Close modal discards it | missing state | all | keep draft, say so on close | 5-person test: reopen after close |
-| … | | | | | | |
+**New club administrators · assigning a coach.** Interview I4 before showing build 12, followed by walkthrough W4.
 
-**User layer** — trigger → stages, quote and session count per stage.
-**System layer** — screens and states in the product's own nouns.
-**Mismatches** — type · sessions affected · consequence (recovery cost, perceived breakage).
-**Provisional** — clusters below the evidence floor, listed as leads for the next round.
-```
+|User model and evidence|System model|Mismatch and proposal|
+|---|---|---|
+|After selecting a name, P4 said “They get the invite now” (I4)|Roster saves the name. Send is a separate action (W4).|Extra step. Show unsent status and Send beside the name.|
+|P4 asked “Where are my helpers?” (I4)|The same role is called Staff (W4).|Renamed. Test Helpers against Staff.|
+
+P4 paused at the close control. Belief and confidence at that point remain unknown. Ask what was expected next, then observe whether the next administrator sends exactly one invitation unaided.
 
 Acceptable when no mismatch appears without a quote and a system element, and no proposal redraws a flow before its mismatch has a type.
 

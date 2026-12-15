@@ -18,7 +18,7 @@ Returns: a user-facing note per release, organised by task, in which every chang
 
 5. **State required action and transition support.** What stops working, what migrates, what the person must do, and where to get help. → done when every breaking change carries an action or an explicit "no action needed".
 
-6. **State known limitations and what is not in this release.** The "not yet" list, and the rollout caveat with its date. → done when the note distinguishes shipped, staged and planned in separate words.
+6. **State known limitations and what is not in this release.** The "not yet" list, and the rollout caveat with its date. → done when the note identifies current availability and limitations without disclosing internal plans or unannounced dates.
 
 7. **Add a visual and a route to detail.** A before-and-after, a short clip or an annotated screenshot for each substantial change, with alt text, and a link to the documentation for the depth the note leaves out. → done when each major item has an image or a documentation link, and every image has alt text.
 
@@ -28,15 +28,19 @@ Returns: a user-facing note per release, organised by task, in which every chang
 
 ## Output
 
-```md
-## <Version> — 2026-… — available to <rollout stage / plan / platform>
+### Worked example · editorial simulation
 
-**<Change title>** — what changed · why (the problem it addresses) · who is affected · action needed
-[before / after image, alt text] · [Docs: <link>]
+**Web 4.3 · 12 June 2026 · Team accounts with the new report menu**
 
-**Known limitations** — … · **Not in this release** — …
-**Questions** — one or two, with the channel where answers land.
-```
+### Download selected rows
+
+You can now choose rows before downloading a report, so you can share a subset without editing a second file. Select the rows, open Download and choose Selected rows. Existing scheduled reports continue unchanged.
+
+This update is rolling out on the web. If you still see the previous menu, you can download the full report as usual. Selected rows are unavailable on mobile in this release.
+
+For details open Help → Reports → Download options. Did the file contain the rows you expected? Send the report type through Help → Feedback. The reporting team reviews replies weekly.
+
+**Editorial check outside the note.** Verify both web menus, the help path and scheduled reports on the released build. Withhold any claim that cannot be checked. Keep internal mobile dates out of the note.
 
 Acceptable when a reader can decide in one pass whether the release affects them and what to do about it. A changelog of internal items is not acceptable.
 

@@ -19,17 +19,16 @@ Returns: a ranked shortlist of two to four named concept directions, each with i
 
 ## Output
 
-```md
-**Frame:** How might we … · **Evidence:** F3, F7 · **Fixed constraints:** …
-**Passes:** behaviour `<n>` · value `<n>` · interaction `<n>` · system `<n>` entries
+### Worked example · editorial simulation
 
-| Direction | Mechanism | Acts at | Storyboard (5 panels) | Strongest objection | Rank | Deciding criterion | Next experiment |
-|---|---|---|---|---|---|---|---|
-| Defer the decision | Show a working default, ask for confirmation at first use | First run | trigger → preview → accept → edit later → wrong default corrected | People may never return to edit | 1 | strongest evidence; reversible | prototype default plus one edit path, `<n>` sessions |
+**How might we help interrupted applicants finish without repeating work?** Independent sketches and a second pass combining recovery mechanisms produced two directions. Rank observed unaided recovery first, then reversibility and effort. Compare the same six prior walkthroughs per concept.
 
-**Dropped:** direction — reason — what would revive it
-**Playback:** one sentence per surviving direction, repeatable by someone who missed the work.
-```
+|Rank and mechanism|Five beats|Evidence, objection and test|
+|---|---|---|
+|1 Checkpoint|Leave → see saved step → resume → fields return → check for wrong account|R1, 5/6 recovered. Medium effort, reversible. Shared devices risk exposure. Test a second account for leakage.|
+|2 Return link|Leave → see link offer → request link → resume → handle late delivery|R2, 3/6 recovered. Low effort, revocable link. Delayed mail may strand users. Simulate late delivery.|
+
+Drop a persistent public link because access would be uncontrolled. Replay both paths with the product owner. Reopen the ranking if checkpoint isolation fails.
 
 Acceptable when the directions are materially different from one another, each can be explained without the cluster it came from, and the ranking can be reconstructed from the row. A shortlist where every direction shares a mechanism is one concept with variants.
 

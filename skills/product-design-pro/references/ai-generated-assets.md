@@ -19,22 +19,24 @@ Returns: an asset pack — each asset with its brief, the style context and para
 
 ## Output
 
-```md
-**Brief:** screen/state · placement · rendered size · audience · tone · constraints
-**Style context:** library + version · reference screens · standing rules
+### Worked example · editorial simulation
 
-| # | Asset | Job | Variants | Chosen | Why | Claims checked | Rights |
-|---|---|---|---|---|---|---|---|
-| A1 | onboarding headline | state the effort in one line | 4 (tone ×2, length ×2) | "Start saving in two minutes." | matches shipped voice; no unverifiable claim | product fact: 2-minute median setup | generated, internal use |
-| A2 | empty-state illustration | reduce first-run anxiety | 3 (style ×2, subject ×1) | line drawing, no faces | keeps attention on the CTA | none | generated, internal use |
+**First-run heading · individual creators, 320 px card.** Generate plain text in the product’s calm voice. Use one action, sentence case and no implied guarantee. Source F3 measures a median of four minutes to connect a calendar across 60 new accounts in May. It contains no productivity results.
 
-**Accessibility:** A1 copy, nothing to describe · A2 decorative, hidden from assistive tech
-**Open:** asset · what is unresolved (tone, rights, translation length) · who decides
-```
+|Variant|Claim review|Decision|
+|---|---|---|
+|Save an hour today|No time savings evidence|Reject|
+|Connect your calendar|Matches the verified action in build 7|Use as heading|
+|Median connection time was four minutes|Supported by F3 for 60 new accounts in May|Use with that scope when readers need an estimate|
+|Connect in four minutes|Turns a median into a promise|Reject|
+
+Use selectable heading text with a separate “Connect” button. Allow wrapping at increased text size. Internally generated copy, no third-party image or likeness. Editorial review pending. Check the narrow layout before shipping.
 
 Acceptable when a developer could place each asset without asking what it is for, and a reviewer can see which claims were verified and which assets still carry an open decision.
 
 ## Rules
+
+- Preserve the measured outcome, population and statistic in any quantitative claim. When timing is useful, write “Median setup time was four minutes” with the measured group and period if known. A median alone establishes neither the spread nor a guarantee. Avoid extrapolating to a different benefit.
 
 - Generated text is a proposal, never a fact. Prices, capabilities, numbers and quotes come from the product.
 - One style context and one rules file per asset set, applied to every generation — not a fresh prompt per screen.

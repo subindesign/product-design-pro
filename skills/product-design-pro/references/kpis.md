@@ -19,16 +19,17 @@ Returns: a KPI set of three to five indicators, each with a definition (numerato
 
 ## Output
 
-```md
-**Outcome:** people can … without …
-**Layer:** goal (qualitative) → objective → indicator (tracked over time)
+### Worked example · editorial simulation
 
-| Indicator | Definition (numerator / denominator, window) | Source & event | Baseline (period) | Target (date) | Guardrail | Owner | Review trigger |
-|---|---|---|---|---|---|---|---|
-| Unaided import completion | successful unaided imports / eligible attempts, 7-day rolling | product analytics, `import_complete` | 61% (Q3) | 75% by 31 Mar | corrupted imports per 100 attempts | … | below 68% at week 4 → inspect the error mix |
+**Outcome · first successful payroll export.** Production event ledger, one eligible employer per week. Baseline week ending 7 June 2026. Targets for week ending 5 July. Use the last completed week for each decision.
 
-**Retired candidates** — measure, why it was dropped (generic, unmeasurable, or not a user outcome).
-```
+|Indicator and event|Baseline → target|Owner and decision|
+|---|---|---|
+|Valid exports / starters, export_valid|72/100 → ≥85%|Product investigates failed steps if below target|
+|Unaided exports / starters, export_solo|60/100 → ≥75%|Support reviews handoffs if below target|
+|Mismatched totals / valid exports, total_alert|0/72 → 0%|Finance pauses rollout on any mismatch|
+
+The mismatch guardrail overrides both completion targets. Exclude repeat downloads from distinct employer counts. Retire raw button clicks because they cannot confirm valid payroll.
 
 Acceptable means: every number can be reproduced from its definition, every target has a date and a baseline, and each row states the decision its reading would force.
 

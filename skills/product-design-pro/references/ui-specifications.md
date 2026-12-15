@@ -19,21 +19,19 @@ Returns: a state-by-state contract per control — states, triggers, system resp
 
 ## Output
 
-```md
-**Screen:** Booking step 2 (SCR-220) · **Design:** file v14, 2026-02-12 · **Spec:** v3
-**Control:** Date picker (CMP-31)
+### Worked example · editorial simulation
 
-| State | Trigger | Visible | System | Recovery |
-|---|---|---|---|---|
-| default | mount | placeholder DD/MM/YYYY | prefill if known | — |
-| pending | submit | input retained, spinner, button disabled | POST /booking | timeout keeps input, offers retry |
-| error | 409 | inline message under field | — | retry after reload only |
+**Reserve equipment · web screen R3, design v8.** Native Reserve button after a labelled date field. Use surface.panel and text.action. Keep the selected date and button together when stacked at 320 px. Let messages wrap.
 
-**Copy:** empty "Choose a date"; error "That date is taken. Choose another."
-**Tokens:** border.input · surface.raised · text.critical
-**Keyboard:** input → month toggle → day grid; Esc closes, focus returns to input.
-**Open:** duplicate-submit guarantee — owner engineering, unresolved.
-```
+|State and trigger|System and visible response|Action and focus|
+|---|---|---|
+|Ready, activate|Persist operation ID and date, submit once, show Reserving|Keep focus stable, lock repeat submission|
+|No acknowledgement|“Checking your reservation” in a polite status region|Keep inputs and lock across reload. Check authoritative status.|
+|Confirmed existing reservation|Show reference and date|Offer View reservation, no new write|
+|Confirmed no reservation|“Nothing was reserved. Try again.”|Enable Retry only after the original operation cannot complete|
+|Date unavailable|“Choose another date” beside date field|Associate the message and focus the field|
+
+Backend owns final status semantics by 14 June. If status cannot be resolved, show support with reference and retain the lock. Test late success after reload and count reservations.
 
 Acceptable when a developer can build the failure path without asking a question, and every remaining question is written down with a name against it.
 

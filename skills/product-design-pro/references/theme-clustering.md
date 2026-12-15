@@ -20,15 +20,16 @@ Returns: a theme codebook — each theme with a definition and an inclusion/excl
 
 ## Output
 
-```md
-**Scope:** sources (n) · population · period · unit of analysis · **Priority basis:** …
+### Worked example · editorial simulation
 
-| Theme | Definition (inclusion / exclusion) | Subthemes | Evidence (source IDs, n) | Spread (participants · segments · phases) | Counterexample | Priority | Decision it informs |
-|---|---|---|---|---|---|---|---|
+**Codebook for four journey interviews, June.** Code one episode at a time. Prioritise a missed pickup above a delay. Multiple episodes from one person count once for spread.
 
-**Parking lot** — fragment, source, why it cannot be coded yet.
-**Merged or retired** — former name, what happened to it, why.
-```
+|Theme and subtheme|Include / exclude|Members and spread|Contrary case and decision|
+|---|---|---|---|
+|Pickup uncertainty, missing time|Cannot tell when to collect / exclude known delays|P1 N1–N2, P2 N3, two new buyers awaiting collection|P3 knew the time. Test clearer timing for new buyers.|
+|Delay, staffing|Known time exceeded / exclude absent estimates|P3 N4, one returning buyer at counter|P4 N5 collected on time. Check staffing records before blaming capacity.|
+
+Retire the broader “unhappy wait” code. N4 changed the first inclusion test from dissatisfaction to missing information. Park unrelated packaging comments outside this decision.
 
 Acceptable means: a set a reader can defend line by line, where a challenge to any theme can be answered from its own row.
 

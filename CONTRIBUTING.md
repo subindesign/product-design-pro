@@ -27,17 +27,22 @@ Returns: <the artefact, concretely>
 ## Procedure
 1. **Step name.** Imperative instruction. → done when <a checkable criterion>
 
-## Switch or chain
-<when to use a different method, or which guide takes this output>
-
 ## Output
-<a skeleton of the artefact>
+
+### Worked example · editorial simulation
+
+<show a populated result with a decision, supporting evidence and a next check>
+
+<explain how to assess the result>
 
 ## Rules
 - <invariants that bind the work>
 
 ## Failure modes
 - **Name.** The wrong behaviour. Fix: the corrective action.
+
+## Switch or chain
+<when to use a different method, or which guide takes this output>
 
 ## Source
 [Published source article or talk](<url>) — note what method substance each source supplies
@@ -53,7 +58,7 @@ Returns: <the artefact, concretely>
   "print the sheets". Translate the intent into what one agent does instead.
 - **Marketing framing.** Benefits sections and "why it matters" paragraphs. The trigger and
   the artefact are the argument.
-- **Numbers the source does not state.** No invented thresholds, benchmarks or effect sizes.
+- **Unsupported numerical claims.** Label simulated data in the worked example. Keep it separate from sourced facts and avoid treating illustrative thresholds as standards. Recompute counts, denominators and rates before submission. Add a regression test in `tests/test_examples.py` for calculations that can change a decision.
 
 ## Check it
 

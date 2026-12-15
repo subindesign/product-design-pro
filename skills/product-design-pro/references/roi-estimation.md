@@ -26,13 +26,16 @@ Returns: a per-option table where each option states the UX metric it moves and 
 
 ## Output
 
-```md
-**Decision:** … · **Horizon:** … · **Baseline:** value, source, YYYY-MM-DD
-| Option | UX metric (source, date) | KPI | Conversion (factors) | Build | Run | Net low / central / high | Rank | Weakest assumption |
-**Hinge:** the input that moves the ranking, its range, the test that narrows it.
-**Non-cash:** benefit claimed in time or satisfaction, and what would convert it.
-**Archive:** option, reason, revival condition.
-```
+### Worked example · editorial simulation
+
+**Choose one service redesign for a year.** On 6 June 2026, billing ledger L1 shows 1,000 billed contacts at $4 each with no minimum. Finance quote F2 from the same day covers all incremental costs. Both alternatives address the same calls. Avoided contacts are scenario assumptions.
+
+|Option|Calls avoided low / central / high|Build + run|Net low / central / high|Central ROI|
+|---|---|---|---|---|
+|A Guided form|100 / 200 / 300|$300 + $100|$0 / $400 / $800|100%|
+|B Inline help|75 / 150 / 225|$150 + $150|$0 / $300 / $600|100%|
+
+Net = avoided contacts × $4 − total cost. ROI = net / total cost when cost is positive. A leads on central net. At 175 avoided calls A ties B’s central net. Verify billed contacts in a pilot before committing. Do not add A and B or monetise unchanged staff hours.
 
 Acceptable when every number traces to a source or is labelled an assumption, the arithmetic can be recomputed from the table, and the top rank names the assumption most likely to be wrong.
 
@@ -41,7 +44,7 @@ Acceptable when every number traces to a source or is labelled an assumption, th
 - Every factor carries a source and a date, or is labelled an assumption with a range. No invented baselines.
 - One horizon, one baseline, one unit set across options.
 - Time saved is not cash saved until capacity is released, overtime avoided or a cost removed; say which.
-- No double counting: a benefit may appear under one option only.
+- Compare mutually exclusive options independently against the same baseline, including shared benefits in each estimate. Never add alternative totals. Deduplicate overlapping benefits within a bundle.
 - Report estimates as estimates, with their provenance, to whoever will act on them.
 - A rank without an observation does not exist.
 

@@ -19,24 +19,23 @@ Returns: a retest protocol plus a verdict per original issue — the original ob
 
 ## Output
 
-```md
-**Iteration:** checkout shipping fix · **Original:** 2026-01-22, build 4.2, 6 participants · **Retest:** 2026-02-14, build 5.1, 6 participants, same segment
-**Assistance rule:** no prompts; a moderator re-read of the task counts as assistance
+### Worked example · editorial simulation
 
-| # | Original issue | Pass condition | Condition parity | Retest observation | Verdict | Evidence |
-|---|---|---|---|---|---|---|
-| R1 | address form needed guidance | completes without prompts, one attempt | same segment, same device class | 6/6 unaided | met | session 3, 00:06:12 |
-| R2 | postcode error fired late | error on blur; focus moves to the field | same | error on blur; focus stays on the field | partially met | session 4, 00:09:40 |
-| R3 | autofill toggle unnoticed | toggle noticed and used when pre-filled | moderation differed in 2 sessions | 2/6 missed the toggle | unmet | sessions 1 and 5 |
+**Retest v4 against v3, 12 June 2026.** Freeze before testing. Six new occasional users, same phone class, seeded cart, wording and moderator script. Help includes pointing or naming a control.
 
-**Regressions:** path · what now fails · first seen
-**Not retested:** issue · reason · when it will be
-**Next:** close R1 · fix R2 focus · R3 back to design with the new observation
-```
+|Original issue|Criterion and conditions|Result and evidence|Verdict|
+|---|---|---|---|
+|Delivery fee hidden|All six identify fee before purchase, unchanged setup|6/6 unaided, recordings R1–R6|Met, close|
+|Promo field missed|Six comparable unaided discoveries required|Four found it. R2 and R5 received extra hints, invalid comparisons.|Not retested under the full protocol, retain four observations and replace two|
+|Cart lost after edit|All six retain contents, identical setup|R4 lost a line item, 5/6 retained|Unmet, reopen|
+
+Check that totals still reflect the edited quantity. Do not treat prompted discoveries as independent success or failure. Re-run the affected task under the original conditions.
 
 Acceptable when a reader can see, per issue, what the criterion was, whether it was met and on what evidence — without needing the person who ran the session.
 
 ## Rules
+
+- Report which attempts were invalidated and why. Retain comparable observations but replace invalid attempts before judging a fixed-sample criterion.
 
 - The pass condition is written before the session. A criterion chosen after seeing the result is a rationalisation.
 - One retest measures one change, not the design's worth; name the build on both sides of the comparison.

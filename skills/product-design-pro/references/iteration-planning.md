@@ -28,16 +28,16 @@ Returns: a next-cycle plan in which every item carries its evidence, class, root
 
 ## Output
 
-```md
-**Cycle:** … · **Scope:** <one flow> · **Length:** … · **Closes on:** <retest date>
+### Worked example · editorial simulation
 
-| # | Item | Class | Evidence | Root cause | Change | Hypothesis | Refutes if | Depends on | Owner | Retest |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Draft lost on back | blocker | 3/6 participants, session 4 | autosave skips step 2 | persist draft per step | drafts survive back | any draft still lost | — | … | same task, 5 runs |
+**Cycle 14 · reduce interrupted application loss.** Two engineering days available. Treat causes as provisional until reproduced.
 
-**Cut to next cycle** — item · why it waits
-**Unsupported requests** — request · who asked · what evidence would admit it
-```
+|Evidence and class|Mechanism and proposed work|Owner, dependency and retest|
+|---|---|---|
+|S1/S4/S6 lost edits after Back, blocker|Suspect navigation clears state. Trace storage before changing autosave.|Editor lead, one day with navigation logs. If stored data survives, inspect restoration instead.|
+|S2/S5 missed restored fields, friction|Test a visible restored-draft summary if values exist.|Design lead, one day after trace. Ask returning applicants to locate their last edit.|
+
+Close the blocker only when edits survive Back and reload in the original task. Defer styling requests without evidence. If storage itself fails, pause the summary work and rescope recovery.
 
 Acceptable when each row can be justified from its evidence column and closed by its retest column. A ranked list with no evidence field is not a plan.
 

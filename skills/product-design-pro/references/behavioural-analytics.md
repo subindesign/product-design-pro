@@ -26,19 +26,22 @@ Returns: ordered behaviour paths per comparable segment with the deviation, the 
 
 ## Output
 
-```md
-**Question:** … · **Window:** 2026-… to … · **Build(s):** … · **Segments compared:** …
+### Worked example · editorial simulation
 
-| Segment | Ordered path | n | Deviation from peer baseline | Pattern | Qualitative signal | Hypothesis | Refuting check |
-|---|---|---|---|---|---|---|---|
-| First visit, mobile | Filter → 4 edits → exit | n | exits above peer baseline after the 4th edit | search edits then abandon | replays: no results matched | filter syntax too strict | loosen syntax, exits fall |
+**June, mobile build 9 · first search per account.** Compare the same catalogue and week.
 
-**Cause unknown** — patterns with no qualitative source, and the study that would supply one.
-```
+|Path|Pattern|Evidence and alternative explanation|
+|---|---|---|
+|Filter → edit → no matches → exit|30/100 exited after no match|Replay R2 shows a strict size filter. Stock may also be absent.|
+|Filter → edit → matches → exit|8/100 exited after a match|Replay R7 shows an unavailable delivery date.|
+
+Test whether relaxing syntax reduces exits by restoring relevant matches for in-stock items. Fewer exits would support the mechanism. Better relevant matches with unchanged exits would weaken it. If matching itself does not improve, the intervention has not tested the hypothesis. Check inventory and delivery eligibility next.
 
 Acceptable when every pattern is a path with an n, a baseline and a named cause or an explicit unknown. A table of event counts is not behaviour.
 
 ## Rules
+
+- Write the prediction and the result that would weaken it separately. State how the current observation changes confidence in the narrow claim. If quantity increased but exits held steady under comparable conditions, the simple shortage explanation loses support. Relevance is a separate hypothesis. Test it with matched tasks and suitable inventory before ruling it out.
 
 - Behaviour only: no motive claimed without an attitudinal source, and no attitudinal claim presented as observation.
 - Never collect typed content or personal fields by default; if a property is needed for the question, add it explicitly and say why.

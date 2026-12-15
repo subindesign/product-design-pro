@@ -20,12 +20,16 @@ Returns: an ordered fix register where every position is reconstructable from th
 
 ## Output
 
-```md
-**Cycle:** … · **Capacity for repair:** … · **Register dated:** YYYY-MM-DD
-| # | Issue (user's words) | Observed failure | Task | Severity | Reach (n of N) | Effort (source) | Why this rank | Retest criterion | Owner | Status |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | "I don't know what will arrive when" | ETA missing from the review step | Checkout | blocked | 3 of 6 | 2 pts (eng) | irreversible after payment | ETA visible before paying, 5 of 5 unaided | … | open |
-```
+### Worked example · editorial simulation
+
+**Debt register · 9 June 2026.** One opening this cycle. Order irreversible harm before reach, then effort. Engineering estimates E4.
+
+|Rank and evidence|Severity and reach|Effort and confidence|Owner and acceptance|
+|---|---|---|---|
+|1 Draft erased after timeout, trace T2|Permanent loss, 1/12 attempts|Three days, medium pending storage access|Editor lead, open. Restore exact text after session expiry and reauthentication.|
+|2 Delayed badge, recordings R1–R8|Recoverable delay, 8/12 attempts|One day, high|Inbox lead, deferred. Badge updates on confirmed receipt.|
+
+Schedule the draft fix. Review the badge on 16 June or sooner if delays cause missed work. Retest expiry during a save and check that another account cannot recover the text.
 
 Acceptable when a reader can argue with the order using the row rather than with the author.
 

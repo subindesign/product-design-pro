@@ -14,23 +14,21 @@ Returns: pain points mapped to journey steps, each with a level, a type, a verba
 4. **Type it: confusion, delay, error, or expectation gap.** One type per pain. A pain typed as "usability" tells you nothing; typed as an expectation gap, it points at what was promised. → done when every pain has one type and no type merely restates its quote.
 5. **Keep the verbatim, including the emotion.** Direct quotes carry the load that a paraphrase loses: "I don't know which ABN to use for multiple entities" is evidence, "users found the form confusing" is a summary. → done when every pain carries a quote and a step, and any paraphrase is marked as one.
 6. **Price the cost to the person.** Every pain costs time, extra steps, repeated effort or money. Record which cost and the observation behind its size — minutes added, fields re-entered, calls made. → done when each pain names its cost type and the evidence for the magnitude.
-7. **Score impact and confidence as separate axes.** Business impact on one axis, strength of evidence on the other. High impact with thin evidence is a research task; low impact with strong evidence is a candidate for the backlog, not the headline. → done when every pain carries both scores and the ranking method is written once at the top.
+7. **Score impact and confidence as separate axes.** Triage credible irreversible harm first. Within each harm level, compare business impact and strength of evidence. High impact with thin evidence is a research task; low impact with strong evidence is a candidate for the backlog, not the headline. → done when every pain carries both scores and the ranking method is written once at the top.
 8. **Rank before ideating, then convert only the top cluster.** Resist turning the session into a fix-it list. When the ranking holds, write problem statements and how-might-we questions for the highest burdens, each naming the pain it came from. → done when the ranked register exists in full before any solution question, and every question traces to a pain ID.
 
 ## Output
 
-```md
-**Journey:** step list · **Channels:** test (n), interviews (n), tickets (window), survey (n)
-**Scoring:** impact = …, confidence = …, ranking rule = …
+### Worked example · editorial simulation
 
-| ID | Step | Pain point (verbatim) | Level | Type | Cost to user | Impact | Confidence | Rank |
-|---|---|---|---|---|---|---|---|---|
-| P3 | Business details form | "I don't know which ABN to use for multiple entities" | interaction | confusion | Extra support contact, re-entry of entity details | high | 3 sources | 1 |
+**Tax filing · observed sessions S1–S6.** Rank irreversible harm first, then business impact and confidence (high with a verified trace, low with report alone).
 
-**Clusters** — recurring cause, pain IDs, count of distinct people, not count of mentions.
-**Statements** — problem statement or how-might-we per top cluster, with the pain ID it comes from.
-**Not ranked** — pains parked for lack of evidence, and the probe that would settle them.
-```
+|Step, level and type|Source and user cost|Impact / confidence|Rank|
+|---|---|---|---|
+|Confirm, interaction, control|S2 “I sent the wrong year.” One locked return, filing log F2|High / high|1|
+|Prepare, journey, effort|S4 “I typed that twice.” Three of six re-entered details, S3–S5|Medium / high|2|
+
+Filers need to catch a year mismatch before locking because correcting it requires a formal amendment. How might we make the filing year unambiguous at commitment? Test detection with a deliberately mismatched draft. Investigate unverified high-severity reports before postponing them.
 
 Acceptable means: every row could be defended in a review by pointing at its source, the level and type columns change what gets built, and the rare severe pain survives next to the frequent mild one.
 

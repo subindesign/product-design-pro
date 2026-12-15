@@ -20,21 +20,24 @@ Returns: a pre-registered experiment brief — hypothesis, single change, assign
 
 ## Output
 
-```md
-**Question:** … · **Owner:** … · **Registered:** YYYY-MM-DD (before exposure) · **Population:** …
-**Hypothesis:** changing … will move … by at least … because …
-**Primary metric:** … (definition, denominator) · **Guardrails:** …
-**Baseline:** … · **Minimum detectable effect:** … · **Error rates:** … · **n per arm:** … · **Window:** … → …
-**Stopping rule:** ship if … · reject if … · inconclusive if …
-| Arm | Exposed | Conversions | Rate | Guardrail 1 | Guardrail 2 |
-|---|---|---|---|---|---|
-| A (control) | … | … | … | … | … |
-**Result:** … · **Decision:** ship | reject | inconclusive · **Caveat:** …
-```
+### Worked example · editorial simulation
+
+**Registration E4 · 1 June 2026, activation lead.** Replace only the setup button label. Randomise new accounts equally at first eligible visit, 2–15 June UTC. Measure first completed setup per assigned account within one day. Read once on 17 June after follow-up. May baseline 20%, absolute detectable difference 5 points, two-sided alpha .05 and 80% power. The sample calculator gives 1,094 per arm. Require at least that many in both arms.
+
+Ship if the interval excludes zero in favour of B, observed gain reaches five points and errors remain below 2% in each arm. Reject confirmed harm. Otherwise hold. Invalid assignment or logging voids the read.
+
+|Arm|Assigned and exposed|Completed|Errors|
+|---|---|---|---|
+|A|1,100|220/1,100 (20%)|11/1,100 (1%)|
+|B|1,100|286/1,100 (26%)|11/1,100 (1%)|
+
+Split matches plan, but B emitted completion on opening setup during day two. The nominal six-point difference is unusable. Hold, repair instrumentation and register a fresh run.
 
 Acceptable when the stopping rule predates the data and every number in the result can be traced to the registered plan.
 
 ## Rules
+
+- If exposure or outcome logging differs between arms, suspend the decision and investigate. Do not interpret a nominal lift as a valid effect.
 
 - Register the plan before exposure: hypothesis, one primary metric, guardrails, minimum detectable effect, sample, window and stopping rule.
 - Compute the sample from the baseline and the effect worth detecting; never adopt a sample size because it is familiar, and never let the observed result set the target.

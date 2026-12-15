@@ -12,7 +12,7 @@ Returns: a step table — event definition, eligible cohort and unit, distinct u
 2. **Fix cohort, unit and window before counting.** Who is eligible (new or returning, plan, region), what counts as one unit (account, session, device), the window, and how long someone has to finish. → done when the header states cohort, unit, window and completion deadline; changing any one of them makes it a different funnel.
 3. **Audit the data before reading the drop.** Duplicates, missing steps, late events, bot traffic, internal and test accounts, and client-side steps that a slow network can swallow. → done when every step is marked `clean`, `approximate` or `unusable`, with the reason and the volume affected.
 4. **Count distinct units through the steps in order.** Not event totals: someone who returns to step 2 is counted once, and someone who jumps ahead has not converted the step they skipped. → done when each step holds units in, units out, step conversion and loss, and the numbers reconcile from the top of the funnel to the bottom.
-5. **Reconcile the last step against the system of record.** A payment is not failed until the order table or the server says so; a confirmation page firing is not proof of a charge. → done when the final step agrees with the backend or finance figure, and any difference is explained or flagged.
+5. **Reconcile the last step against the system of record.** Compare the same cohort, period and distinct unit on both sides. Trace unmatched identifiers before attributing a discrepancy. Repeated events for the same identifier cannot inflate a correctly deduplicated count. A payment is not failed until the order table or the server says so; a confirmation page firing is not proof of a charge. → done when the final step agrees with the backend or finance figure, and any difference is explained or flagged.
 6. **Split by segment before theorising.** Device, browser, network, new versus returning, acquisition source, plan, locale. A blended rate hides the segment that is actually broken. → done when the largest segment differences are shown with their volumes, and any segment below the working threshold is marked directional rather than reported as a finding.
 7. **Walk the worst step yourself.** Open the screen, the form, the error states and the network requests; look for what a number cannot show — a field that resets, validation that fires late, a spinner without a timeout. → done when every step with a material drop has a dated observation from a walked build attached.
 8. **Rank explanations and name the test that separates them.** Two to four per major drop — design friction, a broken state, intent mismatch, tracking defect, seasonality — each with the evidence for and against. → done when every explanation has a disconfirming observation named, and no cause is stated as proven by the funnel alone.
@@ -20,19 +20,19 @@ Returns: a step table — event definition, eligible cohort and unit, distinct u
 
 ## Output
 
-```md
-**Flow:** cart → shipping → payment → confirmation · **Cohort:** new, AU, all plans · **Unit:** account · **Window:** 2026-01-27 → 2026-02-10 · **Deadline:** 7 days
-**Data quality:** payment step fires client-side, so slow networks under-count it; marked approximate
+### Worked example · editorial simulation
 
-| Step | Event | Units in | Units out | Step conv. | Loss | Worst segment | Walked observation |
-|---|---|---|---|---|---|---|---|
-| 2 shipping | ship_view → ship_submit | 41,200 | 33,784 | 82% | 18% | Android on 3G | address autocomplete returns no results |
-| 3 payment | pay_view → pay_submit | 33,784 | 15,540 | 46% | 54% | Android | card field loses focus on validation |
+**Export flow · first-time workspaces, 1–7 June 2026 UTC.** Join on workspace ID in order within 24 hours. Exclude test tenants. Repeated events count once.
 
-**Reconciled:** step 4 at 14,610 against 14,588 orders; difference 22, duplicate fires on retry.
-**Explanations, step 3:** validation loop — for: replay shows re-entry; against: desktop also drops; test: task test on Android.
-**Next:** change · step · expected lift · effort · measure
-```
+|Event transition|In → out|Conversion|Loss|Data quality|
+|---|---|---|---|---|
+|open → configure|500 → 400|80%|100 (20%)|Clean|
+|configure → submit|400 → 300|75%|100 (25%)|Clean|
+|submit → ready|300 → 270|90%|30 (10%)|Provisional|
+
+Ready fired 278 times for 270 workspaces. Job records show 268 distinct successful workspaces, all matched. Investigate the two client-only IDs before reporting success. Eight repeat events explain raw volume only.
+
+Configuration loss is 60/120 on tablets versus 40/280 elsewhere. A 9 June walkthrough showed the format menu off-screen on a tablet. Test that obstruction first, then compare file eligibility across devices if moving the menu fails to reduce abandonment.
 
 Acceptable when every number can be recomputed from its definition, and the reader can see which causes are hypotheses and what would settle each one.
 

@@ -19,18 +19,19 @@ Returns: a cluster set in which every cluster is a named claim, carrying its mem
 
 ## Output
 
-```md
-**Inputs:** 12 interviews · 214 observations · 11 participants · collected YYYY-MM-DD · basis for priority: …
+### Worked example · editorial simulation
 
-| Cluster (claim) | Participants | Observations | Counterexample / outlier | Priority | Implication |
-|---|---|---|---|---|---|
-| People cannot tell whether a save has completed | 7 / 11 | 14 | Two participants trusted the toast and never checked | 1 | Status must be visible after leaving the screen |
+**First invoice interviews · P1–P4, notes N1–N9.** Decide where to spend one design cycle. Rank blocked work before delay.
 
-**Parking lot** — observation, source ID, why it could not be placed.
-**Single-source clusters** — name, source ID, what evidence would confirm it.
-```
+|Claim|Stacked source notes|Contrary evidence|Priority and action|
+|---|---|---|---|
+|Tax labels stop submission|P1 N1/N2, P2 N3, 2/4 people|P3 N4 recognised the label|First, test a plain-language label|
+|Totals need checking outside the form|P2 N5, P4 N6, 2/4|P1 N7 trusted the preview|Second, compare an inline breakdown|
+|Delivery timing is unclear|P3 N8, 1/4|None recorded|Single source, ask on the next visit|
 
-Acceptable means: three to six clusters a reader can act on, every cluster traceable to source IDs, and the outliers still visible rather than tidied away.
+N9 describes a printer jam. Park it outside this flow. N1 and N2 stay linked to the same person and count once.
+
+Acceptable means: distinct supported clusters a reader can act on, typically three to six, every cluster traceable to source IDs, and the outliers still visible rather than tidied away.
 
 Read it back against a single transcript: a cluster that cannot be illustrated from two different participants is not ready to present.
 

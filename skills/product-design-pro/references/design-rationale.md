@@ -19,15 +19,17 @@ Returns: one decision record per contested choice — problem, constraints, alte
 
 ## Output
 
-```md
-**Decision:** Delay permission prompts to onboarding step 2 · **Date:** <date> · **Owner:** <name>
-**Problem:** abandonment at the first permission prompt (<n> sessions, <period>)
-**Constraints:** <platform review>, <release cut date>, <frozen copy> — each with its source
-**Alternatives:** single-screen intro — good at <x>, cost <y> · do nothing — cost <z>
-**Evidence:** <observation or analytic>, <date>, <n>; inference: <what you read into it>
-**Sacrifice:** <what gets worse, or who is less served>
-**Reopen if:** <measure>, <threshold>, review <date>
-```
+### Worked example · editorial simulation
+
+**Decision D7 · camera access, product and engineering, 11 June.** Request permission when a user selects Scan. A manual path must remain available. Three of five participants in W7 backed out of a permission prompt before seeing its purpose.
+
+|Option|Benefit|Cost|
+|---|---|---|
+|Prompt at launch|Ready on first scan|Interruption before intent|
+|Prompt on Scan|Explains why access matters|Extra step at capture|
+|Manual input only|No permission required|Long identifiers must be typed|
+
+Accept a slower first scan. The link between timing and abandonment is a hypothesis. Compare unaided completion among first-time scanners with the launch-prompt cohort after two full weeks. Reopen if completion falls by five percentage points or more, or if denial prevents manual entry.
 
 Acceptable when a reader who disagrees can name exactly what would change your mind, and find the evidence without asking you where it lives.
 

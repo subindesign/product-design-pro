@@ -19,14 +19,16 @@ Returns: a dated evidence table carrying source, segment and kind for every item
 
 ## Output
 
-```md
-**Corpus:** … sessions (date range) · … tickets (date range) · … analytics events · **Excluded:** …
-| Theme | Evidence (source · date · n of N) | Kind | Dissent | Confidence | Triage | Next check |
-|---|---|---|---|---|---|---|
-| Progress is invisible mid-setup | 4 of 6 sessions; 11 tickets; all asked how many steps were left | said + did | 1 participant ignored the indicator | medium | act | rerun step 3 with a progress indicator, same task |
+### Worked example · editorial simulation
 
-**Insight** per theme, one sentence: "we heard … which means …". **Missing:** the observation that would raise confidence.
-```
+**Can new admins tell whether import finished?** Build 12, 1–7 June 2026. No event logs for retries.
+
+|Source and task|Evidence and disagreement|Confidence and action|
+|---|---|---|
+|Six first-import sessions S1–S6|Four expected a receipt and reopened the file list. S5 noticed the existing banner. S6 made no comment.|Medium. Clarify what participants looked for in the list.|
+|Support queue Q1, same period|Seven of 30 tickets mention missing import status. Two reference the same job, leaving six jobs. Customer overlap unknown.|Medium. Act on missing job identifiers in the history.|
+
+The shared theme is completion visibility. Keep ticket and session counts separate. On 10 June the research lead will test locating the last job without reopening the file. Escalate any verified duplicate import separately.
 
 Acceptable when a reader can trace any theme back to the items that produced it and see the evidence that argues against it.
 

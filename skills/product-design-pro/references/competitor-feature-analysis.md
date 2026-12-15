@@ -19,25 +19,22 @@ Returns: a feature-by-task matrix over 2–4 products, an evidence log, and oppo
 
 ## Output
 
-Lead with the decision, then the evidence.
+### Worked example · editorial simulation
 
-```md
-**Decision:** … · **Mode:** competitive review | testing · **Observed:** YYYY-MM-DD
-**Set:** A (direct, why) · B (direct, why) · C (aspirational, why)
+**Should we invest in export history?** Same owner task and sample file, 6 June 2026. Score 2 for independent completion, 1 with a workaround and 0 for observed failure. U means inaccessible.
 
-| Task | Product | Score | Observation | Pattern |
-|---|---|---|---|---|
-| Revoke a shared link | A | 2/5 | Expiry only at creation, no revocation after send | poorly executed |
+|Task|Pine Basic|Cedar Basic|Evidence|
+|---|---|---|---|
+|Find yesterday’s export|2, Recent|1, search email|Recordings P1 and C1|
+|Recover its settings|2, Reuse|U, premium screen|P2 and C2|
 
-**Insights** — one line per cluster, phrased as a user expectation.
-**Opportunities** — "How might we …" per insight, no feature named.
-**Position** — convention to keep · adaptation worth building · pattern to reject (with reason and risk).
-**Evidence log** — product, tier, task, date, screenshot or file reference, `absent` | `inaccessible` | `observed`.
-```
+Pine supports both tasks in this tier. Cedar’s paid capability is unknown. Do not total unequal task coverage. Four of six support interviews describe repeating settings. Test reusing them before copying either history layout. Request a licensed Cedar walkthrough if parity matters.
 
 Where the user wants a specific artefact instead (comparison table, gap list, pro/con list, persona synthesis), keep the same evidence discipline and produce that artefact.
 
 ## Rules
+
+- Keep inaccessible tasks unscored. Report missing coverage before comparing totals and distinguish absence of access from an observed feature gap.
 
 - One job, one scenario, one tier across products. A different account plan silently changes the comparison.
 - Date every observation and keep the screenshot or file reference that supports it. Undated comparison evidence cannot be re-verified.

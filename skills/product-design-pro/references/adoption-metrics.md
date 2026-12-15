@@ -10,7 +10,7 @@ Returns: an adoption specification — funnel stage, defined metric, eligible po
 
 1. **Name the behaviour that counts as adopted, as a completed job.** One sentence: an eligible person did X, without help, within a window. A tap on the feature button is not adoption; successfully reusing a saved filter on a later visit is. → done when the metric reads aloud as "eligible people who did X within Y", with no UI control in the sentence.
 
-2. **Split eligibility from exposure.** The denominator is the people who could have adopted: they had the feature, the entitlement and an occasion to use it. Accounts created before the feature, or on a plan without it, are not failures to adopt. → done when the eligible count and the exposed count are reported separately and no unexposed account sits in the denominator.
+2. **Split eligibility from exposure.** Define eligible people by entitlement and opportunity within the window. Report reach as exposed / eligible, overall adoption as adopters / eligible and exposed conversion as adopters among those exposed / exposed. → done when the eligible count and the exposed count are reported separately and each rate identifies its base and uses the same unit and window.
 
 3. **Place the number on the four-stage funnel.** Exposure, activation, usage, repeated usage. Say which stage the question is about: a low figure at exposure is a discovery problem, a low figure at repeated usage is a value problem, and the two need different fixes. → done when every reported metric is tagged with its stage and that stage is the one the decision needs.
 
@@ -26,21 +26,24 @@ Returns: an adoption specification — funnel stage, defined metric, eligible po
 
 ## Output
 
-```md
-**Feature:** … · **Decision:** … · **Window:** 2026-… to … · **Eligible:** n · **Exposed:** n
-| Stage | Metric | Definition (event, condition, window) | Value | n | Guardrail | Qualitative signal |
-|---|---|---|---|---|---|---|
-| Activation | Set up a saved search | First save completed unaided | 62% | n | contacts flat | "didn't realise it existed until week 3" |
-| Repeated usage | Reuse an alert | Alert used more than twice in the month | 24% | n | — | "wish I could pause alerts for holidays" |
+### Worked example · editorial simulation
 
-**Not measured** — the stage, event or segment the data cannot answer, and what would be needed.
-```
+**Saved routes · May 2026 cohort.** Count each entitled rider once if they planned at least one journey. Follow for 14 days from first opportunity. Define adoption as independently reusing a saved route on another visit. Log a pseudonymous rider key and timestamp, excluding route details.
+
+|Stage|Event and denominator|Result|Interpretive lead|
+|---|---|---|---|
+|Reach|route_hint_seen / eligible|120/200 (60%)|I2 missed the hint|
+|Activation|first_save / exposed|90/120 (75%)|I4 found Save after opening details|
+|Overall adoption|return_reuse / eligible|60/200 (30%)|I5 repeated the commute|
+|Exposed conversion|exposed adopters / exposed|60/120 (50%)|All 60 adopters had seen the hint|
+
+Test discovery first and monitor wrong-route starts. Reuse beyond 14 days is unknown. Keep exposed and overall rates separate if someone adopts by another route.
 
 Acceptable when every figure names its stage, its window and its denominator, and each pattern carries one qualitative signal.
 
 ## Rules
 
-- The denominator is the opportunity to adopt, never "all accounts".
+- Keep unexposed eligible people in reach and overall adoption. Restrict exposed conversion to those who saw the feature.
 - A metric that cannot be computed from instrumented events is not reported; say the event is missing instead.
 - Repeat usage is a success criterion only where the job recurs. A one-off job — a migration, a single export — is judged on completion and time, not on return visits.
 - Every figure carries its window, build and cohort definition; undated adoption numbers cannot be compared later.

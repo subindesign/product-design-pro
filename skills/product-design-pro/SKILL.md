@@ -4,7 +4,7 @@ description: Apply product design, UX/UI, Design Thinking and Human-Centred Desi
 metadata:
   author: Subin Park
   publisher: AIforPro
-  version: "0.5.0"
+  version: "0.6.0"
 license: MIT
 ---
 
@@ -78,6 +78,9 @@ Use these checks when applying a card.
 - `Returns` — the artefact you owe. Deliver that artefact, not a method description.
 - `Procedure` — the steps, each ending on a `done when` criterion. Do not skip a step
   because the output looks plausible; the criterion is what says the step is finished.
+- `Output` — the worked example is an editorial simulation. Use its logic and adapt
+  its shape. Never import its facts, quotes, thresholds or test results into a real answer.
+  If evidence is missing, deliver the supported portion and identify what would settle the rest.
 - `Rules` — invariants. Deviating is allowed only with a stated reason in the output.
 - `Failure modes` — the shapes of a bad answer. Check the deliverable against them before
   you return it.
@@ -96,6 +99,7 @@ Search and verification scripts are optional and local (Python 3.9+, stdlib only
 | Who struggles and why? | [Interview](references/user-interview.md) for past behaviour, [JTBD](references/jobs-to-be-done.md) for switching forces, [journey map](references/customer-journey-mapping.md) for handoffs | A failure is reproducible: watch the task instead of asking opinions. |
 | What do the notes tell us? | [Affinity mapping](references/affinity-mapping.md) to group observations, [feedback synthesis](references/feedback-synthesis.md) to reconcile sources | A source disagrees with the pattern: keep the counterexample. |
 | Which problem deserves investment? | [Problem statement](references/problem-statement.md), [UX goals](references/ux-goals.md) | A goal describes a feature: recover the user outcome before prioritising. |
+| Should we invest now? | Compare options in the [decision sheet](assets/decision.md), including keeping the current approach. Use [Impact Effort Matrix](references/impact-effort-matrix.md) for comparable changes. | If an unknown could reverse the choice, test it before ranking. See the [worked investment decision](references/cases.md). |
 | Which approach could work? | [How might we](references/how-might-we.md), [sketch alternatives](references/sketching-concepts.md) | Alternatives differ only in colour: vary commitment, sequence or information instead. |
 | What do rivals do with this job? | [Competitor feature analysis](references/competitor-feature-analysis.md) for per-task evidence, [competitive analysis](references/competitive-analysis.md) for position | The comparison is a hypothesis about users: it needs user evidence, not more screenshots. |
 | How should this work on screen? | [Interface craft](references/interface.md), [UI specifications](references/ui-specifications.md) | The flow can be interrupted or a write may time out: map [edge cases and recovery](references/edge-case-mapping.md). |
@@ -110,7 +114,7 @@ For a connected brief, pass the actual output of one method into the next. Stop 
 ### Fast paths & UI/coding handoff
 
 - **New MVP ("build X from scratch").** Start with [Problem Statement](references/problem-statement.md) to narrow the job, or [JTBD](references/jobs-to-be-done.md) when switching from an existing approach drives the decision. Cut nonessential scope. If the user wants a flow or implementation, specify the shortest useful first run, recovery and keyboard access using the screen route above.
-- **Handing off to UI / coding skills:** Deliver a compact contract — core user decision, explicit state transitions (`empty`, `loading`, `success`, `error`, `partial`/`retry`), exact UI copy, and runnable accessibility/contrast acceptance checks (`contrast.py`, `a11y_check.py`) — so visual or implementation skills build against verified product behaviour rather than inventing requirements.
+- **Handing off to UI or coding skills.** Use the [decision sheet](assets/decision.md) to separate required behaviour from visual choices. Pass the critical transitions, exact copy, focus and acceptance checks to the next skill. On return, exercise the flow against those checks. For an uncertain write, refresh before reconciliation and verify both the draft and the lock. Static checks alone cannot verify recovery.
 
 ## Hold the evidence line
 

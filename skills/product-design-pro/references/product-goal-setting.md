@@ -19,22 +19,23 @@ Returns: one product goal (outcome, user behaviour, measure, baseline, window), 
 
 ## Output
 
-```md
-**Window:** Q? YYYY · **Decision served:** … · **Primary goal:** …
-**Method for ranking:** … · **Review point:** date and forum
+### Worked example · editorial simulation
 
-| Goal | Type | Behaviour or state that changes | Signal + source | Baseline | Target | Counter-metric | Traces to |
-|---|---|---|---|---|---|---|---|
-| Team activation | product | An account has 2+ collaborators and has started a first workflow within 30 days | % multi-seat accounts completing onboarding · product analytics | … | +20% within 1 week | Invites sent per new workspace (spam risk) | Business goal G1, research R4 |
+**Product goal.** Increase teams completing a first shared review within 14 days of signup from 32/100 in the full May cohort to 45% in the July cohort. Analytics lead reads the workspace event ledger on 15 August 2026. Include all new team accounts. Pause expansion if spam reports exceed May’s 1/100.
 
-**Supporting design goals** — each with the journey stage it touches.
-**Not now** — excluded goal, reason, what would reopen it.
-**Sceptic's questions** — goal, question, evidence that would answer it.
-```
+|Supporting goal, same cohort and window|May → July target|Counter-check|
+|---|---|---|
+|Owner invites a colleague|55/100 → 65%|Spam reports|
+|Colleague joins|43/100 → 55%|Wrong-team joins|
+|Both leave a review comment|32/100 → 45%|Immediate deletions|
+
+Review the largest loss first. Would invites alone imply success? No. Verify distinct authors in the ledger and wait for full follow-up. Defer profile customisation.
 
 Acceptable means: every goal states a change in people or the business rather than a delivery, carries a baseline that predates the work, and has a counter-metric that could catch the goal being gamed.
 
 ## Rules
+
+- Match the measure to the defined behaviour. Label earlier proxies separately and defer the final verdict until the cohort has had the full opportunity window.
 
 - A goal names an outcome. If it can be completed by shipping something, it is a task, not a goal.
 - Baselines are measured or sourced, never estimated to make the target look reasonable.

@@ -20,15 +20,18 @@ Returns: a session script with an observable success state per task, a per-attem
 
 ## Output
 
-```md
-**Question:** … · **Build:** prototype r4 | staging · **Date:** YYYY-MM-DD · **Participants:** 6 (reason each)
-| Participant | Task | Outcome | Time | First action | Help | Quote |
-|---|---|---|---|---|---|---|
-| P02 | Change booking, keep the slot | assisted | … | opened "Trips" | hint about the date | "I expected a calendar here" |
+### Worked example · editorial simulation
 
-**Issues** — observation → task → participants affected → severity → retest.
-**Not covered** — the tasks, segments and states this round did not test.
-```
+**Moderator script · move a class to Friday.** Confirm consent and recording preferences. “You can stop at any time. We are trying the service. You have a class on Wednesday but can now attend only on Friday. Show what you would do.” Ask “What did you expect next?” after the attempt.
+
+Success requires one Friday booking and no Wednesday booking. A pointer counts as assistance. For planning only, leave the observation sheet empty until sessions run. The following rows illustrate a completed round.
+
+|Participant|First action and outcome|Evidence|
+|---|---|---|
+|P1|Opened schedule, unaided, 48 s|R1 shows one Friday entry|
+|P2|Opened new class, assisted, 92 s|R2 needed a pointer to existing bookings|
+
+P2’s route risked a second booking. Test access to Change from the schedule. Cancellation was outside the session.
 
 Acceptable when a reader can tell, for every issue, who hit it, on which task, and what they did instead.
 
@@ -45,7 +48,7 @@ Acceptable when a reader can tell, for every issue, who hit it, on which task, a
 
 - **Leading the participant.** "Did you see the button at the top?" installs the answer. Fix: neutral probes only — what are you looking for, what did you expect, what would you do next.
 - **Too many tasks.** The later ones get a tired participant and produce noise. Fix: three to five core flows per round, and a second round for the rest.
-- **A test plan delivered as findings.** The script, the tasks and the participant list handed over with no observations. Fix: no card is complete without per-attempt outcomes.
+- **A test plan delivered as findings.** The script, the tasks and the participant list handed over with no observations. Fix: for a planning request return the runnable script and blank observation sheet. Findings require actual per-attempt outcomes.
 - **Percentages from a handful.** A failure rate quoted from six people. Fix: report the count and the task; state that the round describes the flow, not the population.
 - **Transcript instead of synthesis.** Every quote kept and nothing grouped. Fix: cluster into issues, keep one representative quote per issue, and mark the rest as supporting.
 

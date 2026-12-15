@@ -8,7 +8,7 @@ Returns: a decision record — the question, the decider, options at equal evide
 
 ## Procedure
 
-1. **Name the decision, the decider and the trigger.** One question answerable by choosing an option, one role with authority to answer it, the date it is needed and what it blocks. Where authority is unclear, ask who holds it rather than spreading it across the group. → done when the header reads decide X, decided by Y, needed by Z because it blocks W.
+1. **Name the decision, the decider and the trigger.** One question answerable by choosing an option, the authorised role or joint decision rule, the date it is needed and what it blocks. Where authority is unclear, ask who holds it rather than spreading it across the group. → done when the header reads decide X, decided by Y, needed by Z because it blocks W.
 2. **Classify every participant before drafting content.** Decider, contributor with knowledge, approver, or observer — and what each is being asked for. Approval, knowledge and participation are different asks. → done when every named person has one role and one sentence of expected contribution.
 3. **Build options to equal depth.** The same fields in the same order for each: what it does, the user evidence, effort range, risk, what it forecloses, what remains unknown. No recommended option inside the pack. → done when every option has all six fields and `unknown` appears where evidence is missing.
 4. **Surface known disagreements before argument starts.** Write each as position plus reason: "sales holds speed because the renewal window closes in March; compliance holds copy testing because the wording is regulated". Ask for positions absent from the material instead of inferring them. → done when every conflict is stated as two attributed positions and none is paraphrased into agreement.
@@ -19,26 +19,23 @@ Returns: a decision record — the question, the decider, options at equal evide
 
 ## Output
 
-```md
-**Decision:** … · **Decider:** … · **Needed by:** … · **Blocks:** …
-**Roles:** name — decider | contributor | approver | observer — what they were asked for
+### Worked example · editorial simulation
 
-| Option | What it does | User evidence | Effort | Risk | Forecloses | Unknown |
-|---|---|---|---|---|---|---|
-| A | … | … | 2–4 d | … | … | … |
+**Decide pickup hours by 12 June 2026 to unlock staffing.** Operations and Facilities must both approve. Support contributes complaints. Finance observes.
 
-**Positions:** A holds … because … · B holds … because …
-**Decision:** chosen · not chosen · conditions · dissent (named) · no position stated
-**Commitments:** action — owner — date — decision served
-**Parked:** item — why out of scope — where it is decided
-```
+|Option|User evidence|Effort and risk|Foregone benefit|
+|---|---|---|---|
+|A Early opening|Four early requests, ticket set R2|Two staff hours, keyholder risk|Late access|
+|B Late closing|Nine late requests, R2|Two staff hours, lighting risk|Early access|
+
+On 10 June both approvers explicitly selected B subject to a lighting inspection. Support preferred A for commuters. Finance gave no position. Record B as conditional, with implementation blocked until Facilities files a passing inspection on 11 June. Operations then issues the rota by 12 June. Park weekend hours until demand is known.
 
 Acceptable when someone who missed the meeting can tell what was decided, who decided it, what remains open and what they now owe. A record with no dissent line or no parked list is usually hiding an unresolved conflict.
 
 ## Rules
 
 - One decision per record; a meeting that settles three things produces three records.
-- The decider is a role, never "the group"; shared authority is recorded as undecided.
+- Record the authority rule and each required position. Joint approval counts when the rule is satisfied. Missing required approval leaves the decision open.
 - Silence and absence are not agreement — write them as no position stated.
 - Every commitment carries one owner and one date, or it is a wish.
 - Amendments are dated, never silent edits; the record is the audit trail.

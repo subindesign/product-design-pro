@@ -12,7 +12,7 @@ Returns: a single-actor evidence map across Says, Thinks, Does and Feels — eve
 
 2. **Assemble the evidence before the grid.** Interviews, direct observation, contextual inquiry, diary entries, support conversations — each item stamped with a source id and a date, and the evidence set listed above the quadrants. → done when every note in the set has a source and a date and the source count is stated.
 
-3. **Hold Says to verbatim only.** If the person did not say it, it does not belong in Says; a paraphrase goes into Thinks and is labelled as inference. → done when every Says item is a quotation with a speaker id, and no quotation marks appear in any other quadrant.
+3. **Hold Says to verbatim only.** If the person did not say it, it does not belong in Says; keep paraphrases in notes and label any interpretation as inference. → done when every Says item is a quotation with a speaker id, and no quotation marks appear in any other quadrant.
 
 4. **Put behaviour in Does, with the mechanism.** What was done, with what, where, and after which trigger — plus whether it was observed or merely reported. → done when every Does item names the action, the tool or channel, and its observation status.
 
@@ -26,14 +26,15 @@ Returns: a single-actor evidence map across Says, Thinks, Does and Feels — eve
 
 ## Output
 
-```md
-**Actor:** … · **Task / situation:** … · **Evidence:** n sources (types, dates) · **Mapped:** YYYY-MM-DD
-| Says (verbatim, id) | Thinks (inferred, from) | Does (observed / reported) | Feels (inferred, from) |
-| "I want a company that values experience" — P3 | "My experience does not count here" — from P3 re-reading the "entry level" line | Re-reads the posting before applying — P3, reported | Doubt at submission — inferred from P3's pause and "I dread pressing send" |
-**Needs / Pains** — each with the items it compresses.
-**Contradictions** — said versus did, or two accounts of the same event.
-**Open questions** — what the map cannot settle, and the method for each.
-```
+### Worked example · editorial simulation
+
+**P6 · choosing a collection point.** Session S6, map one decision before changing the distance label.
+
+|Says|Thinks|Does|Feels|
+|---|---|---|---|
+|“I always choose the nearest one” — P6, 03:12|Opening hours may matter more than distance, inferred from the detour|At 03:18 opens hours on mobile, skips the nearest shop and selects a later closing shop, observed|Unknown, no emotional cue|
+
+The tension is between stated proximity and observed selection. A possible need is collection after work. Ask what ruled out the first shop. If hours drove the choice, test closing time beside distance.
 
 An empty quadrant stays empty and visible. Acceptable when every item is sourced or labelled as inference; reject any map whose Thinks column reads like a script the researcher wrote.
 

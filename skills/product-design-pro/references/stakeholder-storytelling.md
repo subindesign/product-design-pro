@@ -26,14 +26,17 @@ Returns: a set of dated, attributed incidents reconstructed as context, decision
 
 ## Output
 
-```md
-**Decision this serves:** … · **Holder:** … · **Collected:** YYYY-MM-DD
-| # | Role (anonymised) | Incident, date | Context | Decision taken | Consequence | Unresolved tension | Corroboration |
-| 1 | Ops lead | Customer alerted us at 3am, Nov rollout | no backend visibility on the day | escalated by phone | client nearly lost | monitoring owned by platform team | narrator only |
-**Where the accounts conflict** — role, belief, source of conflict (process, data or incentive), what it implies.
-**Internal versus customer evidence** — the pairs that disagree, both sourced.
-**Anchors** — the number or the single case that makes each story land, with its source.
-```
+### Worked example · editorial simulation
+
+**Should the team change pickup reminders?** Operations review, 10 June 2026. Preserve separate accounts of incident 14.
+
+|Account|Context → decision → consequence|Support|
+|---|---|---|
+|Store lead, 7 June, M1|Queue grew → staff paused reminders → lead attributes a missed pickup to silence|Pause confirmed by log L1, cause disputed|
+|Customer, 8 June, ticket T1|Reminder arrived → customer travelled → counter had closed|Receipt timestamp matches L1 before the pause|
+|Support lead, 9 June, M2|Reviewed T1 → offered another slot → customer accepted|Confirmed by reschedule record R1|
+
+Investigate closing hours on the reminder before adding more messages. Compare advertised hours with the desk log for that date. A gap in reminder delivery remains possible for other customers.
 
 Acceptable when every story is dated, attributed and corroboration-tagged. Reject any narrative that invents dialogue, motive or an emotional beat to make its point.
 

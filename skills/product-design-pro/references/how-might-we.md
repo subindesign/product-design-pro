@@ -24,20 +24,25 @@ Returns: a numbered set of four to six candidate questions, each traced to a dat
 
 ## Output
 
-```md
-**Insight:** "<verbatim>" — source, YYYY-MM-DD · **Decision this frames:** …
-| # | How might we … | Subject | Outcome | Opens (mechanisms admitted) | Closes (what it rules out) | Verdict |
-**Chosen:** HMW-2 — fertile because …; idea seeds: …, …, …
-**Kept for another decision:** HMW-5 (narrower; fits a later iteration)
-**Rejected:** HMW-1 names a chatbot; HMW-4 has no subject
-```
+### Worked example · editorial simulation
+
+**Observation O2, 8 May 2026.** Two of four volunteers called the organiser after trading shifts because they could not tell whose turn it was.
+
+|Candidate from O2|Disposition|
+|---|---|
+|How might we help volunteers identify who owns the next shift after a swap so coverage is clear?|Choose. Test a named owner, mutual acknowledgement or a dated rota.|
+|How might we help organisers resolve disputed swaps?|Keep for escalation design.|
+|How might we send more messages?|Reject. Assumes a channel.|
+|How might we eliminate confusion everywhere?|Reject. No observable boundary.|
+
+Take the first question into ideation. The deciding observation will be whether both people independently identify the same shift owner.
 
 Acceptable when every row traces to the insight, the chosen question admits at least three mechanisms, and each rejected row says what disqualified it.
 
 ## Rules
 
 - The problem space stays specific and the solution space stays broad. Specificity comes from evidence, breadth from leaving the mechanism unnamed.
-- Every question traces to a dated observation or a named stakeholder statement, never to a persona assumption.
+- Every question traces to a dated observation, including an attributed report of specific behaviour. A stakeholder preference alone is insufficient. Never start from a persona assumption.
 - No product noun, channel or interface element inside a question.
 - Keep the rejected variants and their reasons. The next person will otherwise repeat the same framing.
 - Stop at framing. Handing over a favoured concept dressed as a question defeats the method.

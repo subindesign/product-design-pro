@@ -19,21 +19,18 @@ Returns: an opportunity tree — one outcome at the root, four to seven evidence
 
 ## Output
 
-```md
-**Outcome:** … (measure · owner · date) · **Ranking rule:** …
+### Worked example · editorial simulation
 
-Outcome
-├── Need (source IDs, n participants)
-│   ├── Opportunity — "How might we …"
-│   │   ├── Branch A · riskiest assumption
-│   │   └── Branch B · riskiest assumption
+**Outcome.** Raise unaided venue arrivals from 30/50 to 40/50 by September, owned by Visitor Services. Interview codes from eight visitors. Rank by number reporting the need × feasibility (2 available data, 1 dependency missing).
 
-| # | Opportunity | Needs | Business goal | Riskiest assumption | Branches | Rank | Score inputs |
-|---|---|---|---|---|---|---|---|
+|Need and evidence|Opportunity|Responses and assumption|Rank|
+|---|---|---|---|
+|Locate entrance, I1–I5|Recognise the right door|Photo or landmark text, assumes signage is stable|1 · 5×2=10|
+|Understand floor, I2/I3/I6|Choose the right level|Lobby directions or floor label, assumes directory current|2 · 3×2=6|
+|Avoid closures, I1/I2/I7/I8|Reroute before arrival|Live alert or detour map, assumes timely closure feed|3 · 4×1=4|
+|Ask for help, I8|Reach someone on site|Desk number or callback, assumes staffing|4 · 1×2=2|
 
-**Deferred** — opportunity · evidence · condition that would reopen it.
-**Evidence gaps** — zone, what is missing, what would fill it.
-```
+Test entrance recognition first. Revisit closures when Facilities supplies same-day updates. Verify staffed hours before offering callbacks.
 
 Acceptable means: a reader can walk from the root outcome to any branch and see the evidence at each hop, and the ranking can be recomputed rather than taken on trust.
 

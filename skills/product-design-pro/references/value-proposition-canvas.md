@@ -14,28 +14,22 @@ Returns: a completed canvas for one segment — customer profile of jobs, pains 
 4. **Build the value map only now.** List the products and services as they exist today, then state each pain reliever and gain creator as a mechanism: what it eliminates, reduces or minimises, or what it produces, increases or maximises. → done when every map item names the profile item it acts on.
 5. **Construct fit links one at a time.** Each link runs profile item → mechanism → the specific part of the offer that delivers it, and each carries a grade: `evidenced`, `plausible` or `contradicted`. → done when every link has a grade and the field that justifies it.
 6. **List the mismatches.** Pains with no reliever, relievers that answer a pain nobody reported, gains nobody creates. → done when each mismatch is written with what would resolve it — a change to the product, a change to the claim, or a piece of research.
-7. **Narrow to the proposition.** The profile can hold many items; the value map should carry only the few the offer addresses extremely well. Write the proposition as one sentence naming the job, the gain and the proof. → done when every claim in the sentence traces to a graded link, and the sentence survives being read aloud.
+7. **Narrow to the proposition.** The profile can hold many items; the value map should carry only the few the offer addresses extremely well. Write the proposition as one sentence naming the job, the gain and the proof. → done when every claim in the sentence traces to an evidenced link. Test plausible links and remove contradicted promises, and the sentence survives being read aloud.
 8. **Mark the boundary.** Record the commercial assumptions the canvas does not test — price, cost to serve, distribution — because a well-fitted proposition can still fail on a broken model. → done when those assumptions are listed beside the canvas rather than implied by it.
 
 ## Output
 
-```md
-**Segment:** … · **Job:** … · **Evidence:** sources (n) · date
+### Worked example · editorial simulation
 
-**Customer profile**
-- Jobs — functional · social · emotional (source)
-- Pains — obstacle · risk · dissatisfaction with the alternative (frequency, source)
-- Gains — expected · desired · unexpected (source)
+**Mobile interpreters · prepare an invoice between visits.** Four observed jobs, J1–J4. Importance reflects whether the issue prevents billing.
 
-**Value map**
+|Profile and importance|Offer and mechanism|Fit and evidence|
+|---|---|---|
+|Job, high · recover completed visits|Dated visit list brings completed jobs together|Evidenced, J1–J4 found the right visit|
+|Pain, high · repeat entry of minutes|Export should populate the form|Contradicted, J1 and J3 retyped rounded times|
+|Gain, medium · submit before leaving|Saved recipient may shorten review|Plausible, no timed comparison|
 
-| Offer | Type (product / reliever / creator) | Acts on (profile item) | Mechanism | Grade |
-|---|---|---|---|---|
-
-**Mismatches** — item · what would resolve it.
-**Proposition** — for … who need …, our … reduces … and creates …, evidenced by …
-**Not tested here** — price · cost to serve · distribution.
-```
+Proposition — Find the visit you need to bill in a dated list, as all four interpreters did. Remove the time-saving claim. Correct rounding and retest the full export before measuring speed.
 
 Acceptable means: no profile item exists without a source, no reliever exists without a pain, and the proposition names one job rather than a category.
 

@@ -10,28 +10,27 @@ Returns: a findings report where every number carries its denominator, window an
 
 1. **Pin the decision and the questions before touching the data.** Keep the question set short and write it down, each question with the decision it informs and the value that would change that decision. If the ask is only "analyse this", ask what someone would do differently if the number came back high. → done when each question has a decision attached and a stated threshold that makes it actionable.
 2. **Document the dataset's shape and limits first.** Rows, columns, date range, unit of analysis (user, session, event, response), missing fields, instrumentation changes inside the window. Ask for the data dictionary instead of inferring what a column means. → done when the report opens with the dataset's shape and the boundaries that follow from it.
-3. **Clean, and count what you removed.** Deduplicate, drop internal and test accounts, fix the time zone, define the window, and record every exclusion with a count and a reason. → done when each exclusion has a number, and one final denominator is stated once and reused everywhere.
+3. **Clean, and count what you removed.** Deduplicate, drop internal and test accounts, fix the time zone, define the window, and record every exclusion with a count and a reason. → done when each exclusion has a number, and one eligibility definition and the resulting counts for each segment are recorded.
 4. **Give every rate its n and at least one segment split.** A percentage without a denominator is not a finding. The comparison that matters is usually between segments — mobile against desktop, new against returning, one plan against another — not the aggregate. → done when no percentage stands alone, and any cell resting on a small n is marked as too thin to report.
 5. **Use the method the question needs and name its limit.** Frequency distribution, cross-tab, or correlation; state what each can and cannot support. Two variables moving together is a hypothesis about mechanism, not a mechanism. → done when every stated relationship names its method and its known limit.
 6. **Hold the three levels apart.** Data is the unanalysed observation; a finding is a pattern in it that still lacks context; an insight explains the pattern against the product's context and business goal. Most drafts stop at findings and label them insights. → done when every line is labelled data, finding or insight, and no insight is a percentage restated with a verb.
-7. **Cut to three to five signals.** Drop vanity counts — page views, signups that never activate, downloads — and anything that does not attach to the decision in step 1. Keep the rest in an appendix rather than the lead. → done when at most five signals lead the report and each one is tied to a decision.
+7. **Select up to five supported signals.** Drop vanity counts — page views, signups that never activate, downloads — and anything that does not attach to the decision in step 1. Keep the rest in an appendix rather than the lead. → done when at most five signals lead the report and each one is tied to a decision.
 8. **Write the action with its evidence row.** Every recommendation names the finding it rests on and the check that would confirm it is working after the change. → done when no action exists without an evidence reference and a follow-up measure.
 9. **State the unknowns explicitly.** Tracking gaps, populations with no data, self-selection in the sample, and the qualitative probe that would close each gap. → done when the report ends with a named-unknowns list rather than a limitation paragraph nobody reads.
 
 ## Output
 
-```md
-**Decision:** … · **Questions:** Q1 … · **Data:** source, rows, window, unit of analysis
-**Denominator:** … · **Exclusions:** n removed and why · **Analysis date:** YYYY-MM-DD
+### Worked example · editorial simulation
 
-| # | Signal | Value (n) | Segment split | Method | Reading | Level |
-|---|---|---|---|---|---|---|
-| 1 | Mobile payment-form drop-off, first-time users | 72% (n=…) | 54% desktop | frequency | Mobile checkout fails on field length or validation | finding |
+**Should we prioritise tablet upload failures?** Jobs export on 8 May 2026, first production upload per account, 1–7 May UTC. Remove four test accounts from 204. No missing outcomes.
 
-**Insights** — one line each: the opportunity, stated against the business goal it serves.
-**Actions** — action · evidence row · follow-up check and window.
-**Unknowns** — what this data cannot answer · the probe that would.
-```
+|Level|Record|Interpretation|
+|---|---|---|
+|Data D1|Tablet 18/60 failed (30%), laptop 14/140 (10%)|32/200 overall (16%)|
+|Finding F1|Tablet failure is 20 percentage points higher|Descriptive comparison, device mix uncontrolled|
+|Insight I1|Large scans may exceed the size limit|Hypothesis only, file sizes absent|
+
+Investigate before redesigning. Join D1 to rejection codes by job and stratify by file size. If the difference persists within size bands, inspect the tablet picker instead.
 
 Acceptable means: a reader can recompute any row from the stated denominator and window, the segment differences are visible rather than averaged away, and the actions follow from the insights rather than from the loudest number.
 
@@ -39,7 +38,7 @@ Acceptable means: a reader can recompute any row from the stated denominator and
 
 - Never report a rate without its denominator, window and segment split, or a count without its source and extraction date.
 - Label the difference between what the data shows, what you infer from it, and what you recommend doing.
-- One denominator, declared once. Changing the base between sections is how a report manufactures a trend.
+- Keep eligibility consistent. Show each segment’s own numerator and denominator and explain any change of base.
 - Correlations and cohort differences are hypotheses until a test names the mechanism.
 - Keep small-n cells visible but flagged; deleting them hides the segment that may matter most.
 - Stop at the decision in step 1. Analysis that continues past the question produces findings nobody asked for and confidence nobody earned.

@@ -18,17 +18,16 @@ Returns: a tree-test plan or scored results table — the tested tree, neutral f
 
 ## Output
 
-```md
-**Tree version:** IA-v2 · **Participants:** n=42 (valid completes; 3 excluded for speed-running) · **Date:** YYYY-MM-DD
+### Worked example · editorial simulation
 
-| Task | Correct node(s) | Overall success | Directness | Top first click (wrong) | Diagnosis & edit |
-|---|---|---:|---:|---|---|
-| T1 · VAT receipt | Billing → Tax documents | 52% (22/42) | 38% | Account → Settings (40%) | "Billing" scent too narrow; test "Billing & tax" |
-| T2 · Revoke API key | Security → Access tokens | 88% (37/42) | 81% | — | Keep placement |
+**Tree v3 · 40 independent attempts.** Home branches into Orders, Account and Help. Orders contains Receipts. Ask “Where would you get proof of what you paid last month?” Accept only Orders → Receipts.
 
-**Comparison (if A/B trees):** Tree A vs Tree B delta with sample size per tree (`scripts/sample_size.py eval`).
-**Retest trigger:** Re-run T1 after renaming top-level label; target >= 80% success and >= 65% directness.
-```
+|Outcome|Direct|With backtracking|Total|
+|---|---|---|---|
+|Reached target|16|8|24/40 (60%)|
+|Missed target|4|12|16/40 (40%)|
+
+Direct success is 16/40 (40%) across attempts and 16/24 (66.7%) among successes. First choices were Orders 22/40 (55%), Account 14/40 (35%) and Help 4/40 (10%). Inspect paths beneath Orders separately. Test “Orders and receipts” with new participants before moving the destination.
 
 Acceptable when every rate carries its denominator, first-click misdirections are separated from deep-level confusion, and no tree edit rests on opinion alone.
 

@@ -19,19 +19,16 @@ Returns: a design language specification — role-based rules for visual and ver
 
 ## Output
 
-```md
-**Scope:** iOS · Android · web · **Themes:** light, dark · **Version:** 1.2 · **Date:** YYYY-MM-DD · **Owner:** …
+### Worked example · editorial simulation
 
-| Role | Rule | Example (screen) | Counterexample (screen) | Component | Exception |
-|---|---|---|---|---|---|
-| Destructive action | Delete only for permanent erasure; Remove for detaching | Delete account · Settings | Delete used to hide a card | Destructive menu item | Legal-mandated wording |
+**Transfers · mobile and web, v2.1.** Payments design owns terminology. Apply the following rules to the activity list and transfer detail.
 
-| Term | Means | Never used for | Replaces |
+|Role|Use|Reject|Exception|
 |---|---|---|---|
-| Transfer complete | Money has left the account | Queued or pending states | Transaction settled |
+|Committed success|Use status.success with “Delivered” when receipt is confirmed (T3)|Green “Complete” after debit alone (T1)|If settlement is final but receipt is unavailable, name the verified event only|
+|Pending delivery|Use status.pending with “Sent, awaiting delivery” after debit (T2)|“Queued” once funds have moved|If status cannot be read, show “Checking transfer”|
 
-**Tone by moment:** failure · confirmation · empty → one line each, taken from real strings.
-```
+Pair colour with text. For a confirmed rejection say “Transfer declined. Review the account details.” For an empty list say “No transfers yet.” Verify each term against the event feed before reuse.
 
 Acceptable means a designer joining next quarter can settle a new case from the rules without asking, and a writer can check a string against the term table in under a minute.
 

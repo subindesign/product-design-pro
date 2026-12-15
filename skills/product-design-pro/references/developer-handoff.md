@@ -11,7 +11,7 @@ Returns: a handoff packet — a versioned design reference, a state table per co
 1. **Fix the version and the scope.** One design file version and date, the flows in scope, the platform targets and the breakpoints. → done when the packet names one version, one date and every screen it covers, and anything outside it is listed as not included.
 2. **Write a state table per control.** Default, hover, focus, active, disabled, pending, success, error, empty and partial: the trigger, what is visible, what the system does, and the way out. → done when no control is documented only in its default state.
 3. **Annotate what a picture cannot carry.** For each interactive element: whether it is a button with an action or a link that navigates, where it goes, whether it opens a new window, its accessible name and description, and its place in the code's heading outline — visually small text often has to be a top-level heading to keep that outline valid. → done when every control carries role, name, description and destination, and every heading carries its code level.
-4. **Set the reading and focus order.** The tab sequence, where focus lands on open, where it returns on close, and what a screen reader should skip or read only once when a label repeats. → done when the order is written for each screen and any duplicated label is marked to be read once.
+4. **Set the reading and focus order.** The tab sequence, where focus lands on open, where it returns on close, and what a screen reader should skip or read only once when a label repeats. → done when the order is written for each screen and only redundant text within a control is skipped. Give each separate control a contextual accessible name.
 5. **Nail input and content rules.** Field type, required, autocomplete, input mode, length limits, label and disabled state; dynamic strings, truncation, pluralisation, localisation and what renders when data is missing. → done when every field and every variable string has a rule, including the longest realistic value.
 6. **Bind values to token names and nothing else.** The token a developer consumes, not a hex or a pixel; a detached or locally overridden style is a defect to fix before handoff, not a value to copy. → done when every colour, spacing and type value maps to a token name and a scan finds no stray styles.
 7. **Add only the platform variants that differ.** Where the interaction genuinely changes — navigation, tables, modals — document the variant; where it does not, leave one component rather than duplicating a second artboard. → done when each variant exists because the experience differs and identical elements are identical.
@@ -20,25 +20,24 @@ Returns: a handoff packet — a versioned design reference, a state table per co
 
 ## Output
 
-```md
-**Feature:** password reset · **Design:** file v12, 2026-03-04 · **Platforms:** web, iOS · **Spec:** v2
+### Worked example · editorial simulation
 
-| Control | State | Trigger | Visible | System | Recovery |
-|---|---|---|---|---|---|
-| Send link (button) | pending | submit | disabled, spinner, label kept | POST /reset | timeout keeps input, offers retry |
-| Back to sign in (link) | default | — | text link, same window | navigation | — |
+**Password reset · web, design R12, 9 June.** Email input with associated label, native Send link button and a Back to sign in link. Tab in that order. Use text.action and surface.raised. Allow long addresses to wrap in the status message.
 
-**Semantics:** button action=send · link target=same window · headings h1 → h2 → h2 · landmarks: main, form
-**Order:** tab: email → send → back · focus on error: first invalid field · skip repeated "Reset password"
-**Content:** error "We could not send that. Check the address and try again." · max length 254
-**Tokens:** text.action · surface.raised · space.200
-**Checks:** states reachable · keyboard path · contrast AA · dark mode · 320 px
-**Open:** duplicate-send guarantee — owner backend — unresolved
-```
+|State and trigger|Visible and system response|Recovery|
+|---|---|---|
+|Ready, submit|Preserve address, show Sending, issue one request with operation ID|Disable further sends while pending|
+|No acknowledgement|“Checking whether the link was sent” in a polite status region|Persist ID across reloads, check status, keep Send locked|
+|Confirmed sent|“Check your inbox”|Return to sign in without resending|
+|Confirmed rejected|Show the actionable error at the field|Associate the message, focus address and allow correction|
+
+Keep focus stable during updates. Simulate a late success after reload and assert one send. Backend lead must confirm status lookup by 12 June. Until then provide support for unknown outcomes and block automatic retry.
 
 Acceptable when a developer can build the failure path without asking a question, and every question that remains has a name and a date against it.
 
 ## Rules
+
+- Treat a timeout after a write as unknown. Keep the draft and block repeat sends until status is reconciled or a documented deduplication contract guarantees safe recovery.
 
 - The design file is evidence of appearance, not of behaviour; the packet is what gets built.
 - Every interactive element states what it is in code, where it goes, and what a screen reader will say.

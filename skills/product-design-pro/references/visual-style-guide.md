@@ -19,24 +19,23 @@ Returns: a role-based specimen set — type, colour, spacing, imagery, density a
 
 ## Output
 
-```md
-**Scope:** product · checkout · marketing site · **Audited:** <date> · **Owner:** <name> · **Tokens:** <source>
+### Worked example · editorial simulation
 
-| Role | Value / token | Use | Limits | Specimen |
-|---|---|---|---|---|
-| heading.1 | 32/40 semibold | one screen title per view | wraps to two lines, then truncates | checkout, long merchant name |
-| action.primary | action.primary.surface | the single forward action | one per view | payment step |
+**Appointment summary · compact and expanded web.** Style owner Design Systems, June edition. The same roles resolve independently in each theme.
 
-**Voice — error:** say what happened, then what to do. Never "Error 404". Do "We couldn't save your card. Check the number and try again." / Don't "Transaction failed."
-**Exceptions:** <screen> · <rule broken> · <reason> · owner · ends <date>
-**Review:** <date>, against <token source>
-```
+|Role|Compact|Expanded|Limit|
+|---|---|---|---|
+|Title “Follow-up appointment”|24/30 semibold|32/40 semibold|Wrap fully, no ellipsis|
+|Primary “Confirm time”|Full row, 16 px inset|Content width, 24 px inset|White on #111111 in light, inverse in dark|
+|Clinician portrait|Omit decorative photo|48 px beside name|Name always remains text|
+
+Use 8 px between related details and 24 px between groups. Keep one decision per group. For conflict say “That time was taken. Choose another.” Allow a second line for translations. Review rendered contrast and focus in both themes before approval. Record exceptions in the component change log.
 
 Acceptable when a designer facing a case the guide did not anticipate can still reach the right decision from the rules, and a reader can see which values are canonical.
 
 ## Rules
 
-- Roles carry values. A second value for the same role is a second role, not an exception.
+- A role has one resolved value per theme, state and breakpoint. Keep the semantic role stable when only its theme value changes.
 - Every rule is shown on real content at its worst case. A specimen built from short placeholder text proves nothing.
 - Colour is approved in composition, across text, icons and every state. Isolated swatches are unverified.
 - Visual and voice belong in one document, cross-linked: to the reader they are the same decision.

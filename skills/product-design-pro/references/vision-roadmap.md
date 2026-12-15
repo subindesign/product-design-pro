@@ -13,25 +13,24 @@ Returns: a one-sentence UX vision, two to four goals it implies, and three to si
 3. **Set two to four goals the vision implies.** Each with an expected result and a measure. Every theme must align to one of these, or it does not belong on the roadmap. → done when every goal names an outcome and a measure, and every theme can be tested against it.
 4. **Gather inputs before naming themes.** Prior roadmaps, journey maps, service blueprints, existing research, voice-of-customer feedback, market research. Collect broadly; do not theme from the first input that arrives. → done when every input is listed with its source and date.
 5. **Inventory problems, cluster them, then write themes.** Turn inputs into one list of problems to solve, find patterns, and name each cluster as the larger problem. Then complete each theme: beneficiary and need; business objective; owner and work type; product or journey area; subtheme for secondary objectives or already-tested ideas; confidence, where low means open questions and high means research validated the need; and a disclaimer on anything below high. → done when every theme carries all seven parts, and its confidence level names what would raise it.
-6. **Prioritise with a named method, then place on horizons.** RICE, critical path, Kano, MoSCoW, or a rubric whose criteria and scale are written down before scoring. Highest scores go to now, the next to next, the rest to later; then step back and check the shape reads sensibly. → done when the method is stated once at the top, every theme carries a score, and its horizon follows from that score.
+6. **Prioritise with a named method, then place on horizons.** RICE, critical path, Kano, MoSCoW, or a rubric whose criteria and scale are written down before scoring. Use score order as a starting point. Check capacity and prerequisites before moving a theme into now. Record overrides and their release conditions. → done when the method is stated once at the top, every theme carries a score, and its horizon follows from that score and any recorded constraint.
 7. **Keep dates and features out of it.** A roadmap is not a release plan: horizons are loose and the team decides what ships when. Route date requests to the project plan, which holds the tasks the roadmap deliberately lacks. → done when no commitment date or named feature appears, and each horizon carries its own "subject to change" note.
 8. **Match fidelity to audience.** Smaller, more specific audiences get lower fidelity; do not polish an artefact that changes next month. Use one shared tool — spreadsheet, whiteboard or slide deck. → done when the roadmap lives in one accessible location and its fidelity matches its readers.
 9. **Set the revisit cadence and keep versions.** Monthly is the common rhythm. Each pass, move finished themes out, update progress, add detail to future themes as evidence arrives, and save the previous version. → done when a recurring revisit date is written into the artefact and a prior version is retained.
 
 ## Output
 
-```md
-**Vision:** one sentence on the impact for the people served.
-**Goals:** G1 outcome + measure · G2 …
-**Scope:** product | field | specialty · **Audience:** … · **Updated:** YYYY-MM-DD
+### Worked example · editorial simulation
 
-| Theme | Beneficiary + need | Business objective | Owner + work | Confidence | Disclaimer | Horizon | Score |
-|---|---|---|---|---|---|---|---|
-| Setup without help | New admins need to finish setup unaided | Lower support volume | Design + content · onboarding | medium — 3 interviews, no test | May change after Q1 research | now | RICE 14 |
+**Vision.** A volunteer can take over a shift without guessing who is responsible. Improve successful handovers and reduce uncovered shifts. Prioritise reach × severity on 1–3 planning scales, then check readiness. All horizons may change.
 
-**Not on the roadmap** — requests excluded, with the reason.
-**Revisit** — cadence, next date, where the previous version is kept.
-```
+|Horizon|Beneficiary and need|Business objective|Owner, work and confidence|Priority|
+|---|---|---|---|---|
+|Now|Coordinators need visible gaps|Reduce unfilled hours|Rota lead, repair, high|3×2=6, capacity available|
+|Next|Volunteers need verified ownership|Prevent duplicate coverage|Identity lead, dependency, medium|3×3=9, blocked on directory access|
+|Later|Relief staff need history|Cut repeat queries|Research lead, discovery, low|1×2=2, demand unclear|
+
+Review monthly and whenever directory access changes. Keep delivery commitments in the project plan. Defer shift forecasting until relief work is understood.
 
 Acceptable means: every theme reads as a problem a person has, the confidence column makes weak themes obvious, and no reader can mistake a horizon for a delivery commitment.
 

@@ -19,19 +19,16 @@ Returns: an inspection record — one row per finding with its task, step and el
 
 ## Output
 
-```md
-**Scope:** signup → onboarding, steps 1–4 · **Tasks:** create account · resume after error · find saved draft
-**Heuristics:** Nielsen's ten, listed in full · **Evaluators:** 3 (2 product, 1 outside the domain) · **Build:** 2026-02-12.3
+### Worked example · editorial simulation
 
-| # | Task/step | Element | Observation | Heuristic | Consequence | Severity | Confidence | Next check |
-|---|---|---|---|---|---|---|---|---|
-| H1 | 2 email | Continue | no pressed state; 3.8 s with no feedback | visibility of system status | people tap again, duplicate submissions | high | observed in build | replay 20 sessions |
-| H4 | 3 verify | birth date | field arrives pre-filled with today | error prevention | invalid age submitted by default | high | observed in build | short task test |
+**Inspection · web build 24, 10 June, new account with an empty profile.** Use visibility of status and error prevention. Walk Save profile and Remove photo separately.
 
-**Preferences (not violations):** … (kept for the design conversation, not counted)
-**Unreached states:** state · why it could not be reached · what to observe next
-**Deliberate deviations:** heuristic · intent · test that will justify it
-```
+|Task and element|Observed in build|Predicted consequence|Severity and next check|
+|---|---|---|---|
+|Save, submit button|No feedback for 3.8 seconds, visibility gap|Someone may submit twice|High if writes repeat. Trace request IDs during double activation.|
+|Remove, avatar menu|Immediate deletion without recovery, error prevention gap|Accidental loss|High. Test confirmation and restore on a disposable image.|
+
+Both interface observations are reproducible. No participant actions were observed. Preference for a smaller avatar is outside this review. Offline recovery could not be reached. Recheck it before closure.
 
 Acceptable when each row can be argued from its observation rather than the reviewer's taste, and a reader can tell which findings were seen and which were predicted.
 

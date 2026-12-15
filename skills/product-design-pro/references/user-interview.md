@@ -10,13 +10,13 @@ Returns: a discussion guide plus a themed evidence set — theme, participant co
 
 1. **Fix the learning objective and the decision behind it.** Write what must be learned and which named decision it unlocks; tag each objective confirm or explore, because a guide built to confirm will only confirm. → done when the brief holds one sentence of the form "learn X to decide Y" and every objective is tagged.
 
-2. **Recruit on recent behaviour, not demographics.** Five to eight participants per segment is enough for themes to repeat; make the screener require a dated instance of the behaviour in scope — attempted, abandoned, worked around — inside a stated window. → done when every participant has a dated instance on record and the segment was defined before recruiting began.
+2. **Recruit on recent behaviour, not demographics.** Use the first interviews to check coverage and recruit further where material questions remain; make the screener require a dated instance of the behaviour in scope — attempted, abandoned, worked around — inside a stated window. → done when every participant has a dated instance on record and the segment was defined before recruiting began.
 
 3. **Write the guide as themes and probes, in the participant's vocabulary.** Five to seven open questions grouped by context, sequence, workaround and consequence; one neutral question about their situation comes before the topic, and the stated purpose stays vague enough not to prime an answer. → done when no question presupposes a tool, a frequency or a judgment, and every theme has two probes.
 
 4. **Open with rapport, then get out of the way.** One context question, followed up once — "where are you joining from" earns more than it costs. Do not trade your own stories back; the moment the interviewer talks about their own city or commute, the session is about them. → done when the opening contains no study topic and no interviewer autobiography.
 
-5. **Separate the roles and cap the audience.** One person asks, a recording or a second person captures, observers stay few, and only the facilitator questions — the facilitator is the one who built the rapport. → done when notes are timestamped and speaker-labelled and the facilitator is not the note-taker.
+5. **Separate the roles and cap the audience.** One person asks, a recording with explicit consent or an authorised second person captures, observers stay few, and only the facilitator questions — the facilitator is the one who built the rapport. → done when notes are timestamped and speaker-labelled and the facilitator is not the note-taker.
 
 6. **Probe the last concrete instance and play dumb on jargon.** Ask for the most recent time, walk it step by step, ask what a term means even when you think you know — acronyms hide whole processes — then ask when this does not happen. → done when every behavioural claim sits on a dated episode and the exceptions sit beside the rule.
 
@@ -26,14 +26,18 @@ Returns: a discussion guide plus a themed evidence set — theme, participant co
 
 ## Output
 
-```md
-**Objective:** learn … to decide … · **Segment:** … · **Sessions:** n · **Dates:** …
-| # | Theme | Participants | Verbatim quote | Trigger / context | Design implication |
-| 1 | Trust that scheduled payments will not fail | 3/5 | "I check my account daily — payments have bounced with no notification" | after a missed payment | confirmation state, early failure warning |
-**Contradictions** — who described the opposite, and in which context.
-**Open questions** — what these sessions could not settle, and the method for each.
-**Evidence index** — participant id, date, recording or note file, consent status.
-```
+### Worked example · editorial simulation
+
+**Decide whether to show delivery evidence after a document upload.** Recruit recent uploaders including failed attempts. Confirm voluntary participation, recording scope and withdrawal. Use facilitator notes if recording is declined.
+
+Guide — “Take me through the last document you sent. What did you do next? When did you handle that differently?” Reflect the sequence back and invite corrections.
+
+|Theme|Evidence and trigger|Implication|
+|---|---|---|
+|Reassurance|3/5 checked email after upload. P2, notes N2, 4 June 2026, “I kept looking for the receipt.”|Test a dated receipt beside the file.|
+|Exception|P5, N5, same day, “The green tick was enough.”|Keep evidence optional.|
+
+Notes may be used for analysis only. No recordings for observers. Ask separately about recontact. Check whether people can locate a receipt unaided before adding email notifications.
 
 Acceptable when every theme carries a count and a verbatim quote. Reject any theme whose only support is the researcher's summary, and any quote tidied into marketing copy.
 
@@ -50,8 +54,8 @@ Acceptable when every theme carries a count and a verbatim quote. Reject any the
 - **Leading the participant.** The question names the tool, the frequency or the answer — "how do mobile devices play a role in in-store price comparison" — so the session returns the premise. Fix: ask the open version ("how do you shop for appliances"), keep the study purpose vague, and re-read the guide for presupposition first.
 - **Over-rapport.** Small talk becomes the interviewer's own travel stories and the participant stops volunteering. Fix: one context question, one follow-up, then the topic.
 - **No probing.** The session stays at the level of job titles and acronyms and never reaches the work underneath. Fix: ask what the term means, ask what happens next, ask for an example even when you are confident.
-- **Multitasking.** The facilitator takes notes, loses eye contact, and writes a worse record than a transcript would give. Fix: delegate capture, record, and read the transcript rather than summarising from memory.
-- **Observer creep.** Several colleagues attend and interject, and the participant starts answering to the room. Fix: cap the observers, rule that only the facilitator asks, and circulate the recording instead.
+- **Multitasking.** The facilitator takes notes, loses eye contact, and writes a worse record than a transcript would give. Fix: delegate permitted capture and read the consented transcript or notes rather than summarising from memory.
+- **Observer creep.** Several colleagues attend and interject, and the participant starts answering to the room. Fix: cap the observers, rule that only the facilitator asks, and check permission for the specific audience and purpose before sharing any recording. If permission is absent, withhold it and offer only an authorised de-identified summary.
 
 ## Switch or chain
 

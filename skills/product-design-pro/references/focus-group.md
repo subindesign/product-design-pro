@@ -28,14 +28,16 @@ Returns: a discussion guide, a per-theme record of who said what, an inventory o
 
 ## Output
 
-```md
-**Decision:** … · **Participants:** n (shared context, spread) · **Session:** YYYY-MM-DD
-| Theme | Who (n/N) | Verbatim | Private position | Contrast | Implication |
-| Trust in biometric login | 5/7 | "If it's secure, why do I need another check?" | 3/7 wrote they would use a PIN instead | face-data reuse feared by 2 | opt-out control at setup |
-**Language inventory** — term, who used it, what it implied, the alternative they volunteered.
-**Airtime** — contributions per speaker, and who was heard least.
-**Not answered here** — usability, workflow or requirement questions, with the method for each.
-```
+### Worked example · editorial simulation
+
+**Print club · six volunteer organisers, no supervisors.** Explore the phrase “shared tray”. Ask each person to privately choose who can see a job, then ask “What does shared mean here?” Invite a contrary reading before showing permissions.
+
+|Theme|Private → spoken|Language and dissent|
+|---|---|---|
+|Visibility|Members only P1–P4 → P1–P3 and P5 (4/6 each)|P4 said “Anyone walking by could read it”. P5 moved the other way.|
+|Pickup|P2 and P6 wanted a code, 2/6|P6 called it a “claim ticket”. P3 objected to extra steps.|
+
+P2 dominated the discussion. Neither shifts nor equal totals establish persuasion. Try “Who can collect this?” in an individual pickup task and observe errors.
 
 Acceptable when each theme carries a count and the language record. Reject any output where group agreement stands in for observed behaviour.
 

@@ -1,10 +1,10 @@
 # Product Design Pro
 
-**Build the right thing. Not just a pretty thing.**
+**Decide what to build, how it should work and how to test it.**
 
 An [Agent Skills](https://agentskills.io/specification) package by [AIforPro](https://aiforpro.ai) for vibe coders, designers, software engineers and product teams.
 
-Start with a product decision. Select a method, use real evidence and deliver the relevant design artefact. The library covers 90 methods across Empathise (11), Define (19), Ideate (16), Prototype (25), Test (13) and Implement (6), including AI-native and modern UX workflows. It's not a prompt collection.
+Start with a product decision. Select a method, use real evidence and deliver the relevant design artefact. The library covers 90 methods across Empathise (11), Define (19), Ideate (16), Prototype (25), Test (13) and Implement (6), including AI-native and modern UX workflows. Each method includes a worked example with fictional data. Use its reasoning and replace all assumptions, quotes and figures with evidence from your own task.
 
 ## Install
 
@@ -21,6 +21,8 @@ Run `npx skills add subindesign/product-design-pro` or copy this entire `product
 Ask in your own language. When the decision is clear, the agent opens the matching card directly. When several methods could fit, it compares the evidence and requested output in the [Markdown index](references/index.md). Each card’s **Switch or chain** section explains when to change methods or pass work to another card.
 
 For example, to find out how people group topics, use [Card Sorting](references/card-sorting.md). To check whether they can find a policy in an existing menu, use [Tree Testing](references/tree-testing.md). Both choices work without Python.
+
+For an example of a decision under uncertainty, see the [booking timeout specification](references/ui-specifications.md#output). It shows how to preserve a reservation draft and check whether the first request succeeded before allowing another submission.
 
 See [worked cases](references/cases.md), [interface craft](references/interface.md) and [the decision sheet](assets/decision.md).
 
@@ -51,7 +53,9 @@ With the optional upstream [skills-ref](https://github.com/agentskills/agentskil
 
 ## Editorial scope
 
-Based on all 90 methods published on the [AIforPro UX library](https://aiforpro.ai/ai-prompts-for-ux-designer/) by [Subin Park](https://aiforpro.ai/about/), including four modern and AI-native methods that also draw on Google PAIR and Nielsen Norman Group (AI Trust & Uncertainty UI, Agent Autonomy & Human-in-the-Loop, Jobs-to-be-Done Mapping, and Tree Testing). The AIforPro articles carry the teaching version of each method (walkthrough, worked example, mistakes, video explainer); this package carries the working version an agent executes. Every guide links to its source, states its design-thinking phase, includes sibling disambiguation (`## Switch or chain`), and enforces an executable contract: trigger, artefact, procedure steps ending on `done when` criteria, output skeleton, binding rules and named failure modes. Sources supply method substance, not benchmarks: any figure the articles gave as illustration is left out.
+The cards adapt the [AIforPro UX library](https://aiforpro.ai/ai-prompts-for-ux-designer/) by [Subin Park](https://aiforpro.ai/about/). The guides on AI trust, agent autonomy, Jobs-to-be-Done and tree testing also draw on Google PAIR and Nielsen Norman Group. Each guide links to its sources and explains when to switch methods.
+
+The procedure gives a completion check for each step. The **Output** section shows an editorial simulation. Its example values illustrate decisions within that scenario. Use the rules and failure modes to check your own result.
 
 The guides are independently written adaptations, not article mirrors. The original GPT-4 prompt templates, member content, embedded video transcripts and third-party images are not redistributed. Videos are cited by link only, and where a talk added method substance the guide states in its own words what it took from it. No content is uploaded by the bundled tools.
 

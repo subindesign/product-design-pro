@@ -20,15 +20,17 @@ Returns: a dated metric dictionary (unit, eligibility, steps, numerators, denomi
 
 ## Output
 
-```md
-**Flow:** … · **Question:** … · **Period:** YYYY-MM-DD to YYYY-MM-DD · **Unit:** distinct users (dedupe: …)
-| # | Step | Event | Eligible at step | Reached | Step rate | Overall rate | Excluded |
-|---|---|---|---|---|---|---|---|
-| 1 | Entry | `signup_view` | all eligible starters | … | 100% | 100% | internal, bots |
-| 4 | Verify | `email_verified` | reached submit | … | … | … | … |
+### Worked example · editorial simulation
 
-**Definition:** v3, YYYY-MM-DD, changed: … · **Cannot say:** why the drop happens, or how the excluded segment behaves.
-```
+**Dictionary F3 · 8 June 2026.** New workspaces entering invite setup 1–7 May UTC. Exclude two test tenants before entry. Count each workspace ID once in event order within seven days of opening, including resumptions. A repeated accept event adds no workspace.
+
+|Event|Distinct workspaces|Step rate|Overall rate|
+|---|---|---|---|
+|invite_open|80|80/80 = 100%|80/80 = 100%|
+|invite_sent|60|60/80 = 75%|60/80 = 75%|
+|invite_accepted|45|45/60 = 75%|45/80 = 56.25%|
+
+For the partner cohort with no entrants, both rates are unavailable. Check send logs before interpreting the first loss. The counts alone cannot explain why an invitation was ignored.
 
 Acceptable when every rate can be recomputed from the counts beside it and every exclusion is a rule rather than a footnote.
 

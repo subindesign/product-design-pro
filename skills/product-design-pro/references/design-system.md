@@ -19,17 +19,17 @@ Returns: a per-chunk reuse decision — reuse, compose, extend or create — eac
 
 ## Output
 
-```md
-**Flow:** invite a teammate (workspace admin) · **Version:** file v9, 2026-03-04
-**Chunks:** open → role select → send → pending → success | error
+### Worked example · editorial simulation
 
-| Chunk | Decision | Component (variant) | Deviation | Why | Status |
-|---|---|---|---|---|---|
-| role select | reuse | Select (multi, compact) | none | matches the task | shipped |
-| send | extend | Modal (form) | optional footer slot | second consumer: share dialog | accepted |
+**CSV import v5 · system review, 9 June.** Inventory the import flow against Library 3.
 
-**Gap:** gap · evidence (flow, screen, date) · narrowest extension · second consumer · cost · owner · `open` | `accepted` | `rejected`
-```
+|Chunk|Decision and component|Evidence or gap|
+|---|---|---|
+|Select file|Reuse FilePicker single|Accepts one CSV and reports type errors|
+|Preview|Compose Table compact and Alert warning|Shows rejected rows without a new variant|
+|Recover|Scoped proposal for failed-row download|Existing Alert has no action slot|
+
+Import is the only confirmed consumer. Estimate one day for a separate adjacent Download button versus three for a shared variant. System owner reviews the local composition before release. Block if users cannot recover their rows by keyboard. Test long filenames and narrow screens. Reconsider a shared slot if bulk invites need the same behaviour.
 
 Acceptable when every chunk's decision is traceable to a named component or a recorded gap, and no deviation exists without a stated reason.
 
@@ -39,7 +39,7 @@ Acceptable when every chunk's decision is traceable to a named component or a re
 - Reuse before composition, composition before extension, extension before creation.
 - Only the states the component actually supports count as covered; everything else is a gap, not an assumption.
 - One vocabulary across design and code: property and token names come from the system.
-- Every extension names a second consumer and a cost, or stays unbuilt.
+- Require a second consumer and cost for shared extensions. For a necessary single-use state, escalate a scoped composition or local exception to the system owner. Block release if the task cannot recover safely.
 - Gaps leave with evidence and an owner; a local pattern that never returns upward is debt taken on silently.
 
 ## Failure modes

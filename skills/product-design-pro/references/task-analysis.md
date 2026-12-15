@@ -19,19 +19,17 @@ Returns: a hierarchical task map for one scenario — actions in time order with
 
 ## Output
 
-```md
-**Scenario:** actor · start state · finish line · **Source:** observed 2026-04-11 (rec 04) | reconstructed
-**Summary:** 14 steps · 3 tools · 5 hand-offs · longest carry list at step 6
+### Worked example · editorial simulation
 
-| # | Action | Intent | System response | Carries forward | Friction (evidence) | Disposition |
-|---|---|---|---|---|---|---|
-| 1 | Scan statement for the charge | prove the amount | list sorted by date only | amount, date | 90 s scrolling; "I write the date on paper" (04:12) | merge with search |
-| 2 | … | | | | | |
+**Replace a lost membership card · current task.** Member already signed in with access to email. Walkthrough W2, 6 May.
 
-**Decisions** — step · options · prerequisite · who hits it (novice | expert).
-**Removable work** — step · change · risk it does not create · what it needs.
-**Open questions** — what the observation could not settle, and who holds the answer.
-```
+|Step and intent|System response|Carry and evidence|Decision|
+|---|---|---|---|
+|1.1 Find member ID|Portal directs member to email|Remember message subject, W2 00:20|Avoid channel switch|
+|1.2 Retrieve ID|Email displays eight digits|Copy digits back, W2 01:05, second lookup at 01:30|Test account lookup|
+|2 Confirm address|Portal displays delivery address|Verify address, W2 02:10|Keep confirmation|
+
+Two handovers, portal to mail and back. Verify identity requirements before removing the lookup. A postal fulfilment step from the process chart remains reconstructed and has no observed friction.
 
 Acceptable when every friction claim carries its evidence, the carries-between column is populated, and a reader can count the hand-overs without recounting the narrative.
 
@@ -39,7 +37,7 @@ Acceptable when every friction claim carries its evidence, the carries-between c
 
 - One scenario per map; a second scenario gets a second map, because merged maps hide the branch where people actually fail.
 - Record what people did, not what the process diagram says they should do — the gap between the two is the finding.
-- Every friction claim carries its evidence reference; no observation, no row.
+- Keep reconstructed steps visible and unverified. Record friction only with an observation reference.
 - Keep necessary checks — identity, payment, irreversible actions — even when they cost steps.
 - Reconstructed maps stay labelled `reconstructed`; they are a hypothesis list for the next observation.
 - Count steps, tools and hand-overs from the map, never from memory.

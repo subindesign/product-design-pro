@@ -24,17 +24,23 @@ Returns: an alignment plan naming the single decision and its owner, the inputs 
 
 ## Output
 
-```md
-**Decision:** … · **Decides:** role · **Not decided here:** …
-**Inputs:** have … | requested from <role> | unknown …
-| Stage | Activity | Input | Artefact |
-**Synthesis rules** — decision, open, disagreement, evidence versus assumption, action closure.
-**Readout** — Decisions · Aligned · Divergences (both sides) · Unvalidated assumptions · Actions (owner role, closing evidence) · Next checkpoint
-```
+### Worked example · editorial simulation
 
-Acceptable when every stage produces an artefact the decision consumes, the rules were written before the session, and each action carries a role and a closing condition.
+**Decide which pickup route to trial.** Store lead owns selection. Research supplies missed pickups R1, Operations supplies staffing S1 and Facilities must confirm step-free access. Budget approval is outside scope.
+
+|Stage|Activity and input|Output|
+|---|---|---|
+|Frame|Read R1 independently|List of blocked tasks|
+|Diverge|Sketch counter and locker paths against S1|Two comparable journeys|
+|Converge|Check access, then compare missed pickups and staffing|Options with blockers and dissent|
+
+Agree before discussion that only a feasible route with explicit owner approval advances. Otherwise record open. Example readout — both groups want shorter waits, Operations prefers lockers and Research favours the counter. Access remains unverified. Store lead defers until Facilities records the accessible route. No trial is booked.
+
+Acceptable when every stage produces an artefact the decision consumes, the rules were written before a planned session or missing rules are flagged in a retrospective, and each action carries a role and a closing condition.
 
 ## Rules
+
+- For a past session, distinguish recorded decisions from interpretations. If no approval rule survives, ask the decision owner to confirm rather than reconstructing agreement.
 
 - One decision, one owner; every stage serves that decision or leaves the plan.
 - Two activities at most. A third crowds out the synthesis that makes the session worth holding.

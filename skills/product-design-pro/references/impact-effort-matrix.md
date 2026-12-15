@@ -19,21 +19,24 @@ Returns: a quadrant table of candidate changes with impact and effort ranges, th
 
 ## Output
 
-```md
-**Outcome:** reduce failed first submissions · **Effort unit:** dev-days, one squad · **Window:** Q1
-**Constraints (not scored):** accessibility conformance on the claims form; committed data migration
+### Worked example · editorial simulation
 
-| Change | Impact | Evidence | Effort (range) | Effort drivers | Quadrant | Next action | Confidence |
-|---|---|---|---|---|---|---|---|
-| Expiry reminder on saved draft | 3 | Support threads repeat the missed-deadline complaint; sessions show the draft expiring without warning | `<range>` | template, scheduler | quick win | ship behind a flag | observed |
+**Raise successful document submissions.** Treat a gain of at least five percentage points as high impact and at most two engineer-weeks as low effort. Estimates from planning P2 are scenarios.
 
-**Sequence:** … · **Before major projects:** assumption to test · **Revisit when:** …
-**Second outcome:** items still favourable — …
-```
+|Change|Impact basis|Effort and confidence|Disposition|
+|---|---|---|---|
+|Inline size limit|5–7 points from rejection logs|1–2 weeks for copy and validation, medium|High / low, prototype first|
+|Resumable transfer|6–10 points from disconnects|4–7 weeks for storage, low|High / high, investigate|
+|Rename button|0–1 point from two label questions|One day, medium|Low / low, defer|
+|Optional compression|2–8 points, file mix unknown|1–5 weeks, codec unclear, low|Unplaced, sample files first|
+
+Required keyboard repairs precede scoring. Revisit compression if the measured range falls within one quadrant.
 
 Every cell must be defensible from its own evidence line, ranges must admit what nobody has estimated, and the sequence must be readable without the scoring discussion.
 
 ## Rules
+
+- Set the impact and effort boundaries before scoring. Leave ranges spanning a boundary and unknown estimates unplaced until the deciding assumption is checked.
 
 - Axes are defined once, with units and horizon, before any item is scored.
 - Every score carries its observation; a number without one is deleted, not averaged.

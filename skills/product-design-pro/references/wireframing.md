@@ -19,16 +19,25 @@ Returns: an annotated low-fidelity screen set — content in task order, one pri
 
 ## Output
 
-```md
-**Flow:** appointment booking · **Stage:** exploration, not design · **Open:** reschedule rules
-**Screens:** 1 times → 2 details → 3 summary → 4 confirmation
+### Worked example · editorial simulation
 
-**Screen 2 — Details (wide / narrow)**
-order: progress · heading · field group · validation · primary CTA · exit
-primary: Continue · secondary: save for later · recovery: back preserves entries
-annotations: inline validation on blur · error keeps input · narrow stacks fields, CTA full width
-transitions: 1 → 2 on select · 2 → 3 on valid submit · 3 → 1 on change time
+**Reserve a lesson.** Start with available times, enter details and review. The action stays next to the selected time in either layout.
+
+```text
+Wide                                      Narrow
+1 Choose time   [Tue 10] [Wed 14]         1 Choose time
+                                          [Tue 10] [Wed 14]
+2 Details              Lesson             2 Details
+  Name  [Sam      ]    Tue 10:00            Name  [Sam     ]
+  Email [sam@     ]    [Change]             Email [sam@    ]
+  Enter a full email   [Review]             Enter a full email
+                                            Tue 10:00 [Change]
+                                            [Review]
+3 Review   Tue 10:00   [Reserve]          3 Review
+                                            Tue 10:00 [Reserve]
 ```
+
+Selecting a time opens Details. Review with an invalid address focuses the inline error field and preserves the name. Change returns to times with details intact. If no slots remain offer other dates. After Reserve show pending until confirmed and reconcile a timeout before retry.
 
 Acceptable when a reviewer can trace every path and state from the annotations without a walkthrough, and nothing in the drawings claims a visual decision.
 

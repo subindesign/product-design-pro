@@ -13,24 +13,24 @@ Returns: a ranked shortlist with vote weight, spread of support, the criterion v
 3. **Set an equal budget and declare its value.** Every voter gets the same number of tokens. Tokens may carry different values — one token as one vote, one token as two — but the exchange rate is fixed before voting and identical for everybody. → done when the record states tokens per voter, their values and the total weight available.
 4. **Collect votes without visible influence.** Ballots are cast silently and simultaneously, with no advocacy during voting, spoken or gestural. Where a senior stakeholder is among the voters, order their ballot last; where voting in front of others would suppress a view, collect anonymously. → done when the record states the collection method and nothing reveals running totals before the last ballot.
 5. **Tally weight and spread, not just rank.** Ten points from two voters is not the same finding as ten points from eight, and only the second survives a change of mind. → done when every option carries both total weight and a count of distinct voters.
-6. **Break ties with a bounded re-vote.** Re-vote only on the top two to four options from the first round; reopening the full list restarts the same conversation. → done when every tie is either resolved in a recorded second round on that subset or recorded as unresolved with its consequence.
+6. **Break ties with a bounded re-vote.** Preserve clear winners. Re-vote only among tied contenders for the remaining places at the actual cutoff. → done when every tie is either resolved in a recorded second round on that subset or recorded as unresolved with its consequence.
 7. **Attach evidence to every shortlisted option.** Votes measure group preference, not user demand. Mark each item `usability finding`, `support evidence`, `analytics` or `none`, and leave `none` visible instead of borrowing a justification. → done when each shortlisted row has an evidence field with a reference or an explicit `none`.
 8. **Publish the decision rule and the minority record.** State how the shortlist was cut (top N by weight, ties re-voted), and log low-vote options that a quiet participant raised or that carry a dependency. → done when the record names the rule applied and every minority or dependency note has its option ID and what would keep it alive.
 
 ## Output
 
-```md
-**Question voted on:** Which onboarding pain point do we fix first? · **Voters:** 9
-**Budget:** 3 tokens each (value 1) + 1 token (value 2) · **Collected:** 2026-02-12, silent, simultaneous
+### Worked example · editorial simulation
 
-| Rank | Option (ID) | Weight | Voters | Evidence | Status |
-|---|---|---|---|---|---|
-| 1 | Guest checkout (O-4) | 14 | 7 | usability test, 3 of 8 abandoned at account creation | shortlisted |
+**Which two concepts merit a prototype?** Four participants have three dots each, stacking allowed. Rank by interest and break a cutoff tie with one private vote per person.
 
-**Tie-break:** round 2 on O-4 and O-7 (top two of four) — 9 to 8.
-**Minority notes:** O-11, 1 vote, accessibility blocker — keep on the fix list regardless of rank.
-**Not settled by this vote:** whether guest checkout is buildable this quarter; feasibility check outstanding.
-```
+|Option|Dots from P1/P2/P3/P4|Weight|People|
+|---|---|---|---|
+|Preview|2/1/1/1|5|4|
+|Undo|1/2/0/0|3|2|
+|History|0/0/2/1|3|2|
+|Receipt|0/0/0/1|1|1|
+
+All 12 dots reconcile. Preview advances. Only Undo and History enter the runoff. History wins 3–1. Retain P4’s warning that receipts may be required by audit. Check that obligation separately before setting scope.
 
 Acceptable when a reader can re-derive the ranking from the table, see who disagreed, and tell which parts of the decision the vote did not touch.
 

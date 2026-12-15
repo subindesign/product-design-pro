@@ -19,18 +19,16 @@ Returns: one objective for the period with two to three key results, each carryi
 
 ## Output
 
-```md
-**Period:** Q4 2026 · **Objective:** make repeat purchasing quicker and easier · **Owner:** …
+### Worked example · editorial simulation
 
-| Key result | Definition (who / what counts) | Source | Baseline (window) | Target | Window | Owner |
-|---|---|---|---|---|---|---|
-| Repeat purchases | share of customers with two or more orders in 90 days | warehouse, orders table | 19% (12 months to June) | 25% | Q4 | … |
-| Conversion | completed purchases per checkout session | analytics | 3.1% (Q3 average) | +20% | Q4 | … |
+**Q3 2026 objective.** Help returning customers replenish supplies quickly without ordering the wrong pack. Baseline covers June orders. Compare September using the same returning-account rule.
 
-**Initiatives → results** — initiative · key result it serves · expected mechanism.
-**Not in scope** — deliverables excluded from the objective, with the reason.
-**Review** — cadence, who attends, the question asked, the retire-with-reason rule.
-```
+|Key result|Baseline → target|Source and owner|Initiative|
+|---|---|---|---|
+|Median seconds from reorder start to confirmation among completed reorders|85 → 60|Order events, checkout lead|Carry forward valid quantities to reduce re-entry|
+|Reorders corrected for pack error within seven days / all reorders|12/600 → ≤1%|Corrections ledger, operations lead|Show pack size at review|
+
+Review weekly and close the correction window on 7 October. Investigate if faster completions coincide with more abandonment. Exclude new-customer acquisition from this objective.
 
 Acceptable when every number has a definition and a baseline-or-absent mark, no initiative floats without a result, and the objective would still make sense to someone outside the team.
 

@@ -4,7 +4,7 @@ Phase: Define
 
 Use this when a business gain and a user cost are being argued in the same breath: "the business wants a discount banner, research says trust is the problem", "how do we justify this work to the exec", "will this hurt the experience", "sales wants a shorter sign-up with fewer fields", or a prioritisation meeting where user benefit and revenue are traded without either side being measured. Also the right card when a request would lift a metric by adding steps, pressure or a hidden choice.
 
-Returns: a two-sided impact map joined row by row into consequence statements — "users [experience X], which prevents [business goal Y]" — each with evidence on both sides, the burden and who bears it, an evidence grade, and the product levers that could address it.
+Returns: a two-sided impact map joined row by row into consequence statements — showing where user effort obstructs a goal or enables a gain — each with evidence on both sides, the burden and who bears it, an evidence grade, and the product levers that could address it.
 
 ## Procedure
 
@@ -12,23 +12,23 @@ Returns: a two-sided impact map joined row by row into consequence statements �
 2. **Fix the decision the map serves.** Name the option, budget or sequence it will inform, with its owner and date. → done when one decision is named, and rows that could not change it are dropped.
 3. **Build the user side from evidence only.** Cluster the needs, pains and workarounds that the research supports, each with a source ID, and count the participants behind each. → done when every user item carries a source and a participant count, and unsupported items are marked `assumed`.
 4. **Build the business side with its measurement.** Write each goal as a metric with its current value and owner; where a goal has no metric, mark it as an assertion rather than dressing it in a number. → done when every business item has a measure, a current value and an owner, or is explicitly flagged as unquantified.
-5. **Join the sides and state the consequence.** For each pairing, write one sentence: users experience something, which prevents a named business goal from succeeding. Include the pairings where the business goal is served by adding burden, and name the burden — extra steps, forced choice, data capture, pressure to accept a default. → done when every row shows both a user cost and a business gain, and no row has only one side.
+5. **Join the sides and state the consequence.** For each pairing, state whether the burden obstructs the business outcome or helps achieve it. Include the pairings where the business goal is served by adding burden, and name the burden — extra steps, forced choice, data capture, pressure to accept a default. → done when every row shows both a user cost and the direction of business impact, and no row has only one side.
 6. **Grade the evidence, row by row.** Mark each row `measured`, `observed` or `assumed`. Do not let an assumed link sit in the same column as a measured one without the grade showing. → done when evidence grade is a field in the artefact rather than a footnote in someone's memory.
 7. **Derive levers as mechanisms, not features.** For each problem, list the mechanisms that could change it — clearer messaging at the decision point, a redesigned step, a support route, a changed default — and keep several per problem. → done when each lever describes how it would work and none is a specification.
 8. **State the trade-off and stop.** Write what users give up, what the business gains, and what would be measured to know whether the trade was acceptable; reject any option whose gain depends on a choice users cannot see. → done when each problem statement carries its trade-off and its check, and the map names who bears the cost.
 
 ## Output
 
-```md
-**Basis:** current state | to-be · research-grounded | hypothesis · **Decision:** … · **Owner / date:** …
+### Worked example · editorial simulation
 
-| # | User side (evidence, n) | Business side (metric · value · owner) | Consequence: "Users …, which prevents …" | Burden and who bears it | Grade | Levers |
-|---|---|---|---|---|---|---|
+**Current tutoring signup, 6 June 2026.** Decide which questions to retain. Growth owns qualified enquiries and Operations owns completed requests.
 
-**Problem statements** — two or three, one sentence each.
-**Trade-offs accepted** — what users give up · what is measured to check it.
-**Open evidence gaps** — row · what would settle it.
-```
+|Burden and source|Business signal|Consequence and grade|Lever|
+|---|---|---|---|
+|Parents add a subject voluntarily, 20 seconds in W3|Qualified enquiries 12/20 with subject vs 5/20 without, CRM C3|Extra effort may enable better matching. Association only.|Keep optional, explain use|
+|Parents retype postcode, three exits in 10 sessions S1–S10|Seven of ten completed, event log E3|Repeated entry may obstruct completion. Mechanism unverified.|Offer edit of existing value|
+
+Accept the visible optional cost only while skipping stays easy. Reject a hidden required field. Compare completion and qualification jointly after removing re-entry to check selection effects.
 
 Acceptable means: no row can be read as a business case with a quote attached, and no recommendation appears without the evidence field that supports it.
 

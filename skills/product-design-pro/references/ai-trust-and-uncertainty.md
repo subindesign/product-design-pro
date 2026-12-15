@@ -18,19 +18,19 @@ Returns: an AI trust contract per output surface — latency and streaming state
 
 ## Output
 
-```md
-**Surface:** Invoice anomaly summary · **Consequence tier:** High (financial approval)
-**Latency:** <1s skeleton · 1–5s step status + Stop · >10s partial result or manual view
+### Worked example · editorial simulation
 
-| State | Visible signal | Provenance / uncertainty | User recovery |
-|---|---|---|---|
-| Grounded answer | Claim + inline `[Doc 2, p.4]` chip | Scope: 12/12 invoices checked | Open source preview; edit inline |
-| Partial coverage | Banner: "2 PDFs unreadable" | Lists skipped files verbatim | Upload clear copy or inspect manually |
-| Unverified / no source | Abstain — no fabricated figure | "No matching ledger line found" | Jump to raw ledger filter |
-| Stream interrupted | Preserved partial text marked incomplete | Timestamp + Retry or Discard | Resume or switch to manual form |
+**Invoice summary · high consequence.** An omitted charge could lead to incorrect approval. Display the source file and page beside each amount. Opening it reveals the underlying entry.
 
-**Guardrail:** Accept-without-inspection rate paired with post-approval reversal rate.
-```
+|State|Visible treatment|Recovery|
+|---|---|---|
+|0–1 second|Searching invoices, Stop available immediately|Cancel keeps the request|
+|1–5 seconds|Show actual files checked, label streamed text incomplete|Stop retains partial text for inspection|
+|Over 5 to 10 seconds|Continue progress and Stop, offer manual ledger|Switch without losing filters|
+|After 10 seconds|End automatic wait and disclose coverage|Retry unread files or stay manual|
+|8 of 10 readable|List excluded files and withhold the combined total|Review accessible pages individually|
+
+For a missing source show “No matching entry found” and prevent unsupported approval. Keep partial results out of the final total. Review uninspected approvals alongside later reversals before increasing automation.
 
 Acceptable when a developer can build streaming, provenance, abstention and manual fallback without inventing copy, and a reviewer can tell how the UI prevents blind trust.
 

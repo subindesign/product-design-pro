@@ -26,15 +26,17 @@ Returns: a relationship map of one experience — actors by proximity, every exc
 
 ## Output
 
-```md
-**Experience:** … · **Boundary:** inside … / outside … · **Form:** ecosystem | experience | process · **Evidence:** n sources · **Version:** YYYY-MM-DD
-| Ring | Actor | Type | Role in the experience | Exchanges (in / out, payload, means) | Evidence / assumed |
-| 2 | Operations team | internal team | confirms bookings by phone, unrecorded | out: confirmation · phone · nothing logged | observed with P4 and the ops lead |
-**Boundaries** — where authority changes, and what the person stops being able to see.
-**Frictions** — edge, type (duplication, wait, invisible handoff, no receipt), consequence.
-**Structural findings** — two or three, each with the nodes and edges it rests on.
-**To validate** — unverified edges, and who can confirm each.
-```
+### Worked example · editorial simulation
+
+**Gym access · first visit.** P8 wants to enter after buying a pass. Boundary runs from purchase to gate release. P8 says “I paid at the desk” in interview I8.
+
+|From → to|Payload and channel|Authority and evidence|
+|---|---|---|
+|P8 (centre) → desk (ring 1)|Payment by terminal|Desk issues receipt, R8|
+|Desk → pass service (ring 2)|Member ID by console|Service controls entitlement, log L8|
+|Pass service → gate (ring 1)|Access flag over local sync|Unverified, no gate log|
+
+A receipt proves payment alone. P8 cannot see the handoff. Ask Operations to match the gate event to L8 before promising instant entry. Review again after the sync change.
 
 Acceptable when every edge carries a labelled payload and the unverified ones are flagged. Reject any diagram where the people are drawn as boxes with no exchanges between them.
 

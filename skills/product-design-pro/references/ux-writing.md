@@ -20,16 +20,17 @@ Returns: copy in context — a row per string with its location, the current tex
 
 ## Output
 
-```md
-**Flow:** … · **Moment:** failed payment · **Audience:** … · **Date:** YYYY-MM-DD
+### Worked example · editorial simulation
 
-| Location | Current | Proposed | State it must describe | Constraint | Evidence |
-|---|---|---|---|---|---|
-| Pay · error banner | "Transaction failed." | "We couldn't complete your payment. Check your card details or try another card." | Declined, nothing charged | 2 lines on mobile | Support tickets; task test |
+**Change contact email · mobile, build 6.** Verification service contract V2 distinguishes an expired code from a rejected address. Preserve the address across code expiry.
 
-**Terms:** term · means · never used for
-**Retired:** string · reason · replacement
-```
+|Location and state|Before|Proposed copy|Constraint|
+|---|---|---|---|
+|Code error, expired|Invalid input|This code expired. Request a new one.|Wrap below the field, link it programmatically|
+|Recovery button, ready|Continue|Request new code|Allow translated text to wrap|
+|Status after confirmation|Done|We sent a new code to your email.|Announce once after the server confirms|
+
+Clear only the expired code. Retire “Invalid input” for this case. Show “Checking delivery” while the outcome is unknown. Comprehension is untested. Ask a reader what changed and what to do next.
 
 Acceptable means a writer can apply the same decisions to the next screen without asking, and every string names the state it describes rather than the feeling it hopes to produce.
 
@@ -38,7 +39,7 @@ Acceptable means a writer can apply the same decisions to the next screen withou
 - Describe the state before the mood: the copy's first job is to be true about what the system did.
 - One term per concept across the product; when a synonym enters, the old one is retired in the same pass.
 - Never promise persistence, timing or reversibility the system cannot guarantee.
-- Preserve what the person entered, always.
+- Preserve reusable entries. Clear expired or invalidated credentials, explain why and request only the replacement value.
 - The accessible name is part of the copy, not an engineering afterthought; it must match the visible label.
 - Write copy with the design, not after it: placeholder text hides the layout problem it will cause.
 

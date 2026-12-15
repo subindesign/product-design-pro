@@ -19,23 +19,23 @@ Returns: a grouping rationale per screen — the association at risk, the percep
 
 ## Output
 
-```md
-**Screen:** … · **Association at risk:** label ↔ field · **Date:** YYYY-MM-DD · **Tested:** yes | no
+### Worked example · editorial simulation
 
-| Group | Cue | Before | After | Risk if ignored |
-|---|---|---|---|---|
-| Address block | Proximity | 12px between fields, 12px between sections | 8px within, 32px between | Postcode read as part of the previous section |
+**Plan comparison · narrow view.** The fee appears closer to the next heading than to its own plan. The intended reading order is plan, monthly fee, limits, then Choose.
 
-**Visual order:** … → **focus order:** … → **accessibility tree:** …
-**Cue inventory:** one cue per relationship; none on colour alone.
-```
+|Relationship|Before|Proposed after|Supporting cue|
+|---|---|---|---|
+|Plan and price|20 px apart|8 px apart|Align left edges|
+|Price and next plan|12 px apart with a shared border|24 px apart|Move border to enclose the correct plan|
+
+The within-to-between gap ratio changes from 20/12 to 8/24. Spacing is primary, alignment and enclosure reinforce it. Ask which fee belongs to the Starter plan before and after wrapping its heading. No association test has run.
 
 Acceptable means a person who has not seen the design can name every group from the after column, and every spacing value is a number rather than "more breathing room".
 
 ## Rules
 
 - Group by relationship first; spacing and styling only serve a relationship you can state.
-- One cue per relationship. Two cues that disagree — a border around two fields with a bigger gap between them — produce the misread.
+- Choose one primary cue per relationship and reinforce it with consistent secondary cues. Two cues that disagree — a border around two fields with a bigger gap between them — produce the misread.
 - Prefer proximity over enclosure, enclosure over colour, and colour never on its own.
 - Never ship a layout without re-testing the longest content and the zoom level; grouping that fails at 200% was never grouping.
 - Visual grouping and semantic grouping must agree. If the markup cannot express the group, the design is wrong, not the screen reader.

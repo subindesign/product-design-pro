@@ -14,24 +14,25 @@ Returns: eight numbered frames for one challenge, each a different mechanism wit
 4. **Apply the difference test to every pair.** Two frames are distinct only if a person would do something different, or the system would decide something different. Colour, spacing and wording alone do not count. → done when every pair passes, or the duplicate is replaced with a new mechanism.
 5. **Record all eight in the same fields.** Title, mechanism, first action, what the system shows, what changes for the person, main risk. → done when all eight entries carry all six fields and the description can be understood without the sketch.
 6. **Compare contrasts, not favourites.** Pair frames to maximise difference — self-serve against assisted, upfront against progressive, explicit against inferred — and write what each pair teaches about the problem. → done when every frame appears in at least one contrast and every contrast names a trade-off.
-7. **Select two to develop, on evidence and fit.** A frame wins on fit to observed behaviour and the constraint list, never on polish or novelty. → done when two frames carry a reason, the frame they beat, and the first question a fuller sketch must answer.
+7. **Select two to develop, on evidence and fit.** Prefer fit to observed behaviour and constraints. When evidence is missing, pick two provisional contrasts and specify what observation would separate them. → done when two frames carry a reason, the frame they beat, and the first question a fuller sketch must answer.
 8. **Keep the other six and what they ruled out.** Later rounds start from the contrasts rather than from nothing. → done when the output states what each discarded frame contributed and the condition that would bring it back.
 
 ## Output
 
-```md
-**Challenge:** … · **Task:** … · **Constraints:** …
-| # | Frame | Mechanism | First action | System shows | What changes | Main risk | Distinct from |
-|---|---|---|---|---|---|---|---|
-| 1 | Ask once at the start | Person declares intent before the flow | Picks a goal from three options | A tailored path | Fewer later choices | Wrong goal chosen early | 2, 5 |
-| … | | | | | | | |
+### Worked example · editorial simulation
 
-**Contrasts:** (1 vs 4) upfront choice vs inferred default — teaches where commitment belongs.
-**Develop:** #3, because … (beat #7) · first question: …
-**Parked:** #6 — would return if …
-```
+**Return a library book from a phone.** Eight frames show the first action and response. Assume access to a library account and no staff nearby.
 
-Acceptable when the eight frames read as eight different ways to run the same task, each can be pictured from its fields, and the two selected frames are defensible from the research rather than from how finished they look.
+|Pair|First frame|Contrasting frame|
+|---|---|---|
+|Identity|1 Scan cover → match title|2 Open loans → select title|
+|Location|3 Choose branch → show chute|4 Scan chute → show accepted items|
+|Timing|5 Reserve return → get window|6 Arrive now → view queue|
+|Proof|7 Drop book → get receipt|8 Inspect account → see loan cleared|
+
+In O3 the reader had a damaged barcode and in O5 a missing receipt caused a repeat visit. Develop 2 over 1 for damaged books and 8 over 7 for lasting proof. Can readers find the loan and distinguish processing from returned? Park 3–6 pending location evidence.
+
+Acceptable when the eight frames read as eight different ways to run the same task, each can be pictured from its fields, and the two selected frames cite research or state the evidence needed to settle a provisional comparison.
 
 ## Rules
 

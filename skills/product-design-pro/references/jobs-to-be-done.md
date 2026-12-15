@@ -18,24 +18,17 @@ Returns: a grounded JTBD map — core job statement, triggering circumstances, j
 
 ## Output
 
-```md
-**Core job:** <verb + object + context, solution-free> · **Evidence:** <n interviews / support logs / date>
-**Job story:** When <triggering situation>, I want to <progress>, so I can <observable outcome>.
+### Worked example · editorial simulation
 
-| Dimension | Evidence-backed detail | Source / status |
+**Core job.** Keep a shared household stocked before a trip without buying twice. P2 and P5 described the last trip in May interviews I2 and I5.
+
+|Dimension|Evidence|Design implication|
 |---|---|---|
-| Functional | … | P02, P05 (observed) |
-| Emotional / Social | … | P04 (observed) / hypothesis |
+|Functional|P2 checked the fridge, then texted a list (I2)|Make remaining items visible|
+|Emotional|P5 reported relief after a reply (I5)|Test a visible acknowledgement|
+|Social|Neither interview covered peer perception|Leave unknown|
 
-**Four forces:**
-- Push (away from today): …
-- Pull (toward outcome): …
-- Anxiety (fear of switching): …
-- Habit (attachment to workaround): …
-
-**Current workarounds:** spreadsheet + Slack check-in — cost: 2 hrs/week, silent version conflicts.
-**Hiring criteria:** … · **Firing triggers:** …
-```
+When leaving work, I want to know what has already been bought so I can skip a duplicate stop. Duplicate purchases push P2 away from chat. Immediate updates attract P5, stale lists cause anxiety and an existing family thread sustains the habit. Test the switch with a shared list. Hire if updates survive a weak connection, abandon if a stale item causes another duplicate.
 
 Acceptable when a team can tell why people stick with their current workaround, what triggers a switch, and which product change reduces anxiety or solves the core struggle without inventing user quotes.
 

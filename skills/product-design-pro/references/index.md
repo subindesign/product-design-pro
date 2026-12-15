@@ -53,7 +53,7 @@ or Python availability.
 | Method | Use this when | Returns |
 | --- | --- | --- |
 | [Big Ideas](big-ideas.md) | every option on the table is the current flow with more features | a small set of extreme directions |
-| [Brainstorming](brainstorming.md) | the request wants volume before choice | a ranked shortlist of around ten candidate ideas |
+| [Brainstorming](brainstorming.md) | the request wants volume before choice | a ranked shortlist of candidate ideas |
 | [Competitor Feature Analysis](competitor-feature-analysis.md) | the request needs to know how other products solve the same job | a feature-by-task matrix over 2–4 products |
 | [Crazy 8s](crazy-8s.md) | one concept has taken hold and alternatives are being judged against it | eight numbered frames for one challenge |
 | [Design Sprint Ideation](design-sprint-ideation.md) | a validated problem needs a concept that can be tested inside the sprint | three to four storyboarded concepts |
@@ -109,10 +109,10 @@ or Python availability.
 | [Heuristic Evaluation](heuristic-evaluation.md) | a screen or flow needs an expert pass before people are brought in | an inspection record |
 | [Iteration Planning](iteration-planning.md) | there are more findings than one cycle can hold | a next-cycle plan |
 | [Pilot Testing](pilot-testing.md) | a study is about to run and has never been run | a readiness record |
-| [Post-Test Usability Surveys](post-test-surveys.md) | someone needs a number attached to what a session just showed | a per-participant, per-task rating table joined to the session evidence |
+| [Post-Test Usability Surveys](post-test-surveys.md) | someone needs a number attached to what a session just showed | participant ratings scoped by task or session joined to the session evidence |
 | [Prioritised Fixes (UX Debt)](prioritised-fixes.md) | a pile of issues needs an order someone can defend | an ordered fix register |
 | [Retesting Criteria](retesting-criteria.md) | a fix needs a verdict rather than an opinion | a retest protocol plus a verdict per original issue |
-| [System Usability Scale (SUS) Score](sus-score.md) | a SUS number appears or is wanted | a scored, anonymised response file |
+| [System Usability Scale (SUS) Score](sus-score.md) | a SUS number appears or is wanted | an anonymised raw response file |
 | [Task Completion Rate](task-completion-rate.md) | the request needs a count of how many people actually finished a task | a per-task table of eligible attempts |
 | [Tree Testing](tree-testing.md) | an information architecture or navigation hierarchy needs quantitative validation before visual design or code begins | a tree-test plan or scored results table |
 | [Usability Testing](usability-testing.md) | a flow has to be watched before it ships | a session script with an observable success state per task |

@@ -19,17 +19,17 @@ Returns: a numbered causal chain with a mechanism and an evidence state on every
 
 ## Output
 
-```md
-**Event:** dated, counted, located · **Source artefact:** … · **Direct cause:** …
-**Stopping reason:** actionable | outside influence | unevidenced · **Depth:** n links
+### Worked example · editorial simulation
 
-| # | Why question | Answer (mechanism) | Evidence state | Artefact / source ID | Test |
-|---|---|---|---|---|---|
-| 1 | Why did invite completion fall? | Invite step times out on shared links | observed | `onb_v3` funnel, 12 Nov | — |
+**Event E1.** In build 4.2, three of twelve print jobs finished without the expected pages. Decide whether to replace the printer.
 
-**Countermeasures** — root cause · countermeasure · owning function · success signal · re-measure date.
-**Reframed problem** — one sentence, no solution named.
-```
+|Why|Mechanism and status|Test|
+|---|---|---|
+|1|All three jobs contained selected pages only, confirmed by spool manifest M1|Compare requested and rendered page IDs|
+|2a|Two jobs retained the last range, reproduced by reopening the dialog on build 4.2|Print pages 2–3 then open a different document|
+|2b|The third may have a malformed range, unknown because its input trace is missing|Repeat with the same document and capture range validation|
+
+Stop at the unverified branch. A retained range explains partial output without requiring a hardware fault. Reset the range on document change and rerun 2a. Investigate 2b separately if pages remain missing.
 
 Acceptable means: a reader can rerun the tests from the artefact column, the branching causes are still visible, and the countermeasure follows from the last link rather than from the first.
 

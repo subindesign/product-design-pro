@@ -9,7 +9,7 @@ Returns: a prototype plan plus the built slice — the assumption under test, th
 ## Procedure
 
 1. **Name the assumption and the observation that would break it.** One belief in one sentence, the behaviour that would refute it, and the decision it unblocks. → done when the plan states assumption, refuting observation and decision, and the decision is one the team could make this week.
-2. **Choose the cheapest fidelity that can carry that observation.** A paper sketch answers a question about direction; low fidelity answers "which idea"; mid fidelity exists to communicate a design to stakeholders; higher fidelity is only needed when the question is about content, visual treatment or interaction timing. → done when the fidelity is named with its reason and with what it deliberately cannot answer.
+2. **Choose the cheapest fidelity that can carry that observation.** A paper sketch answers a question about direction; low fidelity answers "which idea"; mid fidelity exists to communicate a design to stakeholders; higher fidelity is needed when the question depends on realistic content, visual treatment, interaction timing or input behaviour. → done when the fidelity is named with its reason and with what it deliberately cannot answer.
 3. **Cut the path to the task and one failure branch.** The shortest realistic route to the outcome, one way it goes wrong, and nothing included only to make the demo look finished. → done when the flow covers the task and at least one error or abandonment branch, and the cut material is listed as out of scope.
 4. **Declare what is simulated.** Static screens, canned data, scripted transitions, invented latency. Mark each screen `real`, `scripted` or `faked`. → done when every screen carries a status and the list travels with the prototype.
 5. **Build in named parts.** Name frames and layers for the screen and element they hold instead of leaving defaults, make repeated elements components so one edit reaches every instance, and keep a checklist of the features the test depends on. → done when another person can find any screen by name and every connection the test needs is ticked off.
@@ -19,18 +19,35 @@ Returns: a prototype plan plus the built slice — the assumption under test, th
 
 ## Output
 
-```md
-**Assumption:** … · **Refuted by:** … · **Decision:** …
-**Fidelity:** paper | low | mid | high · **Why:** … · **Cannot answer:** …
-**Path:** entry → … → outcome · **Branches:** error, abandon, resume
+### Worked example · editorial simulation
 
-| Screen | Status | Behaviour (trigger → response) | Notes |
-|---|---|---|---|
-| Signup | real | submit → inline validation, focus to first error | no server call |
+**Assumption.** Visible pending feedback will discourage repeated activation during a two-second search. Decide whether to add progress messaging. Use a timed HTML slice because paper cannot capture rapid input.
 
-**Test:** task given · participants · date · observed against the assumption
-**Open:** mechanism · owner · what would confirm it
+Save this example as an HTML file and open it locally. The button and counter are real. Latency and the result are simulated. No request leaves the page.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Directory search</title>
+<button id="search">Find a branch</button>
+<p role="status" id="result">Ready</p><output id="count"></output>
+<script>
+const button = document.querySelector('#search')
+const statusLine = document.querySelector('#result')
+let attempts = 0, pending = false
+button.onclick = () => {
+  document.querySelector('#count').textContent = ++attempts + ' attempts'
+  if (pending) return
+  pending = true
+  statusLine.textContent = 'Looking for branches'
+  setTimeout(() => {
+    statusLine.textContent = 'Central branch'
+    pending = false
+  }, 2000)
+}
+</script></html>
 ```
+
+Ask someone to find a branch once. Record repeated presses before the result. Reload to reset. Compare with the same delay without progress text before attributing an effect. Errors, network interruption and participant behaviour remain untested.
 
 Acceptable when someone who did not build it can run the test from the document alone, and no screen is claimed as real when it is scripted.
 
@@ -45,7 +62,7 @@ Acceptable when someone who did not build it can run the test from the document 
 
 ## Failure modes
 
-- **Too much fidelity too early.** A polished artefact creates attachment and invites critique of pixels. Fix: start at the lowest level that can carry the question and raise it only when the test asks about content or visual treatment.
+- **Too much fidelity too early.** A polished artefact creates attachment and invites critique of pixels. Fix: start at the lowest level that can carry the question and raise it when the question depends on content, visual treatment, timing or functional input behaviour.
 - **Undocumented behaviour.** Screens link but nothing says what happens after the tap. Fix: annotate trigger, response and failure per screen before any walkthrough.
 - **Demo as proof of build.** The prototype implies an instant save the backend cannot deliver. Fix: walk the mechanism with engineering and list the behaviour that cannot ship.
 - **Prototype as the test.** The session becomes a guided tour of the presenter's clicks. Fix: hand over the task and stay quiet while it runs.

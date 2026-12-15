@@ -9,31 +9,28 @@ Returns: a swimlane blueprint for one journey — user action, touchpoint, front
 ## Procedure
 
 1. **Fix the journey, its state and the decision it must inform.** One journey from trigger to resolution; say whether the map records what happens today or what should happen; name what the blueprint must settle — a dropped hand-off, an ownership gap, the operational cost of a redesign. Keep current and to-be in separate passes. → done when the header carries the journey, `current` or `to-be`, and one decision.
-2. **Declare the evidence base on both sides.** Customer research and employee research, with at least two methods that put you in direct line with the people doing the work — interviews, observation, contextual inquiry, diary studies. A map built on assumption is labelled `hypothesis` and assigns no owners. → done when the header lists the methods used for customers and for employees, and the register.
+2. **Declare the evidence base on both sides.** Customer research and employee research, with at least two methods that put you in direct line with the people doing the work — interviews, observation, contextual inquiry, diary studies. A map built on assumption is labelled `hypothesis` and marks unconfirmed recovery roles as unassigned. A verification contact can investigate a gap without assuming operational ownership. → done when the header lists the methods used for customers and for employees, and the register.
 3. **Lay the user row first, in time order.** One row per moment: the user action, the visible touchpoint and the channel (app, web, phone, email, in person). No backstage yet. → done when every action has a named touchpoint and channel, in sequence.
 4. **Add the frontstage role.** Who the person deals with and what that role does or says. Where the response is entirely automated, record the system as the frontstage actor. → done when every touchpoint has a role or `automated`.
 5. **Go backstage, one dependency per row.** Systems, databases, queues, approvals and third parties behind each touchpoint. Where nobody can name the process, write `unknown` and the owner who must confirm it — never a plausible guess. → done when each touchpoint has its backstage entry and every `unknown` names who will confirm it.
-6. **Mark waits, hand-offs and failure branches.** Where time passes, where responsibility changes hands, where the process can break, and what the person sees when it does. Give each branch a recovery owner and the message the person receives. → done when every hand-off names both sides and every failure branch has a recovery owner and a visible message.
+6. **Mark waits, hand-offs and failure branches.** Where time passes, where responsibility changes hands, where the process can break, and what the person sees when it does. Show the confirmed recovery owner and observed message. Use unknown for missing evidence. → done when every hand-off names both sides and every failure branch has an owner and message or explicit gaps awaiting verification.
 7. **Layer metrics and emotion onto the structure.** Per row: the measurable (queue time, failure rate, cost per case) and what the person feels at that moment. Mark opportunities against effort and total service impact rather than surface pain. → done when each row carries a metric or `none tracked`, and opportunities are ordered by service impact.
 8. **Publish one version with its gaps listed.** Date it, version it, and name an owner for each unresolved dependency, because the departments it spans will act on it. → done when the artefact has a version, a date and an owner against every open gap.
 
 ## Output
 
-```md
-**Journey:** refund after a failed delivery · **State:** current · **Register:** research · **Version:** v1, 2026-05-04
-**Decision it must inform:** where the refund status breaks · **Methods:** customers (5 interviews) · employees (observation + 3 interviews)
+### Worked example · editorial simulation
 
-| # | User action | Touchpoint / channel | Frontstage role | Backstage process | System / dependency | Wait | Failure → what the person sees | Recovery owner |
-|---|---|---|---|---|---|---|---|---|
-| 3 | Waits for a refund confirmation | Email | automated | Job queued from the payments service | Email provider (third party) | up to 10 min | mail dropped → no receipt, status unknown | Ops on-call; in-app confirmation shown |
-| 4 | … | | | | | | | |
+**Current library hold · v1, 12 June 2026.** Decide who can resolve missing pickup codes. Evidence from borrower interview I2 and desk observation O3. System routing remains hypothetical.
 
-**Gaps** — `unknown` cell · who must confirm · by when.
-**Opportunities** — row · change · service impact · effort · evidence.
-**Metrics** — row · measure · current value or `none tracked`.
-```
+|Action and wait|Frontstage|Backstage and dependency|Failure and recovery|
+|---|---|---|---|
+|Reserves book, immediate|Web shows hold number (I2)|Desk sees hold in catalogue (O3)|If number absent, desk checks catalogue under confirmed desk procedure O3|
+|Waits two days|No pickup text (I2)|Dispatch job and SMS provider unknown|Borrower sees no code. Recovery owner unassigned.|
 
-Acceptable when no backstage cell is guessed, every failure branch has a recovery owner and something the person actually sees, and the gaps list carries names rather than questions.
+Desk lead will request the dispatch trace by 15 June. Confirm queue ownership with Operations before assigning responsibility. If dispatch succeeded, examine delivery receipts next.
+
+Acceptable when no backstage cell is guessed, each failure shows confirmed recovery and visible feedback or an explicit gap, and each gap has a verification contact or a request to identify one.
 
 ## Rules
 

@@ -1,13 +1,13 @@
 # Product Design Pro
 
-**Build the right thing. Not just a pretty thing.**
+**Decide what to build, how it should work and how to test it.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Methods](https://img.shields.io/badge/Methods-90-blue.svg)](#browse-by-design-thinking-phase)
 [![Design Phases](https://img.shields.io/badge/Design_Phases-6-purple.svg)](#browse-by-design-thinking-phase)
 [![Built by AIforPro](https://img.shields.io/badge/Built_by-AIforPro-black.svg)](https://aiforpro.ai)
 
-**The design skill before your UI skill.** Give your AI coding agent a way to decide what to build, how it should work and how to test it with people.
+Give your AI coding agent a product brief, research notes or a screen. It selects a method and turns the evidence into a decision, a design specification or a test plan.
 
 Product Design Pro draws on **90 methods across 6 phases** of Design Thinking and Human-Centred Design. Built by [AIforPro](https://aiforpro.ai) for vibe coders, designers, software engineers and product teams.
 
@@ -60,6 +60,7 @@ Routine refactors, dependency updates and cosmetic changes don’t need a design
 ## What’s inside
 
 - **[Method routing](skills/product-design-pro/references/index.md):** Open a clear match directly. For ambiguous requests, compare the evidence and expected outputs in the Markdown index. No Python required.
+- **Worked examples in all 90 methods.** See how [Tree Testing](skills/product-design-pro/references/tree-testing.md#output) distinguishes direct success from overall success, or how [UI Specifications](skills/product-design-pro/references/ui-specifications.md#output) handles a booking that times out. The scenarios and data are fictional.
 - **AI-native interactions:** Design for [trust and uncertainty](skills/product-design-pro/references/ai-trust-and-uncertainty.md), [agent autonomy and human approval](skills/product-design-pro/references/agent-autonomy-and-approval.md).
 - **[Offline verification tools](skills/product-design-pro/README.md#optional-offline-tools):** Optionally search English keywords with `find.py`, audit WCAG contrast ratios (`contrast.py`), lint HTML/JSX accessibility & DOM hygiene (`a11y_check.py`), and compute A/B sample sizes (`sample_size.py`) and SUS scores (`sus.py`).
 - **[Evaluation evidence](#evaluation-status):** Inspect five blind pilots, their no-skill baselines, the routing and trigger checks, and the limits of those comparisons.
@@ -104,7 +105,7 @@ Open this repository in an agent that can read local files. Paste this brief —
 | People leave when the total appears | Test whether showing costs earlier helps. |
 | People submit payment but see no confirmation | Check the order status and recovery flow before offering a retry. |
 
-This fictional example uses [funnel analysis](skills/product-design-pro/references/funnel-analysis.md). [See the full reasoning and two more examples](skills/product-design-pro/references/cases.md).
+This fictional example uses [funnel analysis](skills/product-design-pro/references/funnel-analysis.md). [See the full reasoning and three more examples](skills/product-design-pro/references/cases.md).
 
 ## Install
 
@@ -290,7 +291,7 @@ Ship it, watch it, and keep improving after launch.
 
 ## How the guides fit together
 
-The six phases are a loop, not a checklist. The output of one guide is the input to the next, and the router in [SKILL.md](skills/product-design-pro/SKILL.md) chooses by decision, so a brief can enter at any point.
+Start in any phase and return to earlier decisions as evidence changes. The output of one guide is the input to the next, and the router in [SKILL.md](skills/product-design-pro/SKILL.md) chooses by decision, so a brief can enter at any point.
 
 ```
 Empathise ──▶ Define ──▶ Ideate ──▶ Prototype ──▶ Test ──▶ Implement
@@ -309,7 +310,11 @@ Remove personal or confidential details before sharing material with an agent. O
 
 ## Evaluation status
 
-These results predate the rename. The pilots used isolated no-skill and prior-version controls, randomised blind review and headless Chrome checks for the UI cases.
+The examples in the method cards use simulated data. The developer checks below cover earlier releases. They do not measure real-world outcomes for v0.6.0.
+
+### Earlier development pilots
+
+The first three results predate the rename. The pilots used isolated no-skill and prior-version controls, randomised blind review and headless Chrome checks for the UI cases.
 
 | Frozen blind pilot | `no-skill` | `v0.1` | `v0.2` | `v0.3` | Hard stops |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -324,11 +329,13 @@ Blind re-scoring under a stricter screenshot-and-DOM review. Totals are not comp
 | Frozen blind pilot | `no-skill` | `v0.2` | `v0.4` | Hard stops |
 | --- | ---: | ---: | ---: | --- |
 | `perm-edit-01b` re-run (3 arms) | 68.0/100 | **77.0/100** | 76.0/100 | 0 |
-| `vibe-mvp-04`, new unseen brief (2 arms) | 77.0/100 | — | **78.0/100** | 0 |
+| `vibe-mvp-04`, new unseen brief (2 arms) | 77.0/100 | — | 78.0/100 | 1 in v0.4 on recheck |
+
+**Correction, 15 December 2026.** The original review missed a loss of work. After a simulated send timeout, reloading the v0.4 prototype reset an edited rate from 125 to 120 and cleared the send lock. The no-skill prototype preserved both. The recorded numeric scores stand, but the v0.4 result fails the lost-work rule. No second email was sent.
 
 `v0.4` scored higher on accessibility (4/5 vs 3/5 in both pilots) and on problem framing and evidence in `vibe-mvp-04`. It scored lower on rendered usability and visual craft: its simulation bar opened expanded and pushed the product UI down, and it did not persist a timed-out send across a reload. The 1-point margins are not wins. No arm reached the 90 target.
 
-The optional `find.py` keyword search reached Top-1 93.3% and Top-3 100% on 30 hand-written briefs. The author wrote both queries and aliases. This regression check measures keyword ranking only. Markdown method selection needs separate evaluation. A simulated trigger check on 24 queries scored 12/12 true positives and 12/12 true negatives.
+In v0.4.0 and v0.5.0 the optional `find.py` keyword search reached Top-1 93.3% and Top-3 100% on 30 hand-written briefs. The author wrote both queries and aliases. This regression check measures keyword ranking only. Markdown method selection needs separate evaluation. A simulated trigger check on 24 queries scored 12/12 true positives and 12/12 true negatives.
 
 These are five development pilots, not a 30-brief benchmark. They do not establish performance with real users, screen readers or other models.
 

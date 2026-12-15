@@ -12,26 +12,24 @@ Returns: a reproducible QA record per flow or screen — precondition, action, e
 2. **Fix the environment contract once.** Build number, device and OS, browser, viewport, account state, starting data, feature flags. A case without these cannot be re-run or believed. → done when the header holds all of them and every case inherits it.
 3. **Write each case in the same five fields.** Precondition, action, expected, observed, evidence. Expected is an observable response — "the banner reads X", "the field keeps the typed value", "focus returns to the trigger" — never "looks right". → done when every case has all five fields and no expectation contains an evaluative adjective.
 4. **Cover the states the happy path hides.** Empty, loading, error, partial data, permission denied, slow network, autofill, keyboard only, right-to-left, smallest supported width. → done when each state is a case or is marked `not applicable` with the reason.
-5. **Walk the build yourself, while it is still being built.** Take your own screenshots in the demo environment rather than relying on the engineer's, and pair the final design with the current build screen by screen, each cycle rather than once at the end. → done when every case carries a screenshot dated against a build number and taken by the reviewer.
+5. **Walk the build yourself, while it is still being built.** Take your own screenshots in the demo environment rather than relying on the engineer's, and pair the final design with the current build screen by screen, each cycle rather than once at the end. → done when each executed visual case carries a dated reviewer screenshot against a build. For an unrun case record the blocker, next attempt and owner.
 6. **Keep content in its own list.** Headline, body, button label, error string, translation and truncation are QA items, not footnotes to a layout bug; a string that runs long in one language is a defect even when the layout is correct. → done when content items have the same fields as design items and are checked against the approved copy.
 7. **Log where the fix will happen, and make the record close itself.** One ticket per screen or flow carrying the design, the annotated build screenshot and the item list, with an owner and a status the engineer can set. Design verifies and closes, not the engineer alone. → done when every item has an owner, a status other than blank, and a next action; no unrun case is recorded as passed.
 8. **Version and date the record.** Append to the existing document instead of starting a parallel one, and stamp late changes with their date and reason so a post-freeze change is visible rather than silent. → done when every entry names the build it was verified on, and each change after sign-off is dated.
 
 ## Output
 
-```md
-**Flow:** checkout · red route · build 2026-02-12.3 · iOS 18 / Safari / 390px · returning account, saved card · 1 item, AU address
-**Record:** JIRA QA-214 · design verifies · engineering fixes · opened 2026-02-12
+### Worked example · editorial simulation
 
-| # | Precondition | Action | Expected | Observed | Evidence | Status | Owner |
-|---|---|---|---|---|---|---|---|
-| Q1 | save in progress | tap Back | edits retained; return shows draft | edits lost | QA-214/shot-03 (build .3) | fail | eng |
-| Q2 | card declined | submit | inline error under the field; cart retained | inline error, cart retained | QA-214/shot-04 (build .3) | pass | — |
-| Q3 | right-to-left locale | open summary | amounts mirrored, labels aligned | not reached | — | not run | design |
+**QA-42 · checkout build 8.2, 9 June 2026.** Returning customer with one item, mobile web at 390 px. Red route is review, pay, confirm.
 
-**Content:** string · shipped text · approved text · language · truncation at 320px
-**Deferred:** item · reason · agreed date · owner
-```
+|Step and action|Expected|Observed and evidence|Status and next action|
+|---|---|---|---|
+|Review, return after edit|Keep address|Cleared, masked capture QA-42/1|Fail, Checkout repairs by 11 June|
+|Pay with declined test card|Cart retained|Retained, capture QA-42/2|Pass, QA retains regression|
+|Review in right-to-left locale|Labels align, amounts readable|No locale pack in build|Not run, Localisation installs pack for 12 June|
+
+Both captures dated 9 June against 8.2. Content check shows “Pay now” matches approved copy. Truncation at 320 px remains open. Design will retest the failed and blocked rows before closing.
 
 Acceptable when an engineer can reproduce a failure from the row alone, a reader can tell a pass from an unrun case, and the record sits where the fix will actually be tracked.
 
