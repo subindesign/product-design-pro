@@ -16,7 +16,13 @@ Run `npx skills add subindesign/product-design-pro` or copy this entire `product
 - **Analyse research:** Supply anonymised study notes. Expect traceable themes, contradictions and follow-up questions, not invented personas.
 - **Prepare handoff:** Supply a flow and known service constraints. Expect an interaction contract covering success, errors, interrupted work and verification.
 
-Browse [the method index](references/index.md), [worked cases](references/cases.md), [interface craft](references/interface.md) and [the decision sheet](assets/decision.md).
+## How the agent chooses a method
+
+Ask in your own language. When the decision is clear, the agent opens the matching card directly. When several methods could fit, it compares the evidence and requested output in the [Markdown index](references/index.md). Each card’s **Switch or chain** section explains when to change methods or pass work to another card.
+
+For example, to find out how people group topics, use [Card Sorting](references/card-sorting.md). To check whether they can find a policy in an existing menu, use [Tree Testing](references/tree-testing.md). Both choices work without Python.
+
+See [worked cases](references/cases.md), [interface craft](references/interface.md) and [the decision sheet](assets/decision.md).
 
 ## Optional offline tools
 
@@ -37,7 +43,9 @@ python3 -B scripts/build_index.py --check  # router is generated from the guides
 python3 -B -m unittest discover -s tests -v
 ```
 
-Search uses English task words and method names (both UK and US spelling), not a model. For other languages, let the agent translate the intent before looking up a card. `contrast.py` checks WCAG 2.2 text (`4.5:1` / `7:1`) and non-text UI border/focus (`3:1`) ratios and suggests nearest passing hex shades. `a11y_check.py` statically checks HTML and JSX files for common accessibility and DOM-hygiene bugs (missing `button type`, invalid block elements inside `<label>`/`<button>`/`<a>`, missing `img alt`, heading skips, unlabelled form inputs, `role="status"` inside `aria-live="assertive"`, positive `tabindex`, and clickable non-interactive `div`/`span` without keyboard semantics). `sample_size.py` computes A/B test sample sizes, two-proportion z-tests with 95% confidence intervals (flagging `n < 100` as directional), and survey sizing. The SUS calculator accepts no header or identifiers: exactly ten comma-separated integers from 1 to 5 per line, in standard item order, and prints `n`, `mean`, `sd`, `min`, `max`, and 95% confidence interval (`--details` adds per-participant scores and per-item means). It rejects malformed rows rather than reporting a partial score.
+If the index still leaves a choice unclear, `find.py` can suggest candidates from short English terms (UK or US spelling). The agent can translate just the search terms and keep the answer in your language. If no match fits, use the card criteria in Markdown.
+
+`contrast.py` checks WCAG 2.2 text (`4.5:1` / `7:1`) and non-text UI border/focus (`3:1`) ratios and suggests nearest passing hex shades. `a11y_check.py` statically checks HTML and JSX files for common accessibility and DOM-hygiene bugs (missing `button type`, invalid block elements inside `<label>`/`<button>`/`<a>`, missing `img alt`, heading skips, unlabelled form inputs, `role="status"` inside `aria-live="assertive"`, positive `tabindex`, and clickable non-interactive `div`/`span` without keyboard semantics). `sample_size.py` computes A/B test sample sizes, two-proportion z-tests with 95% confidence intervals (flagging `n < 100` as directional), and survey sizing. The SUS calculator accepts no header or identifiers: exactly ten comma-separated integers from 1 to 5 per line, in standard item order, and prints `n`, `mean`, `sd`, `min`, `max`, and 95% confidence interval (`--details` adds per-participant scores and per-item means). It rejects malformed rows rather than reporting a partial score.
 
 With the optional upstream [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) installed, run `skills-ref validate ./product-design-pro` from the parent directory.
 
@@ -47,4 +55,4 @@ Based on all 90 methods published on the [AIforPro UX library](https://aiforpro.
 
 The guides are independently written adaptations, not article mirrors. The original GPT-4 prompt templates, member content, embedded video transcripts and third-party images are not redistributed. Videos are cited by link only, and where a talk added method substance the guide states in its own words what it took from it. No content is uploaded by the bundled tools.
 
-To maintain the collection, edit the guide alone — its `Phase:`, `Use this when` and `Returns:` lines are the router's only source — then run `scripts/build_index.py` to regenerate the index and `scripts/check_cards.py` to enforce the schema. Review the source, and keep every procedure step ending on a checkable completion criterion. A changed catalogue size requires a deliberate update to the coverage test and documentation.
+To update a row in the Markdown index, edit the guide’s `Phase:`, `Use this when` and `Returns:` lines. Then run `scripts/build_index.py` to regenerate the index and `scripts/check_cards.py` to enforce the schema. Review the source, and keep every procedure step ending on a checkable completion criterion. A changed catalogue size requires a deliberate update to the coverage test and documentation.

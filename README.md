@@ -59,9 +59,9 @@ Routine refactors, dependency updates and cosmetic changes don’t need a design
 
 ## What’s inside
 
-- **[Method routing](skills/product-design-pro/references/index.md):** Load the card that fits the decision. Connect methods only when one needs another’s output.
+- **[Method routing](skills/product-design-pro/references/index.md):** Open a clear match directly. For ambiguous requests, compare the evidence and expected outputs in the Markdown index. No Python required.
 - **AI-native interactions:** Design for [trust and uncertainty](skills/product-design-pro/references/ai-trust-and-uncertainty.md), [agent autonomy and human approval](skills/product-design-pro/references/agent-autonomy-and-approval.md).
-- **[Offline verification tools](skills/product-design-pro/README.md#optional-offline-tools):** Rank methods with `find.py`, audit WCAG contrast ratios (`contrast.py`), lint HTML/JSX accessibility & DOM hygiene (`a11y_check.py`), and compute A/B sample sizes (`sample_size.py`) and SUS scores (`sus.py`).
+- **[Offline verification tools](skills/product-design-pro/README.md#optional-offline-tools):** Optionally search English keywords with `find.py`, audit WCAG contrast ratios (`contrast.py`), lint HTML/JSX accessibility & DOM hygiene (`a11y_check.py`), and compute A/B sample sizes (`sample_size.py`) and SUS scores (`sus.py`).
 - **[Evaluation evidence](#evaluation-status):** Inspect five blind pilots, their no-skill baselines, the routing and trigger checks, and the limits of those comparisons.
 
 The skill is plain Markdown. The optional Python tools use only the standard library and run locally without network access.
@@ -328,7 +328,7 @@ Blind re-scoring under a stricter screenshot-and-DOM review. Totals are not comp
 
 `v0.4` scored higher on accessibility (4/5 vs 3/5 in both pilots) and on problem framing and evidence in `vibe-mvp-04`. It scored lower on rendered usability and visual craft: its simulation bar opened expanded and pushed the product UI down, and it did not persist a timed-out send across a reload. The 1-point margins are not wins. No arm reached the 90 target.
 
-Other checks: `find.py` routing on 30 hand-written briefs reached Top-1 93.3% and Top-3 100% (the author wrote both the queries and the aliases, so treat it as a regression guard). A simulated trigger check on 24 queries scored 12/12 true positives and 12/12 true negatives.
+The optional `find.py` keyword search reached Top-1 93.3% and Top-3 100% on 30 hand-written briefs. The author wrote both queries and aliases. This regression check measures keyword ranking only. Markdown method selection needs separate evaluation. A simulated trigger check on 24 queries scored 12/12 true positives and 12/12 true negatives.
 
 These are five development pilots, not a 30-brief benchmark. They do not establish performance with real users, screen readers or other models.
 

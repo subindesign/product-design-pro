@@ -41,6 +41,23 @@ class CatalogueTests(unittest.TestCase):
                 self.assertIn(ROOT, path.parents)
                 self.assertTrue(path.is_file(), f"{page.name}: {target}")
 
+    def test_markdown_routes_without_finder(self):
+        """Follow links from the entry point, without importing any ranking data."""
+        def targets(page):
+            links = re.findall(r"\]\(([^)]+\.md)\)", page.read_text(encoding="utf-8"))
+            return {(page.parent / link).resolve() for link in links if "://" not in link}
+
+        refs = ROOT / "references"
+        direct = targets(ROOT / "SKILL.md")
+        self.assertIn(refs / "index.md", direct)
+        for slug in ("funnel-analysis", "heuristic-evaluation", "jobs-to-be-done",
+                     "problem-statement", "edge-case-mapping", "feedback-synthesis"):
+            self.assertIn(refs / f"{slug}.md", direct)
+
+        cards = {p for p in refs.glob("*.md")
+                 if re.search(r"^Phase: ", p.read_text(encoding="utf-8"), re.MULTILINE)}
+        self.assertEqual(targets(refs / "index.md"), cards)
+
     def test_coverage(self):
         index = (ROOT / "references/index.md").read_text(encoding="utf-8")
         entries = re.findall(r"^\| \[(.+?)\]\(([\w-]+)\.md\) \|", index, re.MULTILINE)
@@ -133,6 +150,15 @@ class CatalogueTests(unittest.TestCase):
             cwd=ROOT.parent, capture_output=True, text=True, check=True,
         )
         self.assertIn("references/funnel-analysis.md", result.stdout)
+
+    def test_finder_no_match_points_to_markdown(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/find.py"), "zzzzzzzz"],
+            cwd=ROOT.parent, capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertFalse(result.stdout)
+        self.assertIn("references/index.md", result.stderr)
 
     def test_python39_syntax_compatibility(self):
         for script in sorted((ROOT / "scripts").glob("*.py")):

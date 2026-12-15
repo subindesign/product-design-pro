@@ -4,7 +4,7 @@ description: Apply product design, UX/UI, Design Thinking and Human-Centred Desi
 metadata:
   author: Subin Park
   publisher: AIforPro
-  version: "0.4.0"
+  version: "0.5.0"
 license: MIT
 ---
 
@@ -57,7 +57,13 @@ is fully specified and needs no product judgement, proceed without a design work
   method's rules and failure-mode checks.
   State what was and was not verified.
 
-## Read the card, not the article
+## Choose a method in Markdown
+
+1. Identify the decision, the evidence available and the output requested in the user's language. If a method is named or the question clearly fits a route below, open that card directly. A simple edit can skip routing.
+2. Otherwise compare **Use this when** and **Returns** in the [method index](references/index.md) across phases. Start with the closest fit. If two cards overlap, use **Switch or chain** to distinguish them.
+3. Only if the index leaves the choice unclear, optionally search with `find.py` using short English keywords. Treat matches as suggestions. If Python is unavailable, results are empty or the ranking conflicts with the brief, use the Markdown criteria. Never require the user to translate the task.
+
+Read the chosen card before applying it. Follow another card only when its output is needed for the decision.
 
 For decisions that depend on product context, recover the product context: who it serves, the job, the
 constraints, what evidence exists and who decides. For complex work, fill
@@ -65,7 +71,7 @@ constraints, what evidence exists and who decides. For complex work, fill
 the work — write `unknown` rather than a plausible guess, and ask only for a field that
 would reverse the recommendation.
 
-To save context tokens, run `python3 scripts/find.py "<task words>" --limit 3` before reading the full [method index](references/index.md) (~3.7k tokens). The index is a router: trigger → card → artefact. Open the card for the method you are running, then follow it. A card is the instruction:
+Use these checks when applying a card.
 
 - `Use this when` — the request shapes that justify the method. A request outside them
   does not need this method.
@@ -77,7 +83,7 @@ To save context tokens, run `python3 scripts/find.py "<task words>" --limit 3` b
   you return it.
 
 Search and verification scripts are optional and local (Python 3.9+, stdlib only) from this folder:
-- `python3 scripts/find.py "task words"` ranks candidate cards across all 90 triggers and synonyms.
+- `python3 scripts/find.py "checkout drop off" --limit 3` suggests cards for English search terms.
 - `python3 scripts/contrast.py "#17202B" "#FFFFFF"` (or `--tokens tokens.json`) checks WCAG 2.2 text and non-text (`3:1`) contrast.
 - `python3 scripts/a11y_check.py path/to/file.html [--strict]` checks HTML/JSX accessibility and DOM-hygiene rules from `references/interface.md`.
 - `python3 scripts/sample_size.py ab|eval|survey ...` computes A/B sample sizes, z-test p-values and survey sizing.
@@ -88,13 +94,14 @@ Search and verification scripts are optional and local (Python 3.9+, stdlib only
 | Decision | First move | Change direction when… |
 | --- | --- | --- |
 | Who struggles and why? | [Interview](references/user-interview.md) for past behaviour, [JTBD](references/jobs-to-be-done.md) for switching forces, [journey map](references/customer-journey-mapping.md) for handoffs | A failure is reproducible: watch the task instead of asking opinions. |
+| What do the notes tell us? | [Affinity mapping](references/affinity-mapping.md) to group observations, [feedback synthesis](references/feedback-synthesis.md) to reconcile sources | A source disagrees with the pattern: keep the counterexample. |
 | Which problem deserves investment? | [Problem statement](references/problem-statement.md), [UX goals](references/ux-goals.md) | A goal describes a feature: recover the user outcome before prioritising. |
 | Which approach could work? | [How might we](references/how-might-we.md), [sketch alternatives](references/sketching-concepts.md) | Alternatives differ only in colour: vary commitment, sequence or information instead. |
 | What do rivals do with this job? | [Competitor feature analysis](references/competitor-feature-analysis.md) for per-task evidence, [competitive analysis](references/competitive-analysis.md) for position | The comparison is a hypothesis about users: it needs user evidence, not more screenshots. |
-| How should this work on screen? | [Interface craft](references/interface.md), [UI specifications](references/ui-specifications.md) | A familiar component already fits: reuse its behaviour and tokens. |
+| How should this work on screen? | [Interface craft](references/interface.md), [UI specifications](references/ui-specifications.md) | The flow can be interrupted or a write may time out: map [edge cases and recovery](references/edge-case-mapping.md). |
 | How should an AI feature or agent behave? | [AI trust & uncertainty](references/ai-trust-and-uncertainty.md) for outputs; [agent autonomy](references/agent-autonomy-and-approval.md) for multi-step actions | Irreversible side effects need explicit preview and confirmation, never silent retries. |
 | What is wrong with this screen? | [Heuristic review](references/heuristic-evaluation.md) for risks; [usability study](references/usability-testing.md) for observed behaviour; [tree testing](references/tree-testing.md) for IA findability | A screenshot cannot show focus, latency or hidden states. Mark these unverified. |
-| Why did completion fall? | [Funnel analysis](references/funnel-analysis.md) with event data; otherwise specify instrumentation | The cause is unknown: propose a falsifiable test, not a cosmetic fix. |
+| Why did completion fall? | [Funnel analysis](references/funnel-analysis.md) to locate losses or specify missing events | Without step data, reconcile recorded completions with the system of record before recommending a redesign. |
 | Is this ready to ship? | [Handoff](references/developer-handoff.md), [accessibility QA](references/accessibility-qa.md) | A critical path is inaccessible or a destructive action is ambiguous: flag it as a blocker. |
 | Did it work? | [Adoption](references/adoption-metrics.md), [iteration planning](references/iteration-planning.md) | A proxy improves but the task outcome worsens: investigate harm before scaling. |
 
@@ -102,7 +109,7 @@ For a connected brief, pass the actual output of one method into the next. Stop 
 
 ### Fast paths & UI/coding handoff
 
-- **Vibe-coding / new MVP ("build X from scratch"):** (1) Capture knowns and `unknown` gaps in [product-context.md](assets/product-context.md); (2) frame the single core job with [problem-statement.md](references/problem-statement.md) or [jobs-to-be-done.md](references/jobs-to-be-done.md) and cut non-MVP scope; (3) specify the shortest useful first-run flow, failure recovery and keyboard/a11y rules via [ui-specifications.md](references/ui-specifications.md) + [edge-case-mapping.md](references/edge-case-mapping.md) + [interface.md](references/interface.md) before visual styling or code.
+- **New MVP ("build X from scratch").** Start with [Problem Statement](references/problem-statement.md) to narrow the job, or [JTBD](references/jobs-to-be-done.md) when switching from an existing approach drives the decision. Cut nonessential scope. If the user wants a flow or implementation, specify the shortest useful first run, recovery and keyboard access using the screen route above.
 - **Handing off to UI / coding skills:** Deliver a compact contract — core user decision, explicit state transitions (`empty`, `loading`, `success`, `error`, `partial`/`retry`), exact UI copy, and runnable accessibility/contrast acceptance checks (`contrast.py`, `a11y_check.py`) — so visual or implementation skills build against verified product behaviour rather than inventing requirements.
 
 ## Hold the evidence line

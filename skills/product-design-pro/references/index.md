@@ -1,12 +1,12 @@
 # Method finder
 
-Read by decision, not by sequence. Each row is a method card: the middle column
-is the trigger, the last column is what you hand back. Open the card and follow it;
-the card's Procedure, Rules and Failure modes are the contract. For full-text
-trigger search across colloquial queries, run `python3 scripts/find.py "<query>"`.
+Compare the decision and available evidence with **Use this when**, then check
+that **Returns** fits the requested output. Browse across phases in any order.
+Open the closest card and check **Switch or chain** if another method seems plausible.
 
-Phase labels come from the source articles and are a filing convenience, not a
-required order — read across them whenever the brief does.
+If still unsure, optionally run `python3 scripts/find.py "<English keywords>"`
+from the skill folder. You can choose any suitable card here regardless of rank
+or Python availability.
 
 ## Empathise
 
