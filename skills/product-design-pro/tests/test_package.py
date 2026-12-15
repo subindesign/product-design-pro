@@ -58,7 +58,7 @@ class CatalogueTests(unittest.TestCase):
             self.assertIn("## Switch or chain", page, f"{slug}: missing Switch or chain section")
             aiforpro_urls.update(re.findall(r"\]\((https://aiforpro\.ai/[^)]+)\)", page))
             self.assertEqual(find.rank(title)[0][2], slug)
-        self.assertEqual(len(aiforpro_urls), 86)
+        self.assertEqual(len(aiforpro_urls), 90)
 
     def test_router_columns(self):
         index = (ROOT / "references/index.md").read_text(encoding="utf-8")

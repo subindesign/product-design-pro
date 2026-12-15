@@ -58,4 +58,4 @@ Acceptable when a developer can build streaming, provenance, abstention and manu
 
 ## Source
 
-[Google PAIR People + AI Guidebook](https://pair.withgoogle.com/guidebook/) and [NN/g AI UX Paradigm](https://www.nngroup.com/articles/ai-paradigm/) — supply mental-model calibration for probabilistic systems, explainability and trust scoping, graceful failure and human-agency principles.
+[AIforPro method article](https://aiforpro.ai/ai-trust-and-uncertainty-prompts/) plus [Google PAIR People + AI Guidebook](https://pair.withgoogle.com/guidebook/) and [NN/g AI UX Paradigm](https://www.nngroup.com/articles/ai-paradigm/) — supply mental-model calibration for probabilistic systems, explainability and trust scoping, graceful failure and human-agency principles.

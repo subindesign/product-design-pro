@@ -58,4 +58,4 @@ Acceptable when an engineer can enforce every approval gate, interrupt state and
 
 ## Source
 
-[Google PAIR People + AI Guidebook](https://pair.withgoogle.com/guidebook/) and [NN/g AI UX Paradigm](https://www.nngroup.com/articles/ai-paradigm/) — supply automation versus augmentation trade-offs, human agency, controllable execution and error-recovery boundaries for AI-assisted workflows.
+[AIforPro method article](https://aiforpro.ai/agent-autonomy-and-approval-prompts/) plus [Google PAIR People + AI Guidebook](https://pair.withgoogle.com/guidebook/) and [NN/g AI UX Paradigm](https://www.nngroup.com/articles/ai-paradigm/) — supply automation versus augmentation trade-offs, human agency, controllable execution and error-recovery boundaries for AI-assisted workflows.

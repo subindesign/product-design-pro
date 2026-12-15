@@ -56,4 +56,4 @@ Acceptable when every rate carries its denominator, first-click misdirections ar
 
 ## Source
 
-[NN/g Tree Testing](https://www.nngroup.com/articles/tree-testing/) — supplies text-only IA validation, non-leading task design, separating directness from overall success, and first-click failure diagnosis.
+[AIforPro method article](https://aiforpro.ai/tree-testing-prompts/) plus [NN/g Tree Testing](https://www.nngroup.com/articles/tree-testing/) — supplies text-only IA validation, non-leading task design, separating directness from overall success, and first-click failure diagnosis.

@@ -63,4 +63,4 @@ Acceptable when a team can tell why people stick with their current workaround, 
 
 ## Source
 
-[NN/g Personas vs. Jobs-to-Be-Done](https://www.nngroup.com/articles/personas-jobs-be-done/) — supplies the distinction between static role profiles and situational job motivations, when JTBD complements personas, and how job stories frame product decisions around user progress.
+[AIforPro method article](https://aiforpro.ai/jobs-to-be-done-prompts/) plus [NN/g Personas vs. Jobs-to-Be-Done](https://www.nngroup.com/articles/personas-jobs-be-done/) — supplies the distinction between static role profiles and situational job motivations, when JTBD complements personas, and how job stories frame product decisions around user progress.
