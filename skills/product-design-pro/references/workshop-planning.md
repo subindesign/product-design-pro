@@ -1,6 +1,6 @@
 # Workshop Planning
 
-Phase: Define
+Phase: Ideate
 
 Use this when someone needs a session designed or its output rescued: "plan a kickoff so everyone agrees on scope", "we need alignment before design starts", "prep the workshop — I will facilitate", "here are the notes, write up what was decided". Open it when several functions each hold part of a decision and none holds all of it, or when a past session produced a wall of contributions and no commitment.
 

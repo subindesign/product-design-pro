@@ -1,6 +1,6 @@
 # Funnel Analysis
 
-Phase: Test
+Phase: Empathise
 
 Use this when a number in a meeting implies people are leaving: "completion drops at payment", "where do people abandon onboarding", "the signup funnel is leaking", "why did conversion fall after the redesign", "pull the funnel for last month", "mobile converts worse than desktop, find out why", or a percentage quoted without a single step-level count behind it.
 

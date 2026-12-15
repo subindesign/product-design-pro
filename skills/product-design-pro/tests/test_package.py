@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import a11y_check
 import build_index
 import check_cards
 import contrast
@@ -107,10 +108,23 @@ class CatalogueTests(unittest.TestCase):
             "hallucination citation": "ai-trust-and-uncertainty",
             "human in the loop": "agent-autonomy-and-approval",
             "agent approval": "agent-autonomy-and-approval",
+            "vibe coding an MVP invoicing app where to start": "problem-statement",
+            "PM wants a shiny feature but we have no user evidence": "problem-statement",
+            "compare our signup flow against Stripe and Linear": "competitor-feature-analysis",
+            "should we build feature A or feature B this sprint": "impact-effort-matrix",
+            "measure whether launched feature is actually used": "adoption-metrics",
+            "our modal loses keyboard focus when closed": "accessibility-qa",
+            "agent deletes files automatically without asking user": "agent-autonomy-and-approval",
+            "AI model hallucinates confidence score on recommendations": "ai-trust-and-uncertainty",
+            "prepare handoff spec for frontend engineer": "developer-handoff",
+            "post launch check after shipping redesign": "post-launch-retrospective",
         }
+        self.assertEqual(len(find.ALIASES), 90, "every method card should have alias coverage in find.py")
         for query, expected in cases.items():
             with self.subTest(query=query):
                 self.assertEqual(find.rank(query)[0][2], expected)
+        modal_slugs = [slug for _, _, slug, _ in find.rank("our modal loses keyboard focus when closed")[:5]]
+        self.assertNotIn("focus-group", modal_slugs)
         self.assertFalse(find.rank("zzzzzzzz"))
 
     def test_cli_outside_package(self):
@@ -217,3 +231,85 @@ class SampleSizeTests(unittest.TestCase):
         fin_n = sample_size.survey_sample_size(0.05, population=500)["sample_size"]
         self.assertEqual(inf_n, 385)
         self.assertLess(fin_n, inf_n)
+
+
+class A11yCheckTests(unittest.TestCase):
+    def test_clean_html_passes(self):
+        html = """<!doctype html>
+<html lang="en">
+<body>
+  <main>
+    <h1>Invoice settings</h1>
+    <h2>Delivery</h2>
+    <label for="email">Client email</label>
+    <input id="email" type="email" />
+    <img src="logo.png" alt="" />
+    <button type="button" aria-label="Close dialog"><svg aria-hidden="true"></svg></button>
+    <button type="submit">Send invoice</button>
+    <div aria-live="polite"><span role="status">Saved</span></div>
+  </main>
+  <script>const x = { a: 1 }; if (a < b) { console.log(x); }</script>
+</body>
+</html>"""
+        self.assertEqual(a11y_check.check_markup(html, "clean.html"), [])
+
+    def test_catches_all_rules(self):
+        html = """<html><body>
+  <h1>Main</h1>
+  <h3>Skipped</h3>
+  <h1>Second H1</h1>
+  <label><p>Bad block inside label</p><input type="text"></label>
+  <button><a href="/x">Nested link</a></button>
+  <button type="button"></button>
+  <img src="chart.png">
+  <input id="orphan" type="text">
+  <div aria-live="assertive"><p role="status">Conflict</p></div>
+  <div onclick="openRow()" tabindex="2">Row</div>
+</body></html>"""
+        findings = a11y_check.check_markup(html, "bad.html")
+        rules = {f["rule"] for f in findings}
+        for expected in (
+            "heading-order",
+            "multiple-h1",
+            "invalid-nesting",
+            "nested-interactive",
+            "button-type",
+            "empty-interactive-name",
+            "img-alt",
+            "unlabelled-control",
+            "live-region-conflict",
+            "positive-tabindex",
+            "clickable-non-interactive",
+        ):
+            self.assertIn(expected, rules, f"missing rule {expected} in {rules}")
+
+    def test_jsx_custom_components_and_props(self):
+        jsx = """export function Form({ label, onSave }) {
+  return (
+    <form>
+      <CustomButton onClick={onSave}>Ignored custom</CustomButton>
+      <label htmlFor="client">Client</label>
+      <input id="client" onChange={(e) => setVal(e.target.value)} />
+      <button type="button">{label}</button>
+      <button type="button">{/* icon only */}</button>
+      <div className="row" onClick={() => open()}>Clickable div</div>
+    </form>
+  );
+}"""
+        findings = a11y_check.check_markup(jsx, "Form.tsx", is_jsx=True)
+        rules = [f["rule"] for f in findings]
+        self.assertEqual(rules, ["empty-interactive-name", "clickable-non-interactive"])
+
+    def test_cli_strict_and_json(self):
+        bad = '<button>Submit</button><input type="text">'
+        res = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/a11y_check.py"), "-", "--strict", "--json"],
+            input=bad,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(res.returncode, 1)
+        payload = json.loads(res.stdout)
+        self.assertEqual(payload["errors"], 2)
+        self.assertEqual({f["rule"] for f in payload["findings"]}, {"button-type", "unlabelled-control"})

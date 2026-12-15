@@ -1,6 +1,6 @@
 # Stakeholder Storytelling
 
-Phase: Empathise
+Phase: Prototype
 
 Use this when stakeholders describe competing versions of the same service problem and the room cannot agree until the internal story is on the table: "sales says one thing, support says another", "the exec has a different version of this", "why does legal keep blocking us", "help me put these findings in front of leadership", or when research has arrived as a deck of numbers that changed nobody's mind.
 

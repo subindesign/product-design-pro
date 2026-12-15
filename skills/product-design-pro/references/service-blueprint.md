@@ -1,6 +1,6 @@
 # Service Blueprint
 
-Phase: Define
+Phase: Empathise
 
 Use this when a visible failure depends on work the person cannot see: "the confirmation email never arrives", "support can't see the order", "the refund takes nine days", "two teams each think the other owns this", or a launch where the operational cost of the promise is unknown. Open it when a journey map shows a break and nobody can say which system or role produced it.
 

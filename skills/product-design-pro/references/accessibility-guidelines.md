@@ -1,6 +1,6 @@
 # Accessibility Guidelines
 
-Phase: Empathise
+Phase: Prototype
 
 Use this when requirements are being set before the build and someone asks the inclusive question: "will this work for screen readers", "we need to be WCAG AA", "check the contrast and focus order", "what happens for keyboard-only users", "is this accessible enough to ship". It fits the stage where a requirement can still change a component, and equally the audit that has to say what is broken and who it blocks.
 

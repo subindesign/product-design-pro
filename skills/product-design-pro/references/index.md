@@ -12,14 +12,15 @@ required order — read across them whenever the brief does.
 
 | Method | Use this when | Returns |
 | --- | --- | --- |
-| [Accessibility Guidelines](accessibility-guidelines.md) | requirements are being set before the build and someone asks the inclusive question | a requirement-to-test matrix |
 | [Card Sorting](card-sorting.md) | the request is about where things belong | a sort plan plus a grouping table over the item set |
 | [Customer Journey Mapping](customer-journey-mapping.md) | the experience spans sessions, channels or handoffs and nobody can see the whole of it | a phase-by-phase journey for one actor in one scenario |
+| [Data Analysis Report](data-analysis-report.md) | a decision is waiting on numbers someone supplied | a findings report |
 | [Ecosystem Mapping (Experience Mapping)](ecosystem-mapping.md) | several organisations, channels or internal teams shape one experience and no single team can see the whole of it | a relationship map of one experience |
 | [Empathy Mapping](empathy-mapping.md) | a team is arguing about what a user "must be feeling" without pointing at anything the person said or did | a single-actor evidence map across Says, Thinks, Does and Feels |
 | [Focus Group](focus-group.md) | the ask is about shared attitudes, language or first impressions rather than behaviour | a discussion guide |
+| [Funnel Analysis](funnel-analysis.md) | a number in a meeting implies people are leaving | a step table |
 | [Quantitative Survey](quantitative-survey.md) | a decision needs a number rather than another anecdote | a fielded questionnaire with its sampling frame, a per-item distribution table |
-| [Stakeholder Storytelling](stakeholder-storytelling.md) | stakeholders describe competing versions of the same service problem and the room cannot agree until the internal story is on the table | a set of dated, attributed incidents |
+| [Service Blueprint](service-blueprint.md) | a visible failure depends on work the person cannot see | a swimlane blueprint for one journey |
 | [Storyboarding](storyboarding.md) | a concept only makes sense away from the screen | a scene strip for one path |
 | [User Interview](user-interview.md) | the request needs the reasoning behind a behaviour that numbers cannot explain | a discussion guide plus a themed evidence set |
 
@@ -30,11 +31,7 @@ required order — read across them whenever the brief does.
 | [5 Whys](5-whys.md) | a failure keeps recurring and the team already has its explanation | a numbered causal chain with a mechanism and an evidence state on every link |
 | [Affinity Mapping](affinity-mapping.md) | the request hands you a pile rather than a question | a cluster set |
 | [Competitive Analysis](competitive-analysis.md) | the question is about position rather than parity | a position statement |
-| [Data Analysis Report](data-analysis-report.md) | a decision is waiting on numbers someone supplied | a findings report |
-| [Edge Case Mapping](edge-case-mapping.md) | a flow works on the happy path and nobody has said what happens when it does not | an exception matrix over one flow |
-| [Elevator Pitch](elevator-pitch.md) | a direction needs a decision from someone with less context and less time | a spoken pitch of under a minute |
 | [How Might We](how-might-we.md) | the ask arrives as a solution or a business wish and the real problem is still unstated | a numbered set of four to six candidate questions |
-| [Information Architecture](information-architecture.md) | people cannot find things and the fix is being argued as a nav tweak | a sitemap with parent/child relationships and a label for every node |
 | [Jobs-to-be-Done (JTBD) Mapping](jobs-to-be-done.md) | a team is defining users by demographics or feature requests instead of the progress people are trying to make | a grounded JTBD map |
 | [Key Performance Indicators (KPIs)](kpis.md) | someone needs a number that will actually govern a decision | a KPI set of three to five indicators |
 | [Mental Model Mapping](mental-model-mapping.md) | the product's structure and people's expectations disagree | a two-layer map |
@@ -44,16 +41,12 @@ required order — read across them whenever the brief does.
 | [Persona Development](persona-development.md) | the request asks who the product is for | two to five behaviour-based persona records with their evidence base |
 | [Problem Statement](problem-statement.md) | the brief arrives with the answer already in it | one problem statement |
 | [Product Goal Setting](product-goal-setting.md) | a team needs one outcome to organise around before initiatives get chosen | one product goal |
-| [Service Blueprint](service-blueprint.md) | a visible failure depends on work the person cannot see | a swimlane blueprint for one journey |
-| [Stakeholder Meeting Facilitation](stakeholder-meeting-facilitation.md) | a decision is stuck between people rather than in the design | a decision record |
 | [SWOT Analysis](swot-analysis.md) | a strategy question needs a position rather than an opinion | a four-quadrant matrix |
 | [Task Analysis](task-analysis.md) | a multi-step job is described as painful | a hierarchical task map for one scenario |
-| [Theme Clustering](theme-clustering.md) | themes have to survive scrutiny rather than just appear | a theme codebook |
 | [User vs Business Impact Mapping](user-business-impact-mapping.md) | a business gain and a user cost are being argued in the same breath | a two-sided impact map joined row by row into consequence statements |
 | [UX Goals](ux-goals.md) | the ask is a feature with no stated value | goal statements in "wants to … so they can …" form |
 | [UX Roadmap & Product Vision](vision-roadmap.md) | plan and direction have collapsed into each other | a one-sentence UX vision, two to four goals it implies, and three to six themes |
 | [Value Proposition Canvas](value-proposition-canvas.md) | a claim about value needs to be tested against what people are actually trying to do | a completed canvas for one segment |
-| [Workshop Planning](workshop-planning.md) | someone needs a session designed or its output rescued | an alignment plan naming the single decision and its owner |
 
 ## Ideate
 
@@ -72,11 +65,15 @@ required order — read across them whenever the brief does.
 | [Peer Feedback](peer-feedback.md) | a concept needs critique before it meets users or a stakeholder | a critique log |
 | [ROI Estimation](roi-estimation.md) | options compete for the same capacity and the argument has become about belief rather than arithmetic | a per-option table |
 | [Sketching Concepts](sketching-concepts.md) | a decision needs alternatives that can be seen rather than argued | three to five comparable low-fidelity concepts |
+| [Stakeholder Meeting Facilitation](stakeholder-meeting-facilitation.md) | a decision is stuck between people rather than in the design | a decision record |
+| [Theme Clustering](theme-clustering.md) | themes have to survive scrutiny rather than just appear | a theme codebook |
+| [Workshop Planning](workshop-planning.md) | someone needs a session designed or its output rescued | an alignment plan naming the single decision and its owner |
 
 ## Prototype
 
 | Method | Use this when | Returns |
 | --- | --- | --- |
+| [Accessibility Guidelines](accessibility-guidelines.md) | requirements are being set before the build and someone asks the inclusive question | a requirement-to-test matrix |
 | [Agent Autonomy & Human-in-the-Loop](agent-autonomy-and-approval.md) | an AI system does not merely answer questions but takes multi-step actions, calls tools, edits records, sends messages or spends money on a user's behalf | an autonomy and control specification |
 | [AI Trust & Uncertainty UI](ai-trust-and-uncertainty.md) | a product surfaces AI-generated answers, summaries, recommendations or classifications whose accuracy is probabilistic rather than guaranteed | an AI trust contract per output surface |
 | [AI-Generated Assets](ai-generated-assets.md) | a prototype needs material it does not have | an asset pack |
@@ -86,12 +83,16 @@ required order — read across them whenever the brief does.
 | [Design System / Component Use & Adoption](design-system.md) | a flow is about to be drawn or built and the system may already contain the parts | a per-chunk reuse decision |
 | [Design Tokens (Prototyping & Specs)](design-tokens.md) | a value keeps drifting | a primitive and semantic token set |
 | [Developer Handoff Checklist](developer-handoff.md) | a design is about to become someone's build | a handoff packet |
+| [Edge Case Mapping](edge-case-mapping.md) | a flow works on the happy path and nobody has said what happens when it does not | an exception matrix over one flow |
+| [Elevator Pitch](elevator-pitch.md) | a direction needs a decision from someone with less context and less time | a spoken pitch of under a minute |
 | [Gestalt Principles](gestalt-principles.md) | a label, value or action may be read against the wrong object | a grouping rationale per screen |
+| [Information Architecture](information-architecture.md) | people cannot find things and the fix is being argued as a nav tweak | a sitemap with parent/child relationships and a label for every node |
 | [Interaction Design Principles](interaction-design-principles.md) | a control, gesture or transition gives ambiguous feedback and someone cannot tell what happened | a transition table per control |
 | [Platform Guidelines](platform-guidelines.md) | one experience has to hold together across web, iOS and Android | a platform delta table |
 | [Presenting Design Alternatives](presenting-design-alternatives.md) | a design decision has more than one defensible shape | a decision sheet |
 | [Prototyping](prototyping.md) | the ask is to learn something before committing to a build | a prototype plan plus the built slice |
 | [QA Documentation](qa-documentation.md) | design and engineering disagree about what counts as finished | a reproducible QA record per flow or screen |
+| [Stakeholder Storytelling](stakeholder-storytelling.md) | stakeholders describe competing versions of the same service problem and the room cannot agree until the internal story is on the table | a set of dated, attributed incidents |
 | [UI Specifications](ui-specifications.md) | implementation is about to start and the behaviour lives only in someone's head | a state-by-state contract per control |
 | [UX Writing](ux-writing.md) | the words in an interface do not tell the person what happened or what to do next | copy in context |
 | [Version Control & Change Logs](version-control-change-logs.md) | the question is what actually changed between two states of an interface and nobody can answer it precisely | a dated change record for one version |
@@ -105,8 +106,8 @@ required order — read across them whenever the brief does.
 | [A/B Testing](a-b-testing.md) | two implementations exist and the decision is stuck | a pre-registered experiment brief |
 | [Feedback Synthesis](feedback-synthesis.md) | the sources disagree and someone has to say what is true | a dated evidence table |
 | [Funnel & Conversion Metrics](funnel-conversion-metrics.md) | a drop is asserted and nobody can say what it is a drop of | a dated metric dictionary |
-| [Funnel Analysis](funnel-analysis.md) | a number in a meeting implies people are leaving | a step table |
 | [Heuristic Evaluation](heuristic-evaluation.md) | a screen or flow needs an expert pass before people are brought in | an inspection record |
+| [Iteration Planning](iteration-planning.md) | there are more findings than one cycle can hold | a next-cycle plan |
 | [Pilot Testing](pilot-testing.md) | a study is about to run and has never been run | a readiness record |
 | [Post-Test Usability Surveys](post-test-surveys.md) | someone needs a number attached to what a session just showed | a per-participant, per-task rating table joined to the session evidence |
 | [Prioritised Fixes (UX Debt)](prioritised-fixes.md) | a pile of issues needs an order someone can defend | an ordered fix register |
@@ -124,6 +125,5 @@ required order — read across them whenever the brief does.
 | [Adoption Metrics](adoption-metrics.md) | a feature is live and someone needs to know whether it is used for its job | an adoption specification |
 | [Behavioural Analytics](behavioural-analytics.md) | a live product's numbers need explaining | ordered behaviour paths per comparable segment with the deviation |
 | [Continuous Feedback Loop](continuous-feedback-loop.md) | a live product collects feedback that never turns into changes | a running insight log |
-| [Iteration Planning](iteration-planning.md) | there are more findings than one cycle can hold | a next-cycle plan |
 | [Post-Launch Retrospective](post-launch-retrospective.md) | a released change needs looking at rather than moving past | a keep, revise or reconsider decision on the released change |
 | [Release Notes](release-notes.md) | a shipped change has to be communicated to the people who will meet it | a user-facing note per release, organised by task |

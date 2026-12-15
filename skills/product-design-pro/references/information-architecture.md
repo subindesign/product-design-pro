@@ -1,6 +1,6 @@
 # Information Architecture
 
-Phase: Define
+Phase: Prototype
 
 Use this when people cannot find things and the fix is being argued as a nav tweak: "users can't find the receipts", "restructure the nav before we add forty pages", "should this be a tab or a section", "the intranet is five levels deep and everyone is lost", "we have card sort results, build the IA", "two menus both look like the right place". Also when a new product area has to be placed inside an existing structure.
 

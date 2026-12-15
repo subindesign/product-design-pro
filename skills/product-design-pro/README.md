@@ -4,7 +4,7 @@
 
 An [Agent Skills](https://agentskills.io/specification) package by [AIforPro](https://aiforpro.ai) for vibe coders, designers, software engineers and product teams.
 
-Start with a product decision. Select a method, use real evidence and deliver the relevant design artefact. The library covers 90 methods across Empathise, Define, Ideate, Prototype, Test and Implement — 86 core Design Thinking methods plus 4 modern and AI-native methods. It's not a prompt collection.
+Start with a product decision. Select a method, use real evidence and deliver the relevant design artefact. The library covers 90 methods across Empathise (11), Define (19), Ideate (16), Prototype (25), Test (13) and Implement (6), including AI-native and modern UX workflows. It's not a prompt collection.
 
 ## Install
 
@@ -27,6 +27,7 @@ python3 scripts/find.py "checkout drop off"
 python3 scripts/find.py "accessibility keyboard focus" --limit 2
 python3 scripts/contrast.py "#17202B" "#FFFFFF"
 python3 scripts/contrast.py --tokens path/to/tokens.json
+python3 scripts/a11y_check.py path/to/screen.html --strict
 python3 scripts/sample_size.py ab --baseline 0.12 --mde 0.02
 python3 scripts/sample_size.py eval --c1 120 --n1 1000 --c2 150 --n2 1000
 python3 scripts/sus.py < anonymous-responses.csv
@@ -36,13 +37,13 @@ python3 -B scripts/build_index.py --check  # router is generated from the guides
 python3 -B -m unittest discover -s tests -v
 ```
 
-Search uses English task words and method names (both UK and US spelling), not a model. For other languages, let the agent translate the intent before looking up a card. `contrast.py` checks WCAG 2.2 text (`4.5:1` / `7:1`) and non-text UI border/focus (`3:1`) ratios and suggests nearest passing hex shades. `sample_size.py` computes A/B test sample sizes, two-proportion z-tests with 95% confidence intervals (flagging `n < 100` as directional), and survey sizing. The SUS calculator accepts no header or identifiers: exactly ten comma-separated integers from 1 to 5 per line, in standard item order, and prints `n`, `mean`, `sd`, `min`, `max`, and 95% confidence interval (`--details` adds per-participant scores and per-item means). It rejects malformed rows rather than reporting a partial score.
+Search uses English task words and method names (both UK and US spelling), not a model. For other languages, let the agent translate the intent before looking up a card. `contrast.py` checks WCAG 2.2 text (`4.5:1` / `7:1`) and non-text UI border/focus (`3:1`) ratios and suggests nearest passing hex shades. `a11y_check.py` statically checks HTML and JSX files for common accessibility and DOM-hygiene bugs (missing `button type`, invalid block elements inside `<label>`/`<button>`/`<a>`, missing `img alt`, heading skips, unlabelled form inputs, `role="status"` inside `aria-live="assertive"`, positive `tabindex`, and clickable non-interactive `div`/`span` without keyboard semantics). `sample_size.py` computes A/B test sample sizes, two-proportion z-tests with 95% confidence intervals (flagging `n < 100` as directional), and survey sizing. The SUS calculator accepts no header or identifiers: exactly ten comma-separated integers from 1 to 5 per line, in standard item order, and prints `n`, `mean`, `sd`, `min`, `max`, and 95% confidence interval (`--details` adds per-participant scores and per-item means). It rejects malformed rows rather than reporting a partial score.
 
 With the optional upstream [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) installed, run `skills-ref validate ./product-design-pro` from the parent directory.
 
 ## Editorial scope
 
-Based on the [AIforPro Design Thinking archive](https://aiforpro.ai/tag/design-thinking/) by [Subin Park](https://aiforpro.ai/about/) (86 core methods) plus four modern and AI-native methods sourced from Google PAIR and Nielsen Norman Group (AI Trust & Uncertainty UI, Agent Autonomy & Human-in-the-Loop, Jobs-to-be-Done Mapping, and Tree Testing). The AIforPro articles carry the teaching version of each method (walkthrough, worked example, mistakes, video explainer); this package carries the working version an agent executes. Every guide links to its source, states its design-thinking phase, includes sibling disambiguation (`## Switch or chain`), and enforces an executable contract: trigger, artefact, procedure steps ending on `done when` criteria, output skeleton, binding rules and named failure modes. Sources supply method substance, not benchmarks: any figure the articles gave as illustration is left out.
+Based on all 90 methods published on the [AIforPro UX library](https://aiforpro.ai/ai-prompts-for-ux-designer/) by [Subin Park](https://aiforpro.ai/about/), including four modern and AI-native methods that also draw on Google PAIR and Nielsen Norman Group (AI Trust & Uncertainty UI, Agent Autonomy & Human-in-the-Loop, Jobs-to-be-Done Mapping, and Tree Testing). The AIforPro articles carry the teaching version of each method (walkthrough, worked example, mistakes, video explainer); this package carries the working version an agent executes. Every guide links to its source, states its design-thinking phase, includes sibling disambiguation (`## Switch or chain`), and enforces an executable contract: trigger, artefact, procedure steps ending on `done when` criteria, output skeleton, binding rules and named failure modes. Sources supply method substance, not benchmarks: any figure the articles gave as illustration is left out.
 
 The guides are independently written adaptations, not article mirrors. The original GPT-4 prompt templates, member content, embedded video transcripts and third-party images are not redistributed. Videos are cited by link only, and where a talk added method substance the guide states in its own words what it took from it. No content is uploaded by the bundled tools.
 

@@ -1,6 +1,6 @@
 # Iteration Planning
 
-Phase: Implement
+Phase: Test
 
 Use this when there are more findings than one cycle can hold: "we have thirty findings and one sprint", "what do we fix first", "turn this report into work", "plan the next iteration", "do we test again or ship". Open it when a test, a retro or a backlog review has produced a list and the next step is a decision about scope rather than more analysis.
 

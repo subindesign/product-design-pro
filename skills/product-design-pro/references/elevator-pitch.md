@@ -1,6 +1,6 @@
 # Elevator Pitch
 
-Phase: Define
+Phase: Prototype
 
 Use this when a direction needs a decision from someone with less context and less time: "pitch this to the exec", "how do I explain this in a minute", "sell the redesign to the steering group", "give me the version for the funding conversation", "they keep asking why we are doing this at all". It also fits the case where the work is well understood by the team and has never been argued in the language of the person who approves it.
 

@@ -1,6 +1,6 @@
 # Stakeholder Meeting Facilitation
 
-Phase: Define
+Phase: Ideate
 
 Use this when a decision is stuck between people rather than in the design: "we need a decision from leadership", "the steering group keeps reopening scope", "get product and compliance to agree before we build", "write up what was actually agreed", "who decides this". It fits cross-departmental prioritisation, a decision relitigated because no record exists, and any alignment request whose output has to survive the meeting.
 

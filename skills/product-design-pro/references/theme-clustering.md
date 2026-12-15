@@ -1,6 +1,6 @@
 # Theme Clustering
 
-Phase: Define
+Phase: Ideate
 
 Use this when themes have to survive scrutiny rather than just appear: "what are the main themes across these three studies", "the last readout had fourteen themes and nobody could act on them", "do these themes hold across segments", "make this research defensible to a sceptical PM", or two studies disagree and someone needs to know whether the pattern is real or an artefact of who was interviewed. Also the right card when a theme has already been named and the argument is about what belongs inside it.
 

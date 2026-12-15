@@ -1,6 +1,6 @@
 # Data Analysis Report
 
-Phase: Define
+Phase: Empathise
 
 Use this when a decision is waiting on numbers someone supplied: "here's the export, find what matters", "we need hard numbers for the prioritisation meeting", "is the drop-off real or noise", "summarise these 1,200 survey responses", "did the redesign move the KPI", "compare mobile and desktop completion". Also when a qualitative read is being argued against and the argument needs a denominator rather than another opinion.
 

@@ -1,6 +1,6 @@
 # Edge Case Mapping
 
-Phase: Define
+Phase: Prototype
 
 Use this when a flow works on the happy path and nobody has said what happens when it does not: "what if the session expires mid-payment", "what happens with no connection", "we only tested the ideal record", "people are getting charged twice", "the empty state has no design", or a release review where permissions, partial data and interruptions are still unaccounted for.
 
